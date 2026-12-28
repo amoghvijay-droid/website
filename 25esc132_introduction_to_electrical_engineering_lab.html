@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25ESC132 — Introduction to Electrical Engineering Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-hover: #172033;
+      --border: #1e293b;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: auto;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* Blueprint background subtle grid */
+    body {
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Cards & Topic Directory */
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .topic-card:hover {
+      background: var(--card-hover);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Equation Box */
+    .eq-box {
+      background: #070d18;
+      border: 1px solid #1e293b;
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--cyan);
+      overflow-x: auto;
+      line-height: 1.75;
+    }
+    .eq-box .hl { color: var(--amber); font-weight: 700; }
+    .eq-box .res { color: var(--emerald); font-weight: 700; }
+    .eq-box .cmt { color: #64748b; font-size: 0.78rem; }
+
+    /* Study Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      background: #0a101d;
+    }
+    table.study-table th {
+      background: #132036;
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.study-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+      vertical-align: top;
+      color: #cbd5e1;
+    }
+    table.study-table tr:last-child td { border-bottom: none; }
+
+    /* Numerical Box */
+    .num-box {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .num-title {
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .ans-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      background: #070d18;
+      border: 1px solid var(--emerald);
+      border-radius: 8px;
+      color: var(--emerald);
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* Exam Tip */
+    .exam-tip {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+    }
+    .exam-tip-head {
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    /* Prose Headings */
+    .notes-content h3 {
+      color: var(--cyan);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.25);
+    }
+    .notes-content h3:first-child { margin-top: 4px; }
+    .notes-content p { margin-bottom: 10px; color: #cbd5e1; }
+    .notes-content ul, .notes-content ol {
+      margin: 8px 0 12px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #cbd5e1;
+    }
+    .notes-content strong { color: #f8fafc; }
+    .notes-content code {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--amber);
+      font-size: 0.86em;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #070d18;
+      border: 1px solid #1e293b;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070d18;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070d18;
+      cursor: pointer;
+    }
+
+    /* Canvas Wrapper */
+    .sim-canvas-wrap {
+      width: 100%;
+      height: 320px;
+      position: relative;
+      background: #070d18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .sim-canvas-wrap { height: 260px; }
+    }
+    canvas#simCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: TOPIC DIRECTORY (Default Landing Screen)                      -->
+  <!-- ===================================================================== -->
+  <div id="directoryView" class="min-h-screen pb-16">
+    <!-- Clean Header -->
+    <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1120]/95 backdrop-blur">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="mono text-xs font-bold px-2.5 py-1 rounded-md border border-sky-400/60 bg-sky-400/10 text-sky-400">25ESC132</span>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-100 leading-tight">Electrical Engineering Lab</h1>
+            <p class="text-xs text-slate-400">VTU / NHCE Curriculum • 10-Marker Notes & Live Simulations</p>
+          </div>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search topics, laws, numericals..."
+            class="w-full rounded-xl bg-[#111827] border border-slate-700 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Directory Modules Container -->
+    <main id="modulesContainer" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-10"></main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: TOPIC DETAIL VIEW (Simulation + Unsummarized 10-Marker Notes) -->
+  <!-- ===================================================================== -->
+  <div id="detailView" class="hidden min-h-screen pb-20">
+    <!-- Sticky Minimal Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1120]/95 backdrop-blur">
+      <div class="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+        <button id="backBtn" class="px-3.5 py-2 rounded-xl border border-slate-700 bg-[#111827] hover:border-sky-400 hover:text-sky-400 text-sm font-semibold text-slate-200 transition cursor-pointer">
+          ← All Topics
+        </button>
+
+        <span id="topicBadge" class="mono text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/40 text-sky-400">
+          Module 1 • Topic a
+        </span>
+
+        <div class="flex items-center gap-2">
+          <button id="prevTopicBtn" class="px-3 py-2 rounded-xl border border-slate-700 bg-[#111827] hover:border-sky-400 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            ← Prev
+          </button>
+          <button id="nextTopicBtn" class="px-3 py-2 rounded-xl border border-slate-700 bg-[#111827] hover:border-sky-400 text-xs sm:text-sm font-semibold text-slate-200 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            Next →
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Single-Column Spacious Content -->
+    <main class="max-w-[960px] mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <!-- Topic Title -->
+      <div>
+        <p id="detailModuleLabel" class="mono text-xs uppercase tracking-wider text-amber-400 font-bold mb-1"></p>
+        <h2 id="detailTitle" class="text-2xl sm:text-3xl font-bold text-slate-100 leading-snug"></h2>
+        <p id="detailTag" class="text-sm text-slate-400 mt-1"></p>
+      </div>
+
+      <!-- Interactive Simulation Card -->
+      <section id="simCard" class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="mono text-xs font-bold uppercase tracking-wider text-sky-400">⚡ Interactive Simulation</span>
+            <span id="simModeBadge" class="mono text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-400"></span>
+          </div>
+          <div id="simToolbar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="sim-canvas-wrap" id="canvasWrap">
+          <canvas id="simCanvas"></canvas>
+          <div id="canvasHint" class="mono absolute bottom-2 right-3 text-[11px] text-slate-400 pointer-events-none bg-slate-950/70 px-2 py-0.5 rounded"></div>
+        </div>
+
+        <!-- Readouts -->
+        <div id="readoutsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <!-- Controls / Tariff Table -->
+        <div id="controlsBox" class="rounded-xl bg-[#0b1120] border border-slate-800 p-4"></div>
+      </section>
+
+      <!-- Full Unsummarized 10-Marker Study Notes -->
+      <article class="rounded-2xl bg-[#111827] border border-slate-800 p-5 sm:p-7">
+        <div class="flex items-center justify-between flex-wrap gap-2 pb-4 mb-4 border-b border-slate-800">
+          <span class="mono text-xs font-bold uppercase tracking-wider text-emerald-400">📘 Complete 10-Marker Exam Notes</span>
+          <span class="text-xs text-slate-400">Detailed definitions, derivations, tables & solved numericals</span>
+        </div>
+        <div id="notesBody" class="notes-content text-[15px]"></div>
+      </article>
+
+      <!-- Bottom Quick Navigation -->
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button id="backBtnBottom" class="px-4 py-2.5 rounded-xl border border-slate-700 bg-[#111827] hover:border-sky-400 text-sm font-semibold text-slate-200 cursor-pointer">
+          ← Back to Directory
+        </button>
+        <button id="nextTopicBtnBottom" class="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400 text-sm font-semibold text-sky-300 hover:bg-sky-500/25 cursor-pointer">
+          Next Topic →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       COURSE CURRICULUM: ALL 5 MODULES × 5 TOPICS (25 TOPICS)
+       Full, Unsummarized 10-Marker VTU / NHCE Notes
+       ===================================================================== */
+    const CURRICULUM = [
+      /* ------------------------ MODULE 1 ------------------------ */
+      {
+        id: 1,
+        name: "Module 1: DC Circuits",
+        desc: "Fundamental laws, KCL/KVL, network reduction, Star–Delta & power transfer",
+        topics: [
+          {
+            letter: "a",
+            title: "Ohm's Law, Limitations & Circuit Terminology (Node, Branch, Loop, Mesh)",
+            tag: "10-Mark Theory • Interactive DC Sim",
+            simType: "dc_series",
+            notes: `
+              <h3>1. Fundamental Circuit Terminology</h3>
+              <ul>
+                <li><strong>Node (Junction):</strong> A point in an electrical network where two or more circuit elements (branches) are connected together. A <em>principal node</em> joins three or more branches.</li>
+                <li><strong>Branch:</strong> A single path containing one or more elements (resistor, source) connected between two consecutive nodes.</li>
+                <li><strong>Loop:</strong> Any closed conducting path in a circuit formed by tracing elements from a starting node back to the same node without passing through any node twice.</li>
+                <li><strong>Mesh:</strong> The simplest possible closed loop that does <em>not</em> contain any other loop inside it. Every mesh is a loop, but not every loop is a mesh.</li>
+              </ul>
+
+              <h3>2. Statement & Equation of Ohm's Law</h3>
+              <p>At constant temperature and physical conditions, the steady electric current (<code>I</code>) flowing through a metallic conductor is directly proportional to the potential difference (<code>V</code>) applied across its two ends.</p>
+              <div class="eq-box">
+                I ∝ V &nbsp;&nbsp;⇒&nbsp;&nbsp; <span class="res">V = I · R</span> &nbsp;&nbsp;|&nbsp;&nbsp; I = V / R &nbsp;&nbsp;|&nbsp;&nbsp; R = V / I = constant<br/>
+                <span class="cmt">Also: Conductance G = 1/R (Siemens) &nbsp;|&nbsp; Resistance R = ρ · (l / A) Ω</span>
+              </div>
+              <p><strong>V–I Characteristic:</strong> Plotting Voltage (V) on the X-axis and Current (I) on the Y-axis gives a straight line passing through the origin whose slope is conductance (<code>1/R</code>). For an ideal linear resistor, resistance remains constant regardless of applied voltage polarity.</p>
+
+              <h3>3. Limitations of Ohm's Law (Frequently Asked 6–8 Marks)</h3>
+              <ol>
+                <li><strong>Temperature Dependence:</strong> When current heats a conductor (e.g., tungsten filament bulb), its resistance increases dynamically (<code>Rₜ = R₀(1 + αt)</code>), curving the V–I graph.</li>
+                <li><strong>Non-Linear Devices:</strong> Fails for semiconductors such as p-n junction diodes, Zener diodes, BJTs, thermistors, and varistors where I is not proportional to V.</li>
+                <li><strong>Unilateral Elements:</strong> Devices whose resistance changes upon reversing polarity (diodes, SCRs, vacuum tubes) do not obey Ohm's law.</li>
+                <li><strong>Gaseous Conduction & Electric Arcs:</strong> Neon lamps, fluorescent tubes, and arcs undergo ionization and exhibit negative resistance regions.</li>
+                <li><strong>High-Frequency AC:</strong> Skin effect and inductive/capacitive reactances invalidate the simple algebraic relation V = IR.</li>
+              </ol>
+
+              <div class="exam-tip">
+                <div class="exam-tip-head">VTU / NHCE 10-Mark Exam Tip</div>
+                Define Node, Branch, Loop, and Mesh clearly with a neat two-loop diagram labeling each. State Ohm's Law verbatim, sketch the linear V–I graph, and list at least 5 limitations with concrete examples.
+              </div>
+            `
+          },
+          {
+            letter: "b",
+            title: "Kirchhoff's Laws (KCL & KVL) — Statements, Sign Convention & Applications",
+            tag: "10-Mark Theory • KCL/KVL Live Sim",
+            simType: "dc_kcl",
+            notes: `
+              <h3>1. Kirchhoff's Current Law (KCL — Junction Law)</h3>
+              <p><strong>Statement:</strong> The algebraic sum of all electric currents meeting at any node (junction) in an electrical network is equal to zero. Equivalently, the sum of currents entering a node equals the sum of currents leaving it.</p>
+              <div class="eq-box">
+                <span class="hl">∑ I = 0</span> &nbsp;&nbsp;⇒&nbsp;&nbsp; <span class="res">∑ I<sub>entering</sub> = ∑ I<sub>leaving</sub></span><br/>
+                <span class="cmt">Physical Basis: Law of Conservation of Electric Charge (charge cannot accumulate at a junction).</span>
+              </div>
+              <p><strong>Sign Convention:</strong> Currents <em>entering</em> the node are taken as <strong>positive (+)</strong>; currents <em>leaving</em> the node are taken as <strong>negative (−)</strong>.</p>
+
+              <h3>2. Kirchhoff's Voltage Law (KVL — Loop / Mesh Law)</h3>
+              <p><strong>Statement:</strong> In any closed electrical loop (mesh), the algebraic sum of all branch voltages (EMF sources and resistive voltage drops) is equal to zero.</p>
+              <div class="eq-box">
+                <span class="hl">∑ V = 0</span> &nbsp;&nbsp;⇒&nbsp;&nbsp; <span class="res">∑ EMF<sub>rise</sub> = ∑ (I · R)<sub>drop</sub></span><br/>
+                <span class="cmt">Physical Basis: Law of Conservation of Energy.</span>
+              </div>
+              <p><strong>Sign Convention:</strong> Moving from <code>−</code> to <code>+</code> inside a battery is a <strong>voltage rise (+V)</strong>. Moving in the direction of assumed current through a resistor is a <strong>voltage drop (−IR)</strong>.</p>
+
+              <h3>3. Step-by-Step Applications (Mesh & Nodal Analysis)</h3>
+              <ul>
+                <li><strong>Mesh Analysis:</strong> Assign clockwise loop currents (<code>I₁, I₂, …</code>) in each independent mesh, write KVL around each mesh (shared branch carries <code>I₁ − I₂</code>), and solve simultaneous linear equations using Cramer's Rule or substitution.</li>
+                <li><strong>Nodal Analysis:</strong> Choose one reference (ground) node at <code>0 V</code>, label remaining nodes <code>V₁, V₂, …</code>, apply KCL using <code>I = (V<sub>node</sub> − V<sub>adj</sub>)/R</code>, and solve for node voltages.</li>
+              </ul>
+
+              <div class="num-box">
+                <div class="num-title">Worked Numerical — Two-Loop KVL</div>
+                <p><strong>Given:</strong> Mesh 1 has 20 V source & 4 Ω; shared branch has 6 Ω; Mesh 2 has 5 Ω & opposing 10 V source.</p>
+                <p>Mesh 1: <code>20 − 4I₁ − 6(I₁ − I₂) = 0</code> ⇒ <code>5I₁ − 3I₂ = 10</code> …(1)</p>
+                <p>Mesh 2: <code>−6(I₂ − I₁) − 5I₂ − 10 = 0</code> ⇒ <code>6I₁ − 11I₂ = 10</code> …(2)</p>
+                <p>Solving simultaneously: <code>I₂ = 0.270 A</code>, <code>I₁ = 2.162 A</code>, current in shared 6 Ω = <code>I₁ − I₂ = 1.892 A</code>.</p>
+                <span class="ans-pill">I₁ = 2.162 A | I₂ = 0.270 A | I₆Ω = 1.892 A</span>
+              </div>
+            `
+          },
+          {
+            letter: "c",
+            title: "Series & Parallel Resistance Networks + Voltage/Current Divider Rules",
+            tag: "Derivation • Series/Parallel Sim",
+            simType: "dc_parallel",
+            notes: `
+              <h3>1. Series Resistance Network (Derivation)</h3>
+              <p>When resistors <code>R₁, R₂, R₃</code> are connected end-to-end, the <strong>same current (I)</strong> flows through each resistor while supply voltage divides across them:</p>
+              <div class="eq-box">
+                V = V₁ + V₂ + V₃ = I·R₁ + I·R₂ + I·R₃ = I·R<sub>eq</sub><br/>
+                <span class="res">R<sub>eq</sub> = R₁ + R₂ + R₃</span><br/>
+                <span class="hl">Voltage Divider Rule:</span> V₁ = V · [R₁ / (R₁ + R₂)] &nbsp;|&nbsp; V₂ = V · [R₂ / (R₁ + R₂)]
+              </div>
+
+              <h3>2. Parallel Resistance Network (Derivation)</h3>
+              <p>When resistors are connected across the same two nodes, the <strong>same voltage (V)</strong> appears across each branch while total current splits inversely with resistance:</p>
+              <div class="eq-box">
+                I = I₁ + I₂ + I₃ = V/R₁ + V/R₂ + V/R₃ = V/R<sub>eq</sub><br/>
+                <span class="res">1/R<sub>eq</sub> = 1/R₁ + 1/R₂ + 1/R₃</span> &nbsp;&nbsp;(Two resistors: R<sub>eq</sub> = R₁R₂ / (R₁ + R₂))<br/>
+                <span class="hl">Current Divider Rule:</span> I₁ = I · [R₂ / (R₁ + R₂)] &nbsp;|&nbsp; I₂ = I · [R₁ / (R₁ + R₂)]
+              </div>
+
+              <h3>3. Comparison: Series vs Parallel Circuits</h3>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Parameter</th><th>Series Circuit</th><th>Parallel Circuit</th></tr></thead>
+                  <tbody>
+                    <tr><td>Current</td><td>Identical through all elements</td><td>Divides inversely with resistance</td></tr>
+                    <tr><td>Voltage</td><td>Divides proportionally across R</td><td>Identical across every branch</td></tr>
+                    <tr><td>Equivalent R</td><td>Increases (sum of resistances)</td><td>Always smaller than smallest R</td></tr>
+                    <tr><td>Open-Circuit Fault</td><td>Stops the entire circuit</td><td>Healthy branches keep working</td></tr>
+                    <tr><td>Common Use</td><td>Fuses, MCBs, series decorative LEDs</td><td>Home appliances, power sockets</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "d",
+            title: "Star-Delta (Y–Δ) Transformation & Worked DC Numericals",
+            tag: "Formulas & Numericals • DC Sim",
+            simType: "dc_series",
+            notes: `
+              <h3>1. Need for Star–Delta Transformation</h3>
+              <p>Complex bridge networks (like unbalanced Wheatstone bridges) cannot be reduced by simple series or parallel rules alone. Converting a 3-terminal Delta (Δ) loop into an equivalent Star (Y) network—or vice versa—simplifies the circuit to standard series/parallel form.</p>
+
+              <h3>2. Exact Transformation Formulas</h3>
+              <div class="eq-box">
+                <span class="hl">Delta (R<sub>A</sub>, R<sub>B</sub>, R<sub>C</sub>) → Star (R₁, R₂, R₃):</span><br/>
+                R₁ = (R<sub>A</sub>·R<sub>B</sub>) / (R<sub>A</sub> + R<sub>B</sub> + R<sub>C</sub>) &nbsp;|&nbsp; R₂ = (R<sub>B</sub>·R<sub>C</sub>) / ΣR &nbsp;|&nbsp; R₃ = (R<sub>C</sub>·R<sub>A</sub>) / ΣR<br/>
+                <span class="cmt">Memory rule: Star R = (Product of two adjacent Delta R) / (Sum of all three Delta R)</span><br/><br/>
+                <span class="hl">Star (R₁, R₂, R₃) → Delta (R<sub>A</sub>, R<sub>B</sub>, R<sub>C</sub>):</span><br/>
+                R<sub>A</sub> = R₁ + R₂ + (R₁·R₂ / R₃) &nbsp;|&nbsp; R<sub>B</sub> = R₂ + R₃ + (R₂·R₃ / R₁) &nbsp;|&nbsp; R<sub>C</sub> = R₃ + R₁ + (R₃·R₁ / R₂)
+              </div>
+
+              <div class="num-box">
+                <div class="num-title">Worked Numerical — Series–Parallel Reduction</div>
+                <p><strong>Given:</strong> 100 V DC supply feeds R₁ = 20 Ω in series with parallel resistors R₂ = 30 Ω and R₃ = 60 Ω.</p>
+                <p>Step 1: <code>R<sub>p</sub> = (30 × 60)/(30 + 60) = 20 Ω</code>.</p>
+                <p>Step 2: <code>R<sub>eq</sub> = 20 + 20 = 40 Ω</code>. Total current <code>I = 100 / 40 = 2.5 A</code>.</p>
+                <p>Step 3 (Current Divider): <code>I₂ = 2.5 × (60/90) = 1.667 A</code>, <code>I₃ = 2.5 × (30/90) = 0.833 A</code>.</p>
+                <span class="ans-pill">R<sub>eq</sub> = 40 Ω | I = 2.5 A | I₂ = 1.667 A | I₃ = 0.833 A</span>
+              </div>
+            `
+          },
+          {
+            letter: "e",
+            title: "Power, Energy & Maximum Power Transfer Concept",
+            tag: "Theory & Numerical • DC Sim",
+            simType: "dc_series",
+            notes: `
+              <h3>1. Electrical Power & Commercial Energy</h3>
+              <p><strong>Electrical Power (P):</strong> Rate at which electrical energy is absorbed, converted, or dissipated as heat. SI Unit: <strong>Watt (W)</strong>.</p>
+              <div class="eq-box">
+                P = V · I = I² · R = V² / R &nbsp;(Watts)<br/>
+                Energy E = P · t &nbsp;(Joules) &nbsp;|&nbsp; <span class="res">1 kWh (1 Commercial Unit) = 3.6 × 10⁶ J</span>
+              </div>
+
+              <h3>2. Maximum Power Transfer Theorem (DC Networks)</h3>
+              <p><strong>Statement:</strong> A linear resistive DC network delivers <strong>maximum power</strong> to a variable load resistor <code>R<sub>L</sub></code> when the load resistance equals the Thevenin equivalent internal resistance <code>R<sub>th</sub></code> seen looking back into the network.</p>
+              <div class="eq-box">
+                Condition: <span class="hl">R<sub>L</sub> = R<sub>th</sub></span><br/>
+                Maximum Power: <span class="res">P<sub>max</sub> = V<sub>th</sub>² / (4 · R<sub>th</sub>)</span> &nbsp;&nbsp;(Efficiency at max power = <strong>50%</strong>)
+              </div>
+
+              <div class="num-box">
+                <div class="num-title">Worked Numerical — Heater Power & Monthly Units</div>
+                <p><strong>Given:</strong> A 40 Ω DC heater runs at 200 V DC for 3 hours daily for 30 days.</p>
+                <p>Current <code>I = 200 / 40 = 5 A</code>. Power <code>P = 200 × 5 = 1000 W = 1 kW</code>.</p>
+                <p>Energy = <code>1 kW × 3 h/day × 30 days = 90 kWh</code>.</p>
+                <span class="ans-pill">I = 5 A | P = 1 kW | E = 90 Units</span>
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* ------------------------ MODULE 2 ------------------------ */
+      {
+        id: 2,
+        name: "Module 2: Single-Phase AC Circuits",
+        desc: "Sinusoidal generation, RMS/Average derivations, RL/RC/RLC phasors & resonance",
+        topics: [
+          {
+            letter: "a",
+            title: "Generation of Alternating EMF, Sinusoidal Quantities (RMS, Average, Form Factor, Peak Factor)",
+            tag: "10-Mark Derivation • AC Wave Sim",
+            simType: "ac_r",
+            notes: `
+              <h3>1. Generation of Sinusoidal EMF</h3>
+              <p>When a rectangular coil of <code>N</code> turns rotates at uniform angular speed <code>ω</code> rad/s in a uniform magnetic field <code>B</code>, the magnetic flux linking the coil is <code>Φ = Φ<sub>m</sub> cos(ωt)</code>. By Faraday's law:</p>
+              <div class="eq-box">
+                e(t) = −N (dΦ/dt) = N ω Φ<sub>m</sub> sin(ωt) = <span class="res">E<sub>m</sub> sin(ωt)</span> &nbsp;&nbsp;where E<sub>m</sub> = N·ω·B·A
+              </div>
+
+              <h3>2. Derivations of Average Value & RMS Value</h3>
+              <div class="eq-box">
+                <span class="hl">Average Value (Half-Cycle):</span><br/>
+                I<sub>avg</sub> = (1/π) ∫₀<sup>π</sup> I<sub>m</sub> sin θ dθ = (2 I<sub>m</sub>)/π = <span class="res">0.637 · I<sub>m</sub></span><br/><br/>
+                <span class="hl">RMS (Effective) Value:</span><br/>
+                I<sub>rms</sub> = √[ (1/π) ∫₀<sup>π</sup> I<sub>m</sub>² sin²θ dθ ] = I<sub>m</sub> / √2 = <span class="res">0.707 · I<sub>m</sub></span><br/><br/>
+                <span class="hl">Form Factor (K<sub>f</sub>):</span> I<sub>rms</sub> / I<sub>avg</sub> = 0.707 / 0.637 = <span class="res">1.11</span><br/>
+                <span class="hl">Peak (Crest) Factor (K<sub>p</sub>):</span> I<sub>m</sub> / I<sub>rms</sub> = √2 = <span class="res">1.414</span>
+              </div>
+              <p><strong>Exam Significance:</strong> Peak factor governs dielectric insulation stress, while RMS represents the equivalent steady DC current that produces identical heating effect in a resistor.</p>
+            `
+          },
+          {
+            letter: "b",
+            title: "Purely Resistive (R), Inductive (L) & Capacitive (C) AC Circuits",
+            tag: "10-Mark Theory • Interactive R/L/C Sim",
+            simType: "ac_rl",
+            notes: `
+              <h3>Comparison of Pure R, Pure L & Pure C Circuits</h3>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Parameter</th><th>Pure Resistor (R)</th><th>Pure Inductor (L)</th><th>Pure Capacitor (C)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Opposition</td><td>Resistance R (Ω)</td><td>X<sub>L</sub> = 2πfL (Ω)</td><td>X<sub>C</sub> = 1/(2πfC) (Ω)</td></tr>
+                    <tr><td>Phase Angle (φ)</td><td>0° (in-phase)</td><td>90° Lagging</td><td>90° Leading</td></tr>
+                    <tr><td>Current Equation</td><td>I<sub>m</sub> sin(ωt)</td><td>I<sub>m</sub> sin(ωt − 90°)</td><td>I<sub>m</sub> sin(ωt + 90°)</td></tr>
+                    <tr><td>Power Factor</td><td>cos 0° = 1 (Unity)</td><td>cos 90° = 0 (Lag)</td><td>cos 90° = 0 (Lead)</td></tr>
+                    <tr><td>Average Power</td><td>P = V·I (W)</td><td>0 W (reactive only)</td><td>0 W (reactive only)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "c",
+            title: "Series R-L, R-C & R-L-C Circuits (Impedance Triangle, Phasor Diagrams & Power Triangle)",
+            tag: "10-Mark Derivation • Phasor & Wave Sim",
+            simType: "ac_rl",
+            notes: `
+              <h3>Series RLC General Analysis</h3>
+              <p>In a series RLC circuit carrying common current <code>I</code>, the resistor voltage <code>V<sub>R</sub> = IR</code> is in phase with <code>I</code>, <code>V<sub>L</sub> = IX<sub>L</sub></code> leads by 90°, and <code>V<sub>C</sub> = IX<sub>C</sub></code> lags by 90°.</p>
+              <div class="eq-box">
+                Net Reactance: X = X<sub>L</sub> − X<sub>C</sub><br/>
+                Impedance: <span class="res">Z = √[ R² + (X<sub>L</sub> − X<sub>C</sub>)² ]</span> &nbsp;(Ω)<br/>
+                Phase Angle: <span class="hl">φ = tan⁻¹[ (X<sub>L</sub> − X<sub>C</sub>) / R ]</span> &nbsp;|&nbsp; cos φ = R / Z
+              </div>
+              <ul>
+                <li>If <strong>X<sub>L</sub> &gt; X<sub>C</sub></strong>: Circuit is <em>inductive</em>, current <strong>lags</strong> supply voltage.</li>
+                <li>If <strong>X<sub>C</sub> &gt; X<sub>L</sub></strong>: Circuit is <em>capacitive</em>, current <strong>leads</strong> supply voltage.</li>
+                <li>If <strong>X<sub>L</sub> = X<sub>C</sub></strong>: Circuit is at <strong>resonance</strong> (purely resistive, Z = R, unity PF).</li>
+              </ul>
+            `
+          },
+          {
+            letter: "d",
+            title: "Active, Reactive & Apparent Power, Power Factor & Resonance in Series RLC",
+            tag: "Derivation • Resonance Sweep Sim",
+            simType: "ac_res",
+            notes: `
+              <h3>1. AC Power Triangle</h3>
+              <div class="eq-box">
+                <span class="res">Active / True Power (P)</span> = V · I · cos φ &nbsp;(Watts / kW)<br/>
+                <span class="hl">Reactive Power (Q)</span> = V · I · sin φ &nbsp;(VAR / kVAR)<br/>
+                <strong>Apparent Power (S)</strong> = V · I = √(P² + Q²) &nbsp;(VA / kVA)<br/>
+                Power Factor: <strong>cos φ = P / S = R / Z</strong>
+              </div>
+              <h3>2. Series RLC Resonance</h3>
+              <p>At resonant frequency <code>f₀</code>, inductive and capacitive reactances cancel (<code>X<sub>L</sub> = X<sub>C</sub></code>), impedance drops to its minimum <code>Z = R</code>, and current reaches maximum.</p>
+              <div class="eq-box">
+                2πf₀L = 1/(2πf₀C) &nbsp;⇒&nbsp; <span class="res">f₀ = 1 / (2π√(LC))</span><br/>
+                Quality Factor: <span class="hl">Q = (1/R)·√(L/C)</span> &nbsp;|&nbsp; Bandwidth: BW = f₀ / Q = R / (2πL)
+              </div>
+            `
+          },
+          {
+            letter: "e",
+            title: "Worked Single-Phase AC Numericals",
+            tag: "Solved Problems • Live AC Verifier",
+            simType: "ac_res",
+            notes: `
+              <div class="num-box">
+                <div class="num-title">Problem 1: Series RL Circuit</div>
+                <p><strong>Given:</strong> R = 30 Ω, L = 0.127 H across 230 V, 50 Hz. Find Z, I, cos φ, P, Q, S.</p>
+                <p>X<sub>L</sub> = 2π(50)(0.127) ≈ 40 Ω. Z = √(30² + 40²) = <strong>50 Ω</strong>. I = 230/50 = <strong>4.6 A</strong>.</p>
+                <p>cos φ = 30/50 = <strong>0.6 lag</strong>. S = 1058 VA, P = 634.8 W, Q = 846.4 VAR.</p>
+                <span class="ans-pill">Z = 50 Ω | I = 4.6 A | PF = 0.6 lag | P = 634.8 W</span>
+              </div>
+              <div class="num-box">
+                <div class="num-title">Problem 2: Resonant Frequency & Q-Factor</div>
+                <p><strong>Given:</strong> R = 20 Ω, L = 0.2 H, C = 50 µF.</p>
+                <p>f₀ = 1 / (2π√(0.2 × 50×10⁻⁶)) = <strong>50.33 Hz</strong>. Q = (1/20)√(0.2 / 50×10⁻⁶) = <strong>3.16</strong>.</p>
+                <span class="ans-pill">f₀ = 50.33 Hz | Q = 3.16</span>
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* ------------------------ MODULE 3 ------------------------ */
+      {
+        id: 3,
+        name: "Module 3: Three-Phase Circuits & Single-Phase Transformers",
+        desc: "Star/Delta derivations, 3-Φ power, transformer EMF equation & efficiency",
+        topics: [
+          {
+            letter: "a",
+            title: "Generation of 3-Phase Supply & Balanced Star (Y) Connection (Line vs Phase Relations)",
+            tag: "10-Mark Derivation • 3-Φ Star Sim",
+            simType: "three_star",
+            notes: `
+              <h3>Advantages of 3-Phase AC over 1-Phase AC</h3>
+              <ul>
+                <li>Constant instantaneous power delivery (smooth torque without pulsation).</li>
+                <li>Requires less copper conductor material for transmitting equal power.</li>
+                <li>Directly produces a Rotating Magnetic Field (RMF) making 3-Φ motors self-starting.</li>
+              </ul>
+              <h3>Balanced Star (Y) Derivation</h3>
+              <p>Finishing ends of R, Y, B windings join at Neutral (N). Thus <strong>I<sub>L</sub> = I<sub>ph</sub></strong>. Line voltage <code>V<sub>RY</sub> = V<sub>R</sub> − V<sub>Y</sub></code> forms an isosceles vector triangle with half-angle 30°:</p>
+              <div class="eq-box">
+                <span class="hl">I<sub>L</sub> = I<sub>ph</sub></span> &nbsp;|&nbsp; V<sub>L</sub> = 2·V<sub>ph</sub>·cos(30°) = <span class="res">√3 · V<sub>ph</sub></span><br/>
+                Total Power: P = 3·V<sub>ph</sub>·I<sub>ph</sub>·cos φ = <span class="res">√3 · V<sub>L</sub> · I<sub>L</sub> · cos φ</span>
+              </div>
+            `
+          },
+          {
+            letter: "b",
+            title: "Balanced Delta (Δ) Connection, 3-Phase Power & Star vs Delta Comparison",
+            tag: "Derivation & Table • 3-Φ Delta Sim",
+            simType: "three_delta",
+            notes: `
+              <h3>Balanced Delta (Δ) Derivation</h3>
+              <p>Windings connect end-to-start in a closed triangle (no neutral). Thus <strong>V<sub>L</sub> = V<sub>ph</sub></strong> and by KCL at a vertex, <strong>I<sub>L</sub> = √3 · I<sub>ph</sub></strong>.</p>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Feature</th><th>Star (Y) Connection</th><th>Delta (Δ) Connection</th></tr></thead>
+                  <tbody>
+                    <tr><td>Neutral Wire</td><td>Available (3-Φ, 4-wire)</td><td>Not available (3-Φ, 3-wire)</td></tr>
+                    <tr><td>Voltage Relation</td><td>V<sub>L</sub> = √3 · V<sub>ph</sub></td><td>V<sub>L</sub> = V<sub>ph</sub></td></tr>
+                    <tr><td>Current Relation</td><td>I<sub>L</sub> = I<sub>ph</sub></td><td>I<sub>L</sub> = √3 · I<sub>ph</sub></td></tr>
+                    <tr><td>Typical Use</td><td>Distribution & domestic loads</td><td>Heavy motors & transmission</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "c",
+            title: "Single-Phase Transformer: Construction (Core vs Shell) & Working Principle",
+            tag: "10-Mark Theory • Transformer Core Sim",
+            simType: "transformer",
+            notes: `
+              <h3>Working Principle</h3>
+              <p>A static electromagnetic device that transfers electrical power between primary and secondary windings via <strong>mutual induction</strong> at constant frequency without moving parts.</p>
+              <h3>Core-Type vs Shell-Type Construction</h3>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Parameter</th><th>Core-Type Transformer</th><th>Shell-Type Transformer</th></tr></thead>
+                  <tbody>
+                    <tr><td>Arrangement</td><td>Windings surround the laminated core</td><td>Core surrounds the windings</td></tr>
+                    <tr><td>Magnetic Path</td><td>Single magnetic circuit</td><td>Double parallel magnetic path</td></tr>
+                    <tr><td>Cooling</td><td>Better (coils exposed to oil)</td><td>Less effective</td></tr>
+                    <tr><td>Application</td><td>High-voltage power transformers</td><td>Low-voltage high-current units</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Core Material:</strong> Laminated CRGO silicon steel sheets (0.35–0.5 mm) insulated with varnish to minimize eddy current and hysteresis losses.</p>
+            `
+          },
+          {
+            letter: "d",
+            title: "Transformer EMF Equation Derivation, Transformation Ratio & Losses/Efficiency",
+            tag: "10-Mark Derivation • Transformer Sim",
+            simType: "transformer",
+            notes: `
+              <h3>EMF Equation Derivation</h3>
+              <div class="eq-box">
+                Φ = Φ<sub>m</sub> sin(ωt) &nbsp;⇒&nbsp; e = −N (dΦ/dt) = −N ω Φ<sub>m</sub> cos(ωt)<br/>
+                E<sub>m</sub> = 2π f N Φ<sub>m</sub> &nbsp;⇒&nbsp; E<sub>rms</sub> = E<sub>m</sub>/√2 = <span class="res">4.44 · f · N · Φ<sub>m</sub></span><br/>
+                <span class="hl">Transformation Ratio: K = N₂/N₁ = E₂/E₁ = I₁/I₂</span>
+              </div>
+              <h3>Losses & Maximum Efficiency Condition</h3>
+              <ul>
+                <li><strong>Iron / Core Loss (P<sub>i</sub>):</strong> Hysteresis + Eddy current loss (constant at all loads).</li>
+                <li><strong>Copper Loss (P<sub>cu</sub>):</strong> I²R loss in windings (varies as square of load fraction <code>x²</code>).</li>
+                <li><strong>Efficiency:</strong> <code>η = Output / (Output + P<sub>i</sub> + P<sub>cu</sub>)</code>. Maximum efficiency occurs when <strong>P<sub>cu</sub> = P<sub>i</sub></strong>.</li>
+              </ul>
+            `
+          },
+          {
+            letter: "e",
+            title: "Worked 3-Phase & Transformer Numericals",
+            tag: "Solved Problems • Live Verifier",
+            simType: "three_star",
+            notes: `
+              <div class="num-box">
+                <div class="num-title">Problem 1: Balanced Star Load</div>
+                <p><strong>Given:</strong> 3 coils of R=12 Ω, X<sub>L</sub>=16 Ω in Star across 400 V, 50 Hz.</p>
+                <p>Z<sub>ph</sub> = √(12²+16²) = 20 Ω. V<sub>ph</sub> = 400/√3 = 230.9 V. I<sub>L</sub> = I<sub>ph</sub> = 230.9/20 = <strong>11.55 A</strong>.</p>
+                <p>P = √3 × 400 × 11.55 × 0.6 = <strong>4.8 kW</strong>.</p>
+                <span class="ans-pill">I<sub>L</sub> = 11.55 A | P = 4.8 kW</span>
+              </div>
+              <div class="num-box">
+                <div class="num-title">Problem 2: Transformer EMF & Efficiency</div>
+                <p><strong>Given:</strong> 20 kVA, 2200/220 V, 50 Hz, N₂ = 50 turns. Find N₁ & Φ<sub>m</sub>.</p>
+                <p>N₁ = 50 × (2200/220) = <strong>500 turns</strong>. Φ<sub>m</sub> = 220 / (4.44 × 50 × 50) = <strong>19.8 mWb</strong>.</p>
+                <span class="ans-pill">N₁ = 500 | Φ<sub>m</sub> = 19.8 mWb</span>
+              </div>
+            `
+          }
+        ]
+      },
+
+      /* ------------------------ MODULE 4 ------------------------ */
+      {
+        id: 4,
+        name: "Module 4: DC Machines & Three-Phase Induction Motors",
+        desc: "DC generator/motor principles, Back EMF, RMF, slip & torque–slip curve",
+        topics: [
+          {
+            letter: "a",
+            title: "DC Generator: Construction, Working Principle & EMF Equation",
+            tag: "10-Mark Theory • DC Machine Sim",
+            simType: "dc_motor",
+            notes: `
+              <h3>Main Constructional Parts</h3>
+              <ul>
+                <li><strong>Yoke:</strong> Outer magnetic return path and mechanical frame.</li>
+                <li><strong>Field Poles & Pole Shoes:</strong> Laminated poles generating main flux.</li>
+                <li><strong>Armature Core:</strong> Slotted laminated silicon steel drum.</li>
+                <li><strong>Commutator & Carbon Brushes:</strong> Split copper segments acting as a mechanical rectifier (AC → DC).</li>
+              </ul>
+              <div class="eq-box">
+                Generated EMF: <span class="res">E<sub>g</sub> = (P · Φ · Z · N) / (60 · A)</span> &nbsp;(V)<br/>
+                <span class="hl">Lap Winding:</span> A = P (high current) &nbsp;|&nbsp; <span class="hl">Wave Winding:</span> A = 2 (high voltage)
+              </div>
+            `
+          },
+          {
+            letter: "b",
+            title: "DC Motor: Working Principle, Back EMF, Voltage Equation & Types (Shunt, Series, Compound)",
+            tag: "10-Mark Theory • DC Motor Sim",
+            simType: "dc_motor",
+            notes: `
+              <h3>Principle & Back EMF</h3>
+              <p>A current-carrying conductor placed in a magnetic field experiences a mechanical force <code>F = B·I·l</code> (Fleming's Left-Hand Rule). As the armature rotates, it cuts flux and generates a <strong>Back EMF (E<sub>b</sub>)</strong> opposing supply voltage:</p>
+              <div class="eq-box">
+                Voltage Equation: <span class="hl">V = E<sub>b</sub> + I<sub>a</sub> · R<sub>a</sub></span> &nbsp;|&nbsp; Speed: <span class="res">N ∝ E<sub>b</sub> / Φ</span><br/>
+                Armature Torque: <strong>T<sub>a</sub> = 0.159 · (P · Φ · Z · I<sub>a</sub>) / A</strong> &nbsp;(N·m)
+              </div>
+            `
+          },
+          {
+            letter: "c",
+            title: "Characteristics & Applications of DC Motors + Speed Control Basics",
+            tag: "Comparison & Control • DC Motor Sim",
+            simType: "dc_motor",
+            notes: `
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Feature</th><th>DC Shunt Motor</th><th>DC Series Motor</th></tr></thead>
+                  <tbody>
+                    <tr><td>Field Winding</td><td>Parallel with armature (high R)</td><td>Series with armature (low R)</td></tr>
+                    <tr><td>Speed Regulation</td><td>Nearly constant speed</td><td>Very high speed at no-load</td></tr>
+                    <tr><td>Starting Torque</td><td>Moderate (T ∝ I<sub>a</sub>)</td><td>Very high (T ∝ I<sub>a</sub>²)</td></tr>
+                    <tr><td>Applications</td><td>Lathes, pumps, fans, blowers</td><td>Cranes, traction, hoists, lifts</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Speed Control Methods:</strong> Since <code>N ∝ (V − I<sub>a</sub>R<sub>a</sub>) / Φ</code>, speed is controlled via <em>Flux control</em> (above rated speed) or <em>Armature voltage/resistance control</em> (below rated speed).</p>
+            `
+          },
+          {
+            letter: "d",
+            title: "3-Phase Induction Motor: Construction (Squirrel Cage vs Slip Ring) & Working (RMF)",
+            tag: "10-Mark Theory • RMF Rotor Sim",
+            simType: "ind_motor",
+            notes: `
+              <h3>Rotating Magnetic Field (RMF)</h3>
+              <p>Balanced 3-phase currents in stator windings displaced by 120° produce a magnetic field of <strong>constant magnitude (1.5 Φ<sub>m</sub>)</strong> rotating at synchronous speed <code>N<sub>s</sub> = 120f / P</code>. By Lenz's law, rotor conductors experience induced EMF and torque chasing the RMF.</p>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Feature</th><th>Squirrel Cage Rotor</th><th>Slip-Ring (Wound) Rotor</th></tr></thead>
+                  <tbody>
+                    <tr><td>Rotor Bars</td><td>Skewed copper/Al bars shorted by rings</td><td>3-phase winding + slip rings</td></tr>
+                    <tr><td>External R</td><td>Cannot be added</td><td>Added for high starting torque</td></tr>
+                    <tr><td>Maintenance</td><td>Rugged, cheap, very low maintenance</td><td>Higher cost & brush wear</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "e",
+            title: "Slip, Rotor Frequency, Torque-Slip Curve & Starters",
+            tag: "Derivation & Curve • Interactive Slip Sim",
+            simType: "ind_motor",
+            notes: `
+              <div class="eq-box">
+                Synchronous Speed: <span class="res">N<sub>s</sub> = (120 · f) / P</span> &nbsp;(RPM)<br/>
+                Slip: <span class="hl">s = (N<sub>s</sub> − N) / N<sub>s</sub></span> &nbsp;|&nbsp; Rotor Frequency: <span class="res">f<sub>r</sub> = s · f</span>
+              </div>
+              <p><strong>Starters:</strong> Used to limit high starting current (5–8× rated). Common types: <em>DOL Starter</em> (small motors &lt; 5 HP), <em>Star-Delta Starter</em> (reduces starting voltage to 1/√3), and <em>Auto-Transformer Starter</em>.</p>
+            `
+          }
+        ]
+      },
+
+      /* ------------------------ MODULE 5 ------------------------ */
+      {
+        id: 5,
+        name: "Module 5: Domestic Wiring, Protective Devices, Earthing & Tariff",
+        desc: "Staircase wiring, MCB/ELCB, Plate/Pipe Earthing, shock first-aid & electricity bills",
+        topics: [
+          {
+            letter: "a",
+            title: "Domestic Wiring Systems, Two-Way Control of Lamp (Staircase Wiring) & Three-Way Control",
+            tag: "Clickable Interactive Wiring Sim",
+            simType: "wiring",
+            notes: `
+              <h3>Two-Way (Staircase) Switching Truth Table</h3>
+              <p>Uses two SPDT switches (S1 and S2) connected by two traveler wires so one lamp can be controlled independently from ground and top floors. <strong>Click S1 and S2 directly inside the simulation above!</strong></p>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Switch S1</th><th>Switch S2</th><th>Current Path</th><th>Lamp</th></tr></thead>
+                  <tbody>
+                    <tr><td>Position L1</td><td>Position L1</td><td>Complete (top traveler)</td><td><strong>ON</strong></td></tr>
+                    <tr><td>Position L1</td><td>Position L2</td><td>Open</td><td>OFF</td></tr>
+                    <tr><td>Position L2</td><td>Position L1</td><td>Open</td><td>OFF</td></tr>
+                    <tr><td>Position L2</td><td>Position L2</td><td>Complete (bottom traveler)</td><td><strong>ON</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "b",
+            title: "Protective Devices: Fuse (Rewirable & HRC), MCB & ELCB/RCCB Construction & Working",
+            tag: "Interactive Overload / Trip Sim",
+            simType: "protection",
+            notes: `
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Device</th><th>Protection Mechanism</th><th>Resets?</th><th>Protects Against</th></tr></thead>
+                  <tbody>
+                    <tr><td>Fuse (Kit-Kat / HRC)</td><td>Thin wire melts on excessive I²t heat</td><td>No (replace element)</td><td>Overload & Short-Circuit</td></tr>
+                    <tr><td>MCB</td><td>Bimetallic strip (thermal) + Solenoid (magnetic)</td><td>Yes (flip lever)</td><td>Overload & Short-Circuit</td></tr>
+                    <tr><td>ELCB / RCCB</td><td>CBCT senses I<sub>L</sub> − I<sub>N</sub> &gt; 30 mA leakage</td><td>Yes (clear leak first)</td><td>Human Electric Shock</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "c",
+            title: "Earthing: Need for Earthing, Plate Earthing & Pipe Earthing (Detailed Diagrams & Steps)",
+            tag: "Interactive Earthing Cross-Section",
+            simType: "earthing",
+            notes: `
+              <h3>Pipe Earthing vs Plate Earthing</h3>
+              <div class="table-wrap">
+                <table class="study-table">
+                  <thead><tr><th>Parameter</th><th>Pipe Earthing</th><th>Plate Earthing</th></tr></thead>
+                  <tbody>
+                    <tr><td>Electrode</td><td>GI Pipe (38 mm dia, 2.5 m long)</td><td>Copper (60×60 cm) or GI Plate</td></tr>
+                    <tr><td>Surrounding Fill</td><td>Alternate layers of charcoal & salt</td><td>Alternate layers of charcoal & salt</td></tr>
+                    <tr><td>Maintenance</td><td>Easy (pour water through funnel)</td><td>Difficult to inspect buried plate</td></tr>
+                    <tr><td>Usage</td><td>Most economical; domestic homes</td><td>Substations & heavy industrial loads</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            letter: "d",
+            title: "Electric Shock Precautions, First Aid & Energy Tariff Types (Block/Slab Rate)",
+            tag: "Interactive Slab Tariff Calculator",
+            simType: "tariff",
+            notes: `
+              <h3>First Aid for Electric Shock</h3>
+              <ol>
+                <li><strong>Disconnect power immediately</strong> (flip MCB/main switch). Never touch the victim bare-handed while live.</li>
+                <li>If power cannot be cut, pull the victim away using a <strong>dry wooden stick</strong> or rubber-insulated object.</li>
+                <li>Lay the victim flat, loosen tight clothing, check breathing/pulse, and begin <strong>CPR</strong> immediately while calling emergency services.</li>
+              </ol>
+              <p><strong>Tariff Types:</strong> Uniform Flat Rate, Block/Slab Rate (domestic), and Two-Part Tariff (<code>a·kW<sub>max</sub> + b·kWh</code> for industries).</p>
+            `
+          },
+          {
+            letter: "e",
+            title: "Worked Electricity Bill & Two-Part / Slab Tariff Numericals",
+            tag: "Live Domestic Bill Calculator",
+            simType: "tariff",
+            notes: `
+              <div class="num-box">
+                <div class="num-title">Worked Numerical — Monthly Slab Tariff Bill</div>
+                <p><strong>Given:</strong> 4 lamps (15 W, 5h), 2 fans (75 W, 8h), 1 geyser (2000 W, 1h) daily for 30 days. Slabs: 0–100 @ ₹4.50, &gt;100 @ ₹6.50, Fixed = ₹100.</p>
+                <p>Daily Wh = 300 + 1200 + 2000 = 3500 Wh = <strong>3.5 kWh/day</strong>. Monthly = 3.5 × 30 = <strong>105 Units</strong>.</p>
+                <p>Bill = ₹100 + (100 × 4.50) + (5 × 6.50) = <strong>₹582.50</strong>.</p>
+                <span class="ans-pill">Total Bill = ₹582.50</span>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    /* Flat list for Prev / Next navigation */
+    const FLAT_TOPICS = [];
+    CURRICULUM.forEach(m => {
+      m.topics.forEach(t => {
+        FLAT_TOPICS.push({ modId: m.id, modName: m.name, ...t });
+      });
+    });
+
+    /* App State */
+    const state = {
+      currentIndex: 0,
+      simType: "dc_series",
+      time: 0,
+      lastTs: 0,
+      // M1
+      dcV: 24, dcR1: 40, dcR2: 60, dcR3: 100,
+      // M2
+      acVrms: 230, acFreq: 50, acR: 50, acL: 180, acC: 55,
+      // M3
+      tpVline: 415, tpZ: 25, tpPf: 0.85,
+      xfV1: 230, xfN1: 500, xfN2: 250, xfLoad: 75,
+      // M4
+      dcMotorV: 220, dcMotorField: 1.0,
+      imPoles: 4, imFreq: 50, imSlip: 0.05,
+      // M5
+      sw1Pos: 0, sw2Pos: 0, mcbTripped: false,
+      protCurrent: 8, protRating: 10,
+      earthed: true, earthFault: false,
+      appliances: [
+        { name: "LED Bulb", watts: 12, qty: 6, hours: 5 },
+        { name: "Ceiling Fan", watts: 75, qty: 3, hours: 8 },
+        { name: "Refrigerator", watts: 180, qty: 1, hours: 10 },
+        { name: "Water Geyser", watts: 2000, qty: 1, hours: 0.75 },
+        { name: "Split AC", watts: 1500, qty: 1, hours: 3 }
+      ],
+      hitboxes: []
+    };
+
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+    const canvasWrap = document.getElementById("canvasWrap");
+    let cW = 600, cH = 320;
+
+    function resizeCanvas() {
+      const rect = canvasWrap.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cW = rect.width;
+      cH = rect.height;
+      canvas.width = Math.round(cW * dpr);
+      canvas.height = Math.round(cH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    /* ---------- View 1: Directory Rendering ---------- */
+    function renderDirectory(filter = "") {
+      const container = document.getElementById("modulesContainer");
+      container.innerHTML = "";
+      const q = filter.trim().toLowerCase();
+
+      CURRICULUM.forEach(mod => {
+        const filtered = mod.topics.filter(t =>
+          !q || t.title.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q) || mod.name.toLowerCase().includes(q)
+        );
+        if (filtered.length === 0) return;
+
+        const sec = document.createElement("section");
+        sec.innerHTML = `
+          <div class="mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-100">${mod.name}</h2>
+            <p class="text-xs sm:text-sm text-slate-400">${mod.desc}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        `;
+        const grid = sec.querySelector(".grid");
+
+        filtered.forEach(t => {
+          const flatIdx = FLAT_TOPICS.findIndex(x => x.modId === mod.id && x.letter === t.letter);
+          const card = document.createElement("div");
+          card.className = "topic-card flex items-start justify-between gap-3";
+          card.innerHTML = `
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="mono shrink-0 w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/40 text-sky-400 font-bold text-sm flex items-center justify-center">
+                ${t.letter})
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-[15px] font-semibold text-slate-100 leading-snug">${t.title}</h3>
+                <p class="text-xs text-slate-400 mt-1">${t.tag}</p>
+              </div>
+            </div>
+            <span class="text-sky-400 text-lg shrink-0 mt-1">→</span>
+          `;
+          card.onclick = () => openTopic(flatIdx);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(sec);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => renderDirectory(e.target.value));
+
+    /* ---------- View 2: Open Topic ---------- */
+    function openTopic(idx) {
+      state.currentIndex = idx;
+      const item = FLAT_TOPICS[idx];
+      state.simType = item.simType;
+
+      document.getElementById("directoryView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+
+      document.getElementById("topicBadge").textContent = `Module ${item.modId} • Topic ${item.letter}`;
+      document.getElementById("detailModuleLabel").textContent = item.modName;
+      document.getElementById("detailTitle").textContent = `${item.letter}) ${item.title}`;
+      document.getElementById("detailTag").textContent = item.tag;
+      document.getElementById("notesBody").innerHTML = item.notes;
+
+      document.getElementById("prevTopicBtn").disabled = idx === 0;
+      document.getElementById("nextTopicBtn").disabled = idx === FLAT_TOPICS.length - 1;
+      document.getElementById("nextTopicBtnBottom").disabled = idx === FLAT_TOPICS.length - 1;
+
+      renderSimToolbar();
+      renderControls();
+      updateReadouts();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setTimeout(resizeCanvas, 20);
+    }
+
+    function backToDirectory() {
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("directoryView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("backBtn").onclick = backToDirectory;
+    document.getElementById("backBtnBottom").onclick = backToDirectory;
+    document.getElementById("prevTopicBtn").onclick = () => { if (state.currentIndex > 0) openTopic(state.currentIndex - 1); };
+    document.getElementById("nextTopicBtn").onclick = () => { if (state.currentIndex < FLAT_TOPICS.length - 1) openTopic(state.currentIndex + 1); };
+    document.getElementById("nextTopicBtnBottom").onclick = () => { if (state.currentIndex < FLAT_TOPICS.length - 1) openTopic(state.currentIndex + 1); };
+
+    /* ---------- Simulation Toolbar & Controls ---------- */
+    function renderSimToolbar() {
+      const tb = document.getElementById("simToolbar");
+      const badge = document.getElementById("simModeBadge");
+      const hint = document.getElementById("canvasHint");
+      tb.innerHTML = "";
+      hint.textContent = "Live 60fps Blueprint Simulation";
+
+      const st = state.simType;
+      const labels = {
+        dc_series: "DC Series", dc_parallel: "DC Parallel", dc_kcl: "KCL / KVL Node",
+        ac_r: "Pure R", ac_rl: "Series RL (Lag)", ac_rc: "Series RC (Lead)", ac_res: "RLC Resonance",
+        three_star: "3-Φ Star (Y)", three_delta: "3-Φ Delta (Δ)", transformer: "1-Φ Transformer",
+        dc_motor: "DC Motor", ind_motor: "RMF & Slip Curve",
+        wiring: "Staircase Wiring", protection: "Fuse / MCB Trip", earthing: "Earthing Safety", tariff: "kWh Breakdown"
+      };
+      badge.textContent = labels[st] || st;
+
+      const addBtn = (text, active, cls, onClick) => {
+        const b = document.createElement("button");
+        b.className = `mono text-[11px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition ${cls || (active ? "bg-sky-400/15 border-sky-400 text-sky-300" : "bg-slate-900 border-slate-700 text-slate-300 hover:border-sky-400")}`;
+        b.textContent = text;
+        b.onclick = onClick;
+        tb.appendChild(b);
+      };
+
+      if (st.startsWith("dc_") && st !== "dc_motor") {
+        addBtn("Series", st === "dc_series", "", () => { state.simType = "dc_series"; renderSimToolbar(); updateReadouts(); });
+        addBtn("Parallel", st === "dc_parallel", "", () => { state.simType = "dc_parallel"; renderSimToolbar(); updateReadouts(); });
+      } else if (st.startsWith("ac_")) {
+        addBtn("Pure R", st === "ac_r", "", () => { state.simType = "ac_r"; state.acL = 0; state.acC = 0; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn("RL Lag", st === "ac_rl", "", () => { state.simType = "ac_rl"; state.acL = 180; state.acC = 0; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn("RC Lead", st === "ac_rc", "", () => { state.simType = "ac_rc"; state.acL = 0; state.acC = 55; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn("RLC Res", st === "ac_res", "", () => { state.simType = "ac_res"; state.acL = 150; state.acC = 67.5; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "three_star" || st === "three_delta") {
+        addBtn("Star (Y)", st === "three_star", "", () => { state.simType = "three_star"; renderSimToolbar(); updateReadouts(); });
+        addBtn("Delta (Δ)", st === "three_delta", "", () => { state.simType = "three_delta"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "wiring") {
+        hint.textContent = "Click Switch S1 or S2 directly on canvas";
+        addBtn("Fault Trip", false, "bg-red-500/15 border-red-500 text-red-400", () => { state.mcbTripped = true; updateReadouts(); });
+        addBtn("Reset MCB", false, "bg-emerald-500/15 border-emerald-500 text-emerald-400", () => { state.mcbTripped = false; updateReadouts(); });
+      } else if (st === "earthing") {
+        addBtn(state.earthed ? "Earthing: ON" : "Earthing: OFF", state.earthed, state.earthed ? "bg-emerald-500/15 border-emerald-500 text-emerald-400" : "bg-red-500/15 border-red-500 text-red-400", () => { state.earthed = !state.earthed; renderSimToolbar(); updateReadouts(); });
+        addBtn(state.earthFault ? "Clear Fault" : "Inject Fault", state.earthFault, "bg-amber-500/15 border-amber-500 text-amber-400", () => { state.earthFault = !state.earthFault; renderSimToolbar(); updateReadouts(); });
+      }
+    }
+
+    function addSlider(grid, label, min, max, step, val, unit, onChange) {
+      const id = "s_" + Math.random().toString(36).slice(2, 8);
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-slate-200 font-semibold">${label}</span>
+          <span id="${id}" class="mono text-amber-400 font-bold">${val} ${unit}</span>
+        </div>
+        <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" />
+      `;
+      div.querySelector("input").addEventListener("input", e => {
+        const v = parseFloat(e.target.value);
+        document.getElementById(id).textContent = `${v} ${unit}`;
+        onChange(v);
+        updateReadouts();
+      });
+      grid.appendChild(div);
+    }
+
+    function renderControls() {
+      const box = document.getElementById("controlsBox");
+      box.innerHTML = "";
+      const st = state.simType;
+
+      if (st === "tariff") {
+        box.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm">
+              <thead><tr class="text-slate-400 mono border-b border-slate-800"><th class="text-left py-2">Appliance</th><th class="py-2">W</th><th class="py-2">Qty</th><th class="py-2">Hrs/day</th><th class="py-2 text-right">kWh/mo</th></tr></thead>
+              <tbody>${state.appliances.map((a, i) => `
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2 text-slate-200">${a.name}</td>
+                  <td class="py-2 text-center mono text-slate-400">${a.watts}</td>
+                  <td class="py-2 text-center"><input type="number" min="0" max="20" value="${a.qty}" data-i="${i}" data-f="qty" class="w-14 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-center mono text-sky-400" /></td>
+                  <td class="py-2 text-center"><input type="number" min="0" max="24" step="0.25" value="${a.hours}" data-i="${i}" data-f="hours" class="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-center mono text-sky-400" /></td>
+                  <td id="tk_${i}" class="py-2 text-right mono text-emerald-400 font-bold">${((a.watts * a.qty * a.hours * 30) / 1000).toFixed(1)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        box.querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+          const i = +inp.dataset.i, f = inp.dataset.f;
+          state.appliances[i][f] = Math.max(0, parseFloat(inp.value) || 0);
+          const a = state.appliances[i];
+          document.getElementById(`tk_${i}`).textContent = ((a.watts * a.qty * a.hours * 30) / 1000).toFixed(1);
+          updateReadouts();
+        }));
+        return;
+      }
+
+      if (st === "wiring") {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-300">
+            <span>Toggle two-way switches S1 and S2:</span>
+            <div class="flex gap-2">
+              <button id="tS1" class="px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400 text-sky-300 font-semibold cursor-pointer">Toggle S1</button>
+              <button id="tS2" class="px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400 text-sky-300 font-semibold cursor-pointer">Toggle S2</button>
+            </div>
+          </div>
+        `;
+        box.querySelector("#tS1").onclick = () => { state.sw1Pos ^= 1; updateReadouts(); };
+        box.querySelector("#tS2").onclick = () => { state.sw2Pos ^= 1; updateReadouts(); };
+        return;
+      }
+
+      if (st === "earthing") {
+        box.innerHTML = `<p class="text-xs sm:text-sm text-slate-400">Use <strong>Inject Fault</strong> and toggle <strong>Earthing ON/OFF</strong> above to see how the earth wire safely diverts leakage current away from a human body.</p>`;
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4";
+      box.appendChild(grid);
+
+      if (st.startsWith("dc_") && st !== "dc_motor") {
+        addSlider(grid, "Supply V", 5, 240, 1, state.dcV, "V", v => state.dcV = v);
+        addSlider(grid, "R₁", 10, 500, 5, state.dcR1, "Ω", v => state.dcR1 = v);
+        addSlider(grid, "R₂", 10, 500, 5, state.dcR2, "Ω", v => state.dcR2 = v);
+        addSlider(grid, "R₃", 10, 500, 5, state.dcR3, "Ω", v => state.dcR3 = v);
+      } else if (st.startsWith("ac_")) {
+        addSlider(grid, "Vrms", 50, 440, 5, state.acVrms, "V", v => state.acVrms = v);
+        addSlider(grid, "Frequency (f)", 10, 120, 1, state.acFreq, "Hz", v => state.acFreq = v);
+        addSlider(grid, "R", 10, 200, 5, state.acR, "Ω", v => state.acR = v);
+        addSlider(grid, "L", 0, 500, 5, state.acL, "mH", v => state.acL = v);
+        addSlider(grid, "C", 0, 200, 2.5, state.acC, "µF", v => state.acC = v);
+      } else if (st === "three_star" || st === "three_delta") {
+        addSlider(grid, "Line Vʟ", 200, 660, 5, state.tpVline, "V", v => state.tpVline = v);
+        addSlider(grid, "Phase Z", 10, 100, 1, state.tpZ, "Ω", v => state.tpZ = v);
+        addSlider(grid, "Power Factor", 0.4, 1.0, 0.01, state.tpPf, "", v => state.tpPf = v);
+      } else if (st === "transformer") {
+        addSlider(grid, "Primary V₁", 110, 440, 5, state.xfV1, "V", v => state.xfV1 = v);
+        addSlider(grid, "Primary N₁", 100, 1000, 20, state.xfN1, "T", v => state.xfN1 = v);
+        addSlider(grid, "Secondary N₂", 50, 1200, 20, state.xfN2, "T", v => state.xfN2 = v);
+        addSlider(grid, "Load", 0, 100, 5, state.xfLoad, "%", v => state.xfLoad = v);
+      } else if (st === "dc_motor") {
+        addSlider(grid, "Armature V", 60, 300, 5, state.dcMotorV, "V", v => state.dcMotorV = v);
+        addSlider(grid, "Field Flux Φ", 0.5, 1.5, 0.05, state.dcMotorField, "pu", v => state.dcMotorField = v);
+      } else if (st === "ind_motor") {
+        addSlider(grid, "Poles (P)", 2, 8, 2, state.imPoles, "P", v => state.imPoles = v);
+        addSlider(grid, "Freq (f)", 25, 80, 1, state.imFreq, "Hz", v => state.imFreq = v);
+        addSlider(grid, "Slip (s)", 0.01, 0.25, 0.01, state.imSlip, "", v => state.imSlip = v);
+      } else if (st === "protection") {
+        addSlider(grid, "Load Current", 2, 40, 1, state.protCurrent, "A", v => state.protCurrent = v);
+        addSlider(grid, "MCB Rating", 6, 25, 1, state.protRating, "A", v => state.protRating = v);
+      }
+    }
+
+    function computeAC() {
+      const w = 2 * Math.PI * state.acFreq;
+      const XL = w * (state.acL / 1000);
+      const XC = state.acC > 0 ? 1 / (w * (state.acC / 1e6)) : 0;
+      const X = XL - XC;
+      const Z = Math.hypot(state.acR, X);
+      const phi = Math.atan2(X, state.acR);
+      const Irms = state.acVrms / Math.max(Z, 0.001);
+      const pf = Math.cos(phi);
+      const P = state.acVrms * Irms * pf;
+      const S = state.acVrms * Irms;
+      return { Z, phi, phiDeg: phi * 180 / Math.PI, Irms, pf, P, S };
+    }
+
+    function computeTariff() {
+      let totalKwh = 0;
+      state.appliances.forEach(a => totalKwh += (a.watts * a.qty * a.hours * 30) / 1000);
+      const u1 = Math.min(totalKwh, 100);
+      const u2 = Math.min(Math.max(totalKwh - 100, 0), 100);
+      const u3 = Math.max(totalKwh - 200, 0);
+      return { totalKwh, bill: 120 + u1 * 4.5 + u2 * 6.5 + u3 * 8.2 };
+    }
+
+    function setReadouts(items) {
+      document.getElementById("readoutsGrid").innerHTML = items.map(it => `
+        <div class="rounded-xl bg-[#0b1120] border border-slate-800 px-3 py-2.5">
+          <div class="mono text-[10px] uppercase tracking-wider text-slate-400">${it.l}</div>
+          <div class="mono text-sm sm:text-base font-bold ${it.c || "text-sky-400"} mt-0.5">${it.v}</div>
+        </div>
+      `).join("");
+    }
+
+    function updateReadouts() {
+      const st = state.simType;
+      if (st === "dc_series") {
+        const Req = state.dcR1 + state.dcR2 + state.dcR3, I = state.dcV / Req;
+        setReadouts([
+          { l: "Req", v: `${Req.toFixed(1)} Ω` },
+          { l: "Current I", v: `${I.toFixed(3)} A`, c: "text-amber-400" },
+          { l: "Power P", v: `${(state.dcV * I).toFixed(2)} W`, c: "text-emerald-400" },
+          { l: "Mode", v: "Series" }
+        ]);
+      } else if (st === "dc_parallel" || st === "dc_kcl") {
+        const Req = 1 / (1 / state.dcR1 + 1 / state.dcR2 + 1 / state.dcR3), I = state.dcV / Req;
+        setReadouts([
+          { l: "Req", v: `${Req.toFixed(2)} Ω` },
+          { l: "Total I", v: `${I.toFixed(2)} A`, c: "text-amber-400" },
+          { l: "Power P", v: `${(state.dcV * I).toFixed(1)} W`, c: "text-emerald-400" },
+          { l: "Mode", v: "Parallel" }
+        ]);
+      } else if (st.startsWith("ac_")) {
+        const ac = computeAC();
+        setReadouts([
+          { l: "Impedance Z", v: `${ac.Z.toFixed(1)} Ω` },
+          { l: "Current I", v: `${ac.Irms.toFixed(2)} A`, c: "text-amber-400" },
+          { l: "Power Factor", v: `${ac.pf.toFixed(2)} (${ac.phiDeg.toFixed(0)}°)` },
+          { l: "Active Power", v: `${(ac.P / 1000).toFixed(2)} kW`, c: "text-emerald-400" }
+        ]);
+      } else if (st === "three_star" || st === "three_delta") {
+        const star = st === "three_star";
+        const Vph = star ? state.tpVline / Math.sqrt(3) : state.tpVline;
+        const Iph = Vph / state.tpZ;
+        const IL = star ? Iph : Math.sqrt(3) * Iph;
+        const P = Math.sqrt(3) * state.tpVline * IL * state.tpPf;
+        setReadouts([
+          { l: "Vʟ / Vph", v: `${state.tpVline}/${Vph.toFixed(0)}V` },
+          { l: "Iʟ / Iph", v: `${IL.toFixed(1)}/${Iph.toFixed(1)}A`, c: "text-amber-400" },
+          { l: "Power P", v: `${(P / 1000).toFixed(2)} kW`, c: "text-emerald-400" },
+          { l: "Connection", v: star ? "Star (Y)" : "Delta (Δ)" }
+        ]);
+      } else if (st === "transformer") {
+        const K = state.xfN2 / state.xfN1, V2 = state.xfV1 * K;
+        const x = state.xfLoad / 100, Po = 10000 * x * 0.85;
+        const eff = Po > 0 ? (Po / (Po + 120 + 240 * x * x)) * 100 : 0;
+        setReadouts([
+          { l: "Ratio K", v: `${K.toFixed(2)}`, c: "text-amber-400" },
+          { l: "V₂", v: `${V2.toFixed(1)} V` },
+          { l: "Type", v: K > 1 ? "Step-Up" : "Step-Down" },
+          { l: "Efficiency", v: `${eff.toFixed(1)} %`, c: "text-emerald-400" }
+        ]);
+      } else if (st === "dc_motor") {
+        const Eb = state.dcMotorV * 0.84, Ia = (state.dcMotorV - Eb) / 1.2;
+        const rpm = Math.round((Eb / Math.max(state.dcMotorField, 0.2)) * 8.2);
+        setReadouts([
+          { l: "Speed N", v: `${rpm} RPM`, c: "text-emerald-400" },
+          { l: "Back EMF", v: `${Eb.toFixed(1)} V` },
+          { l: "Armature Iₐ", v: `${Ia.toFixed(1)} A`, c: "text-amber-400" },
+          { l: "Flux Φ", v: `${state.dcMotorField.toFixed(2)} pu` }
+        ]);
+      } else if (st === "ind_motor") {
+        const Ns = (120 * state.imFreq) / state.imPoles, N = Ns * (1 - state.imSlip);
+        setReadouts([
+          { l: "Ns (Sync)", v: `${Ns.toFixed(0)} RPM` },
+          { l: "Rotor N", v: `${N.toFixed(0)} RPM`, c: "text-emerald-400" },
+          { l: "Slip %", v: `${(state.imSlip * 100).toFixed(1)} %`, c: "text-amber-400" },
+          { l: "Rotor Freq", v: `${(state.imSlip * state.imFreq).toFixed(2)} Hz` }
+        ]);
+      } else if (st === "wiring") {
+        const on = !state.mcbTripped && (state.sw1Pos === state.sw2Pos);
+        setReadouts([
+          { l: "Switch S1", v: state.sw1Pos ? "L2" : "L1" },
+          { l: "Switch S2", v: state.sw2Pos ? "L2" : "L1" },
+          { l: "Lamp", v: on ? "ON" : "OFF", c: on ? "text-emerald-400" : "text-slate-400" },
+          { l: "MCB", v: state.mcbTripped ? "TRIPPED" : "CLOSED", c: state.mcbTripped ? "text-red-400" : "text-emerald-400" }
+        ]);
+      } else if (st === "protection") {
+        const ratio = state.protCurrent / state.protRating;
+        const status = ratio <= 1 ? "NORMAL" : ratio < 2 ? "OVERLOAD" : "MAG TRIP";
+        const col = ratio <= 1 ? "text-emerald-400" : ratio < 2 ? "text-amber-400" : "text-red-400";
+        setReadouts([
+          { l: "Load I", v: `${state.protCurrent} A`, c: "text-amber-400" },
+          { l: "Rating Iₙ", v: `${state.protRating} A` },
+          { l: "Ratio I/Iₙ", v: `${ratio.toFixed(2)}×` },
+          { l: "Status", v: status, c: col }
+        ]);
+      } else if (st === "earthing") {
+        setReadouts([
+          { l: "Earth Path", v: state.earthed ? "CONNECTED" : "MISSING", c: state.earthed ? "text-emerald-400" : "text-red-400" },
+          { l: "Fault", v: state.earthFault ? "ACTIVE" : "NONE", c: state.earthFault ? "text-amber-400" : "text-slate-300" },
+          { l: "Safety", v: !state.earthFault ? "SAFE" : state.earthed ? "SAFE (Diverted)" : "SHOCK HAZARD!", c: (!state.earthFault || state.earthed) ? "text-emerald-400" : "text-red-400" }
+        ]);
+      } else if (st === "tariff") {
+        const t = computeTariff();
+        setReadouts([
+          { l: "Monthly Units", v: `${t.totalKwh.toFixed(1)} kWh`, c: "text-amber-400" },
+          { l: "Fixed Charge", v: "₹120" },
+          { l: "Est. Total Bill", v: `₹${t.bill.toFixed(0)}`, c: "text-emerald-400" }
+        ]);
+      }
+    }
+
+    /* ---------- Canvas Blueprint Renderer ---------- */
+    function drawGrid() {
+      ctx.fillStyle = "#070d18";
+      ctx.fillRect(0, 0, cW, cH);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= cW; x += 26) { ctx.moveTo(x, 0); ctx.lineTo(x, cH); }
+      for (let y = 0; y <= cH; y += 26) { ctx.moveTo(0, y); ctx.lineTo(cW, y); }
+      ctx.stroke();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, label) {
+      const a = Math.atan2(y2 - y1, x2 - x1);
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 8 * Math.cos(a - 0.4), y2 - 8 * Math.sin(a - 0.4));
+      ctx.lineTo(x2 - 8 * Math.cos(a + 0.4), y2 - 8 * Math.sin(a + 0.4));
+      ctx.closePath(); ctx.fill();
+      if (label) {
+        ctx.font = "bold 10px ui-monospace, monospace"; ctx.textAlign = "center";
+        ctx.fillText(label, x2 + Math.cos(a) * 12, y2 + Math.sin(a) * 12 + 3);
+      }
+    }
+
+    function drawResistor(x, y, horiz, label, val) {
+      ctx.save(); ctx.translate(x, y); if (!horiz) ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = "#070d18"; ctx.fillRect(-24, -9, 48, 18);
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-24, 0);
+      [-18, -10, -2, 6, 14, 20].forEach((px, i) => ctx.lineTo(px, i % 2 === 0 ? -7 : 7));
+      ctx.lineTo(24, 0); ctx.stroke();
+      if (!horiz) ctx.rotate(-Math.PI / 2);
+      ctx.font = "bold 10px ui-monospace, monospace"; ctx.fillStyle = "#f1f5f9";
+      ctx.textAlign = horiz ? "center" : "left";
+      if (horiz) { ctx.fillText(label, 0, -14); ctx.fillStyle = "#f59e0b"; ctx.fillText(val, 0, 22); }
+      else { ctx.fillText(label, 12, -2); ctx.fillStyle = "#f59e0b"; ctx.fillText(val, 12, 11); }
+      ctx.restore();
+    }
+
+    function drawDots(pts, speed, count) {
+      let tot = 0, segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segs.push(l); tot += l;
+      }
+      const off = ((state.time * speed) % tot + tot) % tot;
+      ctx.fillStyle = "#f59e0b";
+      for (let k = 0; k < count; k++) {
+        let d = (off + (k / count) * tot) % tot;
+        for (let i = 0; i < segs.length; i++) {
+          if (d <= segs[i]) {
+            const t = d / segs[i];
+            ctx.beginPath();
+            ctx.arc(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, 3.5, 0, Math.PI * 2);
+            ctx.fill(); break;
+          }
+          d -= segs[i];
+        }
+      }
+    }
+
+    function renderDC() {
+      const cx = cW / 2, cy = cH / 2 + 4;
+      const l = Math.max(60, cx - Math.min(200, cW * 0.35)), r = cW - l;
+      const t = Math.max(55, cy - 78), b = Math.min(cH - 42, cy + 80);
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.8;
+      if (state.simType === "dc_series") {
+        const I = state.dcV / (state.dcR1 + state.dcR2 + state.dcR3);
+        ctx.strokeRect(l, t, r - l, b - t);
+        drawDots([[l, b], [l, t], [r, t], [r, b], [l, b]], Math.min(180, 18 + I * 85), 18);
+        drawResistor(l + (r - l) * 0.3, t, true, "R₁", state.dcR1 + "Ω");
+        drawResistor(l + (r - l) * 0.7, t, true, "R₂", state.dcR2 + "Ω");
+        drawResistor(r, cy, false, "R₃", state.dcR3 + "Ω");
+      } else {
+        const x1 = l + (r - l) * 0.36, x2 = l + (r - l) * 0.68, x3 = r;
+        ctx.beginPath();
+        ctx.moveTo(l, t); ctx.lineTo(x3, t); ctx.moveTo(l, b); ctx.lineTo(x3, b);
+        ctx.moveTo(l, t); ctx.lineTo(l, b); ctx.moveTo(x1, t); ctx.lineTo(x1, b);
+        ctx.moveTo(x2, t); ctx.lineTo(x2, b); ctx.moveTo(x3, t); ctx.lineTo(x3, b); ctx.stroke();
+        drawDots([[l, b], [l, t], [x1, t], [x1, b], [l, b]], 48, 8);
+        drawDots([[x1, t], [x2, t], [x2, b], [x1, b]], 36, 7);
+        drawDots([[x2, t], [x3, t], [x3, b], [x2, b]], 26, 7);
+        drawResistor(x1, cy, false, "R₁", state.dcR1 + "Ω");
+        drawResistor(x2, cy, false, "R₂", state.dcR2 + "Ω");
+        drawResistor(x3, cy, false, "R₃", state.dcR3 + "Ω");
+      }
+      ctx.fillStyle = "#070d18"; ctx.fillRect(l - 14, cy - 18, 28, 36);
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(l - 12, cy - 6); ctx.lineTo(l + 12, cy - 6); ctx.moveTo(l - 7, cy + 6); ctx.lineTo(l + 7, cy + 6); ctx.stroke();
+      ctx.fillStyle = "#10b981"; ctx.font = "bold 11px ui-monospace, monospace"; ctx.textAlign = "right";
+      ctx.fillText(state.dcV + "V", l - 18, cy + 4);
+    }
+
+    function renderAC() {
+      const ac = computeAC();
+      const splitX = cW * 0.58, pad = 22, wW = splitX - pad * 1.4, wY = cH * 0.52, wH = cH - 80;
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(pad, wY); ctx.lineTo(pad + wW, wY); ctx.stroke();
+      const w = state.time * (state.acFreq / 50) * 3.2;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const x = pad + (i / 100) * wW, y = wY - Math.sin((i / 100) * Math.PI * 4 - w) * (wH * 0.36);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      } ctx.stroke();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const x = pad + (i / 100) * wW, y = wY - Math.sin((i / 100) * Math.PI * 4 - w - ac.phi) * (wH * 0.24);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      } ctx.stroke();
+      const px = splitX + (cW - splitX) * 0.5, py = cH * 0.48, R = Math.min(72, (cW - splitX) * 0.33);
+      ctx.strokeStyle = "rgba(148,163,184,0.22)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.stroke();
+      drawArrow(px, py, px + Math.cos(-w) * R, py + Math.sin(-w) * R, "#38bdf8", "V");
+      drawArrow(px, py, px + Math.cos(-w + ac.phi) * R * 0.76, py + Math.sin(-w + ac.phi) * R * 0.76, "#f59e0b", "I");
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10px ui-monospace,monospace"; ctx.textAlign = "center";
+      ctx.fillText(`φ = ${ac.phiDeg.toFixed(1)}° | PF = ${ac.pf.toFixed(2)}`, px, cH - 18);
+    }
+
+    function renderThreePhase() {
+      const splitX = cW * 0.58, pad = 22, wW = splitX - pad * 1.4, wY = cH * 0.52, wH = cH - 80;
+      const ph = [{ n: "R", s: 0, c: "#ef4444" }, { n: "Y", s: 2 * Math.PI / 3, c: "#f59e0b" }, { n: "B", s: 4 * Math.PI / 3, c: "#38bdf8" }];
+      const w = state.time * 2.8;
+      ph.forEach(p => {
+        ctx.strokeStyle = p.c; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let i = 0; i <= 90; i++) {
+          const x = pad + (i / 90) * wW, y = wY - Math.sin((i / 90) * Math.PI * 3.2 - w - p.s) * (wH * 0.36);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        } ctx.stroke();
+      });
+      const px = splitX + (cW - splitX) * 0.5, py = cH * 0.5, R = Math.min(72, (cW - splitX) * 0.35);
+      ph.forEach(p => drawArrow(px, py, px + Math.cos(-w - p.s) * R, py + Math.sin(-w - p.s) * R, p.c, p.n));
+    }
+
+    function renderTransformer() {
+      const cx = cW / 2, cy = cH / 2 + 4, cw = Math.min(280, cW * 0.6), ch = 160, x0 = cx - cw / 2, y0 = cy - ch / 2;
+      ctx.fillStyle = "#334155"; ctx.fillRect(x0, y0, cw, ch);
+      ctx.fillStyle = "#070d18"; ctx.fillRect(x0 + 32, y0 + 32, cw - 64, ch - 64);
+      const flux = Math.sin(state.time * 4.5);
+      ctx.strokeStyle = `rgba(56,189,248,${0.3 + 0.6 * Math.abs(flux)})`; ctx.lineWidth = 2.5;
+      ctx.setLineDash([8, 6]); ctx.lineDashOffset = -state.time * 36 * (flux >= 0 ? 1 : -1);
+      ctx.strokeRect(x0 + 16, y0 + 16, cw - 32, ch - 32); ctx.setLineDash([]);
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4;
+      for (let i = 0; i < 6; i++) { const yy = y0 + 34 + i * 16; ctx.beginPath(); ctx.moveTo(x0 - 10, yy); ctx.lineTo(x0 + 40, yy + 3); ctx.stroke(); }
+      ctx.strokeStyle = "#10b981";
+      for (let i = 0; i < 5; i++) { const yy = y0 + 40 + i * 19; ctx.beginPath(); ctx.moveTo(x0 + cw - 40, yy); ctx.lineTo(x0 + cw + 10, yy + 3); ctx.stroke(); }
+      ctx.fillStyle = "#f59e0b"; ctx.font = "bold 11px ui-monospace,monospace"; ctx.textAlign = "right";
+      ctx.fillText(`V₁=${state.xfV1}V`, x0 - 16, cy);
+      ctx.fillStyle = "#10b981"; ctx.textAlign = "left";
+      ctx.fillText(`V₂=${(state.xfV1 * state.xfN2 / state.xfN1).toFixed(0)}V`, x0 + cw + 16, cy);
+    }
+
+    function renderDCMotor() {
+      const cx = cW / 2, cy = cH / 2 + 4;
+      ctx.fillStyle = "rgba(239,68,68,0.22)"; ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2;
+      ctx.fillRect(cx - 160, cy - 64, 54, 128); ctx.strokeRect(cx - 160, cy - 64, 54, 128);
+      ctx.fillStyle = "#ef4444"; ctx.font = "bold 22px ui-monospace,monospace"; ctx.textAlign = "center"; ctx.fillText("N", cx - 133, cy + 7);
+      ctx.fillStyle = "rgba(56,189,248,0.22)"; ctx.strokeStyle = "#38bdf8";
+      ctx.fillRect(cx + 106, cy - 64, 54, 128); ctx.strokeRect(cx + 106, cy - 64, 54, 128);
+      ctx.fillStyle = "#38bdf8"; ctx.fillText("S", cx + 133, cy + 7);
+      const t = state.time * (state.dcMotorV / 220) / Math.max(state.dcMotorField, 0.4) * 3.6;
+      const rx = Math.cos(t) * 64, ry = Math.sin(t) * 44;
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(cx - rx, cy - ry); ctx.lineTo(cx + rx, cy + ry); ctx.stroke();
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(cx - rx, cy - ry, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(cx + rx, cy + ry, 8, 0, Math.PI * 2); ctx.fill();
+      drawArrow(cx - rx, cy - ry, cx - rx, cy - ry - 26, "#10b981", "F");
+      drawArrow(cx + rx, cy + ry, cx + rx, cy + ry + 26, "#10b981", "F");
+    }
+
+    function renderInductionMotor() {
+      const cx = cW * 0.32, cy = cH * 0.5, R = Math.min(84, cW * 0.21);
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      const wS = (state.imFreq / state.imPoles) * 0.22, aS = state.time * wS, aR = state.time * wS * (1 - state.imSlip);
+      drawArrow(cx, cy, cx + Math.cos(aS) * (R - 2), cy + Math.sin(aS) * (R - 2), "#38bdf8", "RMF");
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.6, 0, Math.PI * 2); ctx.stroke();
+      drawArrow(cx, cy, cx + Math.cos(aR) * R * 0.48, cy + Math.sin(aR) * R * 0.48, "#10b981", "Rotor");
+      const gx = cW * 0.58, gy = cH - 42, gW = cW - gx - 26, gH = cH - 92;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(gx, gy - gH); ctx.lineTo(gx, gy); ctx.lineTo(gx + gW, gy); ctx.stroke();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.3; ctx.beginPath();
+      const sm = 0.16;
+      for (let i = 0; i <= 50; i++) {
+        const s = (i / 50) * 0.35, T = (2 * s / sm) / (1 + (s / sm) ** 2);
+        const x = gx + (s / 0.35) * gW, y = gy - T * gH * 0.85;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      } ctx.stroke();
+      const cT = (2 * state.imSlip / sm) / (1 + (state.imSlip / sm) ** 2);
+      ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(gx + (state.imSlip / 0.35) * gW, gy - cT * gH * 0.85, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function renderWiring() {
+      state.hitboxes = [];
+      const cy = cH / 2 + 4, lx = Math.max(45, cW * 0.1), s1 = cW * 0.32, s2 = cW * 0.58, lamp = cW * 0.82;
+      const yt = cy - 36, yb = cy + 36, on = !state.mcbTripped && (state.sw1Pos === state.sw2Pos);
+      ctx.fillStyle = state.mcbTripped ? "rgba(239,68,68,0.2)" : "rgba(16,185,129,0.2)";
+      ctx.strokeStyle = state.mcbTripped ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.2;
+      ctx.fillRect(lx, cy - 20, 42, 40); ctx.strokeRect(lx, cy - 20, 42, 40);
+      ctx.fillStyle = state.mcbTripped ? "#ef4444" : "#10b981"; ctx.font = "bold 9px ui-monospace,monospace"; ctx.textAlign = "center";
+      ctx.fillText("MCB", lx + 21, cy - 3); ctx.fillText(state.mcbTripped ? "TRIP" : "ON", lx + 21, cy + 11);
+      ctx.strokeStyle = state.mcbTripped ? "#475569" : "#ef4444"; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(lx + 42, cy); ctx.lineTo(s1, cy); ctx.stroke();
+      ctx.strokeStyle = (!state.mcbTripped && state.sw1Pos === 0) ? "#f59e0b" : "#334155";
+      ctx.beginPath(); ctx.moveTo(s1 + 26, yt); ctx.lineTo(s2 - 26, yt); ctx.stroke();
+      ctx.strokeStyle = (!state.mcbTripped && state.sw1Pos === 1) ? "#f59e0b" : "#334155";
+      ctx.beginPath(); ctx.moveTo(s1 + 26, yb); ctx.lineTo(s2 - 26, yb); ctx.stroke();
+      ctx.strokeStyle = on ? "#f59e0b" : "#475569";
+      ctx.beginPath(); ctx.moveTo(s2, cy); ctx.lineTo(lamp, cy); ctx.stroke();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(s1, cy); ctx.lineTo(s1 + 26, state.sw1Pos === 0 ? yt : yb); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(s2, cy); ctx.lineTo(s2 - 26, state.sw2Pos === 0 ? yt : yb); ctx.stroke();
+      ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px ui-monospace,monospace";
+      ctx.fillText("S1", s1, cy + 60); ctx.fillText("S2", s2, cy + 60);
+      state.hitboxes.push({ x: s1 - 26, y: cy - 55, w: 70, h: 110, action: () => { state.sw1Pos ^= 1; updateReadouts(); } });
+      state.hitboxes.push({ x: s2 - 44, y: cy - 55, w: 70, h: 110, action: () => { state.sw2Pos ^= 1; updateReadouts(); } });
+      if (on) {
+        const g = ctx.createRadialGradient(lamp, cy, 3, lamp, cy, 46);
+        g.addColorStop(0, "rgba(245,158,11,0.85)"); g.addColorStop(1, "rgba(245,158,11,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lamp, cy, 46, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = on ? "#f59e0b" : "#1e293b"; ctx.strokeStyle = on ? "#fef3c7" : "#64748b"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(lamp, cy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = on ? "#070d18" : "#94a3b8"; ctx.fillText(on ? "ON" : "OFF", lamp, cy + 4);
+    }
+
+    function renderProtection() {
+      const ratio = state.protCurrent / state.protRating;
+      const barW = cW * 0.66, x0 = (cW - barW) / 2, y0 = cH * 0.44;
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(x0, y0, barW, 34);
+      const pct = Math.min(1, ratio / 2.5);
+      ctx.fillStyle = ratio <= 1 ? "#10b981" : ratio < 2 ? "#f59e0b" : "#ef4444";
+      ctx.fillRect(x0, y0, barW * pct, 34);
+      // Rating marker
+      const rx = x0 + barW * (1 / 2.5);
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(rx, y0 - 10); ctx.lineTo(rx, y0 + 44); ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px ui-monospace,monospace"; ctx.textAlign = "center";
+      ctx.fillText(`Rated ${state.protRating}A`, rx, y0 - 16);
+      ctx.fillStyle = ratio <= 1 ? "#10b981" : ratio < 2 ? "#f59e0b" : "#ef4444";
+      ctx.font = "bold 16px ui-monospace,monospace";
+      ctx.fillText(ratio <= 1 ? "NORMAL OPERATION" : ratio < 2 ? "THERMAL OVERLOAD (Bimetallic Trip)" : "SHORT-CIRCUIT (Instant Magnetic Trip)", cW / 2, y0 + 82);
+    }
+
+    function renderEarthing() {
+      const cx = cW / 2, cy = cH / 2;
+      // Appliance box
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = state.earthFault ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 2.5;
+      ctx.fillRect(cx - 120, cy - 50, 96, 86); ctx.strokeRect(cx - 120, cy - 50, 96, 86);
+      ctx.fillStyle = "#f1f5f9"; ctx.font = "bold 11px ui-monospace,monospace"; ctx.textAlign = "center";
+      ctx.fillText("Metal Body", cx - 72, cy - 4);
+      // Earth plate / ground
+      const gx = cx + 80, gy = cy + 60;
+      ctx.strokeStyle = state.earthed ? "#10b981" : "#475569"; ctx.lineWidth = 3;
+      if (state.earthed) {
+        ctx.beginPath(); ctx.moveTo(cx - 24, cy + 16); ctx.lineTo(gx, cy + 16); ctx.lineTo(gx, gy); ctx.stroke();
+      } else {
+        ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(cx - 24, cy + 16); ctx.lineTo(gx, cy + 16); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(gx - 28, gy); ctx.lineTo(gx + 28, gy);
+      ctx.moveTo(gx - 18, gy + 9); ctx.lineTo(gx + 18, gy + 9);
+      ctx.moveTo(gx - 9, gy + 18); ctx.lineTo(gx + 9, gy + 18); ctx.stroke();
+      if (state.earthFault && state.earthed) {
+        drawDots([[cx - 24, cy + 16], [gx, cy + 16], [gx, gy]], 120, 8);
+        ctx.fillStyle = "#10b981"; ctx.fillText("Fault Safely Diverted to Earth!", cx, cy - 78);
+      } else if (state.earthFault && !state.earthed) {
+        ctx.fillStyle = "#ef4444"; ctx.font = "bold 15px ui-monospace,monospace";
+        ctx.fillText("⚠ DANGER: LIVE BODY — SHOCK HAZARD!", cx, cy - 78);
+      } else {
+        ctx.fillStyle = "#94a3b8"; ctx.fillText("Click 'Inject Fault' to test Earthing safety", cx, cy - 78);
+      }
+    }
+
+    function renderTariffChart() {
+      const pL = 42, pR = 18, pT = 36, pB = 40, w = cW - pL - pR, h = cH - pT - pB;
+      const vals = state.appliances.map(a => (a.watts * a.qty * a.hours * 30) / 1000);
+      const maxV = Math.max(40, ...vals), gap = w / vals.length, bW = gap * 0.56;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, pT + h); ctx.lineTo(pL + w, pT + h); ctx.stroke();
+      state.appliances.forEach((a, i) => {
+        const bh = (vals[i] / maxV) * h, x = pL + i * gap + (gap - bW) / 2, y = pT + h - bh;
+        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#f59e0b"; ctx.fillRect(x, y, bW, bh);
+        ctx.fillStyle = "#f1f5f9"; ctx.font = "bold 10px ui-monospace,monospace"; ctx.textAlign = "center";
+        ctx.fillText(vals[i].toFixed(0), x + bW / 2, y - 6);
+        ctx.fillStyle = "#94a3b8"; ctx.fillText(a.name.split(" ")[0], x + bW / 2, pT + h + 16);
+      });
+    }
+
+    function animate(ts) {
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+      state.lastTs = ts;
+      state.time += dt;
+
+      if (!document.getElementById("detailView").classList.contains("hidden")) {
+        drawGrid();
+        const st = state.simType;
+        if (st.startsWith("dc_") && st !== "dc_motor") renderDC();
+        else if (st.startsWith("ac_")) renderAC();
+        else if (st === "three_star" || st === "three_delta") renderThreePhase();
+        else if (st === "transformer") renderTransformer();
+        else if (st === "dc_motor") renderDCMotor();
+        else if (st === "ind_motor") renderInductionMotor();
+        else if (st === "wiring") renderWiring();
+        else if (st === "protection") renderProtection();
+        else if (st === "earthing") renderEarthing();
+        else if (st === "tariff") renderTariffChart();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    canvas.addEventListener("click", e => {
+      const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      for (const hb of state.hitboxes) {
+        if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) { hb.action(); break; }
+      }
+    });
+
+    window.onload = function () {
+      renderDirectory();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAED (25CAD15/25) — Interactive Study Notes &amp; Solid Edge 2010 Simulator</title>
+  <meta name="description" content="NHCE Computer Aided Engineering Drawing (25CAD15/25, AY 2025-26, Dr. Nagabhushana N) Interactive Study Notes & Solid Edge 2010 CAD Simulator." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-root" data-focus-mode="split">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-badge" aria-hidden="true">CAD</div>
+        <div class="brand-titles">
+          <h1>CAED <span class="course-code">25CAD15/25</span></h1>
+          <p class="course-meta">NHCE · AY 2025–26 · Dr. Nagabhushana N · Solid Edge 2010 (ST2/ST3)</p>
+        </div>
+      </div>
+
+      <!-- Module Switcher -->
+      <nav class="module-switcher" id="moduleSwitcher" aria-label="CAED Modules">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <!-- Focus Mode & Scroll Sync Controls -->
+      <div class="top-controls">
+        <div class="segmented-group" id="focusModeGroup" role="group" aria-label="Layout focus mode">
+          <button type="button" class="seg-btn active" data-focus="split" title="50/50 Split View">50/50 Split</button>
+          <button type="button" class="seg-btn" data-focus="sim-focus" title="35/65 Simulation Focus">35/65 Sim Focus</button>
+          <button type="button" class="seg-btn" data-focus="collapse-notes" title="Collapse Notes">Collapse Notes</button>
+        </div>
+
+        <button type="button" class="sync-toggle-btn active" id="scrollSyncBtn" aria-pressed="true" title="Automatically sync simulation when scrolling notes">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>Scroll Sync</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Left Pane: Scrollable Study Notes -->
+      <section class="notes-pane" id="notesPane" aria-label="Module Study Notes">
+        <div class="notes-inner" id="notesContent">
+          <!-- Rendered from MODULES_DATA -->
+        </div>
+      </section>
+
+      <!-- Right Pane: Sticky Live Simulation (Never Hidden) -->
+      <section class="sim-pane" id="simPane" aria-label="Live CAD Simulation">
+        <div class="sim-shell">
+          <!-- Compact Simulation Header & Controls -->
+          <div class="sim-toolbar">
+            <div class="sim-select-row">
+              <label class="ctrl-label" for="presetSelect">Active Preset / Problem</label>
+              <select class="ctrl-select" id="presetSelect"></select>
+            </div>
+
+            <!-- Dynamic Parameter Controls (Modules 1-5) -->
+            <div class="sim-controls-grid" id="simControlsGrid">
+              <!-- Populated per active module/preset by app.js -->
+            </div>
+          </div>
+
+          <!-- CAD Blueprint Canvas Viewport -->
+          <div class="canvas-stage" id="canvasStage">
+            <div class="canvas-hud-top">
+              <span class="hud-chip" id="hudPresetTag">First-Angle Projection (VP / HP)</span>
+              <span class="hud-chip hud-emerald" id="hudComputedTag">Ready</span>
+            </div>
+            <canvas id="cadCanvas" aria-label="CAD Blueprint Construction Canvas"></canvas>
+            <div class="canvas-legend">
+              <span class="leg"><i class="sw sw-white"></i>Visible Outline</span>
+              <span class="leg"><i class="sw sw-amber"></i>Hidden / [ ]</span>
+              <span class="leg"><i class="sw sw-cyan"></i>Rays (0.05)</span>
+              <span class="leg"><i class="sw sw-green"></i>Locus / β</span>
+              <span class="leg"><i class="sw sw-ref"></i>XY / X₁Y₁</span>
+            </div>
+          </div>
+
+          <!-- Stage Stepper (for multi-stage Modules 1 & 2) -->
+          <div class="stage-stepper" id="stageStepper">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Docked Solid Edge 2010 (ST2/ST3) Workflow Strip -->
+          <aside class="solidedge-strip" id="solidEdgeStrip" aria-label="Solid Edge 2010 Workflow Strip">
+            <!-- Populated dynamically for active stage -->
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="modules-data.js"></script>
+  <script src="sim-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
