@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25ESC131 — Introduction to Electronics and Communication Engineering (Modules 1–5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #d8e9fa;
+      --card: #ffffff;
+      --card-hover: #eef6ff;
+      --border: #b8d0e8;
+      --cyan: #2865a5;
+      --amber: #a45d16;
+      --emerald: #2563a6;
+      --red: #cf4f4f;
+      --text: #20364d;
+      --muted: #62778e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: auto;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    body {
+      background-color: #d8e9fa;
+      background-image:
+        linear-gradient(rgba(34, 110, 62, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 110, 62, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #e5f1fc 0%, #d5e7f8 55%, #c8def4 100%);
+      background-size: 34px 34px, 34px 34px, 100% 100%;
+      background-attachment: fixed;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .topic-card {
+      background: #ffffff;
+      border: 1px solid #cbdced;
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(44, 89, 53, 0.045);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .topic-card:hover {
+      background: #f3f8ff;
+      border-color: #8eafd4;
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(44, 89, 53, 0.09);
+    }
+
+    .eq-box {
+      background: #f1f7fe;
+      border: 1px solid #cbdced;
+      border-left: 3.5px solid #2865a5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87rem;
+      color: #1f568b;
+      overflow-x: auto;
+      line-height: 1.8;
+    }
+    .eq-box .hl { color: #a45d16; font-weight: 700; }
+    .eq-box .res { color: #2563a6; font-weight: 700; }
+    .eq-box .cmt { color: #657b91; font-size: 0.78rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #cbdced;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fbfdff;
+    }
+    table.study-table th {
+      background: #e7f1fc;
+      color: #245b91;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #cbdced;
+      white-space: nowrap;
+    }
+    table.study-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e5eee3;
+      vertical-align: top;
+      color: #385875;
+    }
+    table.study-table tr:last-child td { border-bottom: none; }
+
+    .num-box {
+      background: #eff8ef;
+      border: 1px solid #c6e3c8;
+      border-left: 4px solid #2563a6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .num-title {
+      font-family: ui-monospace, monospace;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #1f7444;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .ans-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      background: #f7fcf6;
+      border: 1px solid #7fb98a;
+      border-radius: 8px;
+      color: #1e6b3e;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .exam-tip {
+      background: rgba(217, 155, 38, 0.08);
+      border: 1px solid rgba(180, 125, 22, 0.35);
+      border-left: 4px solid #b8811a;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 18px;
+      font-size: 0.89rem;
+      color: #4a3a14;
+    }
+    .exam-tip-head {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #a45d16;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .notes-content h3 {
+      color: #216e42;
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 20px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(40, 122, 75, 0.28);
+    }
+    .notes-content h3:first-child { margin-top: 4px; }
+    .notes-content p { margin-bottom: 9px; color: #385875; }
+    .notes-content ul, .notes-content ol {
+      margin: 7px 0 11px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: #385875;
+    }
+    .notes-content strong { color: #1f3853; }
+    .notes-content code {
+      background: #edf6eb;
+      border: 1px solid #d3e6d1;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #8a611b;
+      font-size: 0.86em;
+    }
+
+    /* Live reaction strip inside sim card */
+    .rxn-strip {
+      background: #f1f7fe;
+      border: 1px solid #cfe3ce;
+      border-left: 4px solid #2865a5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #1f4f32;
+      display: grid;
+      gap: 5px;
+    }
+    .rxn-strip .rxn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background 0.25s ease;
+    }
+    .rxn-strip .rxn-row.active-ox { background: rgba(207, 79, 79, 0.10); color: #8c2626; }
+    .rxn-strip .rxn-row.active-red { background: rgba(40, 122, 75, 0.12); color: #165933; }
+    .rxn-strip .rxn-row.active-net { background: rgba(154, 106, 22, 0.10); color: #6e4b0c; font-weight: 700; }
+    .rxn-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      background: rgba(40, 122, 75, 0.12);
+      color: #216e42;
+      min-width: 72px;
+      text-align: center;
+    }
+    .active-ox .rxn-badge { background: rgba(207, 79, 79, 0.18); color: #9c2b2b; }
+    .active-red .rxn-badge { background: rgba(35, 131, 77, 0.2); color: #155c35; }
+    .active-net .rxn-badge { background: rgba(154, 106, 22, 0.18); color: #7a520b; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #e0eddf;
+      border: 1px solid #c9dfc8;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2e8b53;
+      border: 2px solid #f3f8ff;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2e8b53;
+      border: 2px solid #f3f8ff;
+      cursor: pointer;
+    }
+
+    .sim-canvas-wrap {
+      width: 100%;
+      height: 340px;
+      position: relative;
+      background: #eaf7eb;
+      border: 1px solid #b8d0e8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .sim-canvas-wrap { height: 280px; }
+    }
+    canvas#simCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #directoryView > header,
+    #detailView > header {
+      background: rgba(226, 245, 228, 0.94);
+      border-color: #b8d0e8;
+      box-shadow: 0 4px 18px rgba(34, 92, 48, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .mod-pill {
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e5f0fc;
+      color: #216e42;
+      border: 1px solid #b9dbb9;
+    }
+    .ece-pill {
+      background: rgba(154, 106, 22, 0.12);
+      color: #8a5e0d;
+      border: 1px solid rgba(154, 106, 22, 0.35);
+    }
+
+    .chem-flask-hanger {
+      position: fixed;
+      z-index: 25;
+      top: 82px;
+      right: 18px;
+      width: 96px;
+      height: 162px;
+      pointer-events: none;
+      transform-origin: 48px 4px;
+      animation: flask-sway 5.8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 10px rgba(42, 92, 53, 0.12));
+      opacity: 0.96;
+    }
+    .chem-flask-hanger svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    @keyframes flask-sway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    @media (max-width: 1180px) { .chem-flask-hanger { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .chem-flask-hanger { animation: none; } }
+
+    .study-layout { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:18px; align-items:start; }
+    .study-sidebar { position:sticky; top:76px; display:flex; flex-direction:column; gap:14px; }
+    .sidebar-card { background:#fff; border:1px solid #cbdced; border-radius:15px; padding:15px; box-shadow:0 4px 14px rgba(44,89,53,.045); }
+    .sidebar-heading { font-family:ui-monospace,monospace; font-size:.75rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#216e42; margin-bottom:10px; }
+    .pyq-item { border:1px solid #dce9f7; border-radius:10px; padding:10px; margin:8px 0; background:#fbfdff; }
+    .pyq-meta { font:700 .68rem ui-monospace,monospace; color:#98701d; text-transform:uppercase; margin-bottom:4px; }
+    .pyq-question { font-size:.84rem; line-height:1.5; color:#294632; font-weight:600; }
+    .hint-toggle { margin-top:7px; border:1px solid #b8d9bc; color:#216e42; background:#eff8ef; border-radius:7px; padding:4px 8px; font-size:.75rem; font-weight:700; cursor:pointer; }
+    .pyq-hint { display:none; margin-top:7px; padding:8px; background:#f4f8e9; border-left:3px solid #a45d16; border-radius:6px; font-size:.78rem; color:#5b4a20; }
+    .pyq-hint.open { display:block; }
+    .error-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .error-list li { position:relative; padding-left:19px; color:#65413a; font-size:.81rem; line-height:1.45; }
+    .error-list li:before { content:'!'; position:absolute; left:0; top:0; color:#bd5147; font-weight:900; }
+    @media(max-width:850px){ .study-layout{grid-template-columns:1fr;} .study-sidebar{position:static; display:grid; grid-template-columns:1fr 1fr;} }
+    @media(max-width:560px){ .study-sidebar{grid-template-columns:1fr;} }
+
+
+    /* Mobile-first refinements */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+    body { min-width: 320px; }
+    button, input, select, textarea { font: inherit; }
+    button { touch-action: manipulation; }
+    #directoryView > header, #detailView > header { position: sticky; top: 0; }
+    .study-layout, .study-layout > article, .study-sidebar, .sidebar-card { min-width: 0; }
+    .notes-content { overflow-wrap: anywhere; }
+    .table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .table-wrap table { min-width: 520px; }
+    .eq-box { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .sim-canvas-wrap { min-width: 0; }
+    #simToolbar button, .hint-toggle { min-height: 36px; }
+
+    @media (max-width: 640px) {
+      html, body { font-size: 15px; }
+      #directoryView > header > div {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      #directoryView h1 { font-size: 1.12rem; }
+      #searchInput { min-height: 44px; font-size: 16px; }
+      #modulesContainer { padding: 18px 12px 36px; gap: 22px; }
+      .topic-card { padding: 13px 14px; border-radius: 12px; }
+
+      #detailView > header > div {
+        padding: 9px 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+      #backBtn { grid-column: 1; justify-self: start; min-height: 40px; }
+      #topicBadge { grid-column: 2; grid-row: 1; justify-self: end; font-size: .65rem; }
+      #detailView > header > div > div:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #prevTopicBtn, #nextTopicBtn { min-height: 42px; font-size: .82rem; }
+      #detailView main { padding: 17px 12px 28px; gap: 18px; }
+      #detailTitle { font-size: 1.55rem; line-height: 1.25; }
+      #simCard { padding: 12px; border-radius: 15px; }
+      #simCard > div:first-child { align-items: flex-start; }
+      #simToolbar { width: 100%; }
+      #simToolbar button { flex: 1 1 auto; }
+      .sim-canvas-wrap { height: clamp(210px, 62vw, 280px); }
+      #canvasHint { max-width: 78%; font-size: 9px; }
+      #readoutsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #controlsBox { padding: 11px; }
+      .study-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .study-layout > article { padding: 15px; border-radius: 15px; }
+      .notes-content { font-size: .94rem; line-height: 1.65; }
+      .notes-content h3 { font-size: 1rem; margin-top: 17px; }
+      .notes-content ul, .notes-content ol { margin-left: 19px; }
+      .study-sidebar { position: static; display: flex; flex-direction: column; gap: 12px; }
+      .sidebar-card { padding: 13px; border-radius: 13px; }
+      .pyq-item { padding: 11px; }
+      .pyq-question { font-size: .88rem; }
+      .hint-toggle { min-height: 38px; padding: 7px 11px; }
+      #backBtnBottom, #nextTopicBtnBottom { min-height: 44px; padding: 10px 12px; font-size: .8rem; }
+      #detailView main > div:last-child { gap: 8px; }
+    }
+
+    @media (max-width: 380px) {
+      #topicBadge { max-width: 150px; white-space: normal; text-align: right; }
+      #detailTitle { font-size: 1.4rem; }
+      .rxn-strip { font-size: .72rem; padding: 8px; }
+      .rxn-badge { min-width: 58px; font-size: .6rem; }
+      #backBtnBottom, #nextTopicBtnBottom { font-size: .73rem; }
+    }
+
+    @media (hover: none) {
+      .topic-card:hover { transform: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Decorative hanging LED -->
+  <div class="chem-flask-hanger" aria-hidden="true">
+    <svg viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="100" r="50" fill="#ff5a5a" opacity="0.2"><animate attributeName="opacity" values="0.05;0.3;0.05" dur="2.4s" repeatCount="indefinite"/></circle>
+      <path d="M60 0 V34" stroke="#44566b" stroke-width="2"/>
+      <path d="M60 34 L48 42 V66 M60 34 L72 42 V66" fill="none" stroke="#8a97a6" stroke-width="3"/>
+      <path d="M36 70 H84 V116 C84 148 36 148 36 116 Z" fill="#ef5b5b" stroke="#a83232" stroke-width="2.4"/>
+      <rect x="31" y="62" width="58" height="10" rx="3" fill="#c94444"/>
+      <path d="M48 72 V98 L56 106 M72 72 V92 L62 100" fill="none" stroke="#ffe1e1" stroke-width="3"/>
+      <path d="M45 84 V116" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: TOPIC DIRECTORY                                               -->
+  <!-- ===================================================================== -->
+  <div id="directoryView" class="min-h-screen pb-16">
+    <header class="sticky top-0 z-30 border-b border-[#cbdced]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="mono text-xs font-bold px-2.5 py-1 rounded-md border border-[#9ab9dc] bg-[#e5f0fc] text-[#216e42]">25ESC131</span>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-[#1f3853] leading-tight">Introduction to Electronics & Communication Engineering</h1>
+            <p class="text-xs text-[#60758e]">Modules 1–5</p>
+          </div>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search diode, BJT, op-amp, modulation, logic..."
+            class="w-full rounded-xl bg-white border border-[#c9dced] px-3.5 py-2 text-sm text-[#20364d] placeholder-[#899b8d] focus:outline-none focus:border-[#2865a5]"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main id="modulesContainer" class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 space-y-9"></main>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: TOPIC DETAIL VIEW                                             -->
+  <!-- ===================================================================== -->
+  <div id="detailView" class="hidden min-h-screen pb-20">
+    <header class="sticky top-0 z-30 border-b border-[#cbdced]">
+      <div class="max-w-[960px] mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+        <button id="backBtn" class="px-3.5 py-2 rounded-xl border border-[#c9dced] bg-white hover:border-[#2865a5] hover:text-[#2865a5] text-sm font-semibold text-[#24405d] transition cursor-pointer">
+          ← All Topics
+        </button>
+        <span id="topicBadge" class="mono text-xs font-bold px-3 py-1 rounded-full bg-[#e5f0fc] border border-[#9ab9dc] text-[#216e42]">
+          Module 1 • Topic a
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="prevTopicBtn" class="px-3 py-2 rounded-xl border border-[#c9dced] bg-white hover:border-[#2865a5] text-xs sm:text-sm font-semibold text-[#24405d] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            ← Prev
+          </button>
+          <button id="nextTopicBtn" class="px-3 py-2 rounded-xl border border-[#c9dced] bg-white hover:border-[#2865a5] text-xs sm:text-sm font-semibold text-[#24405d] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            Next →
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[960px] mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <div>
+        <p id="detailModuleLabel" class="mono text-xs uppercase tracking-wider text-[#a45d16] font-bold mb-1"></p>
+        <h2 id="detailTitle" class="text-2xl sm:text-3xl font-bold text-[#1f3853] leading-snug"></h2>
+        <p id="detailTag" class="text-sm text-[#60758e] mt-1"></p>
+      </div>
+
+      <!-- Interactive Simulation Card -->
+      <section id="simCard" class="rounded-2xl bg-white border border-[#cbdced] p-4 sm:p-5 space-y-3.5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="mono text-xs font-bold uppercase tracking-wider text-[#216e42]">⚡ Live Reaction Simulation</span>
+            <span id="simModeBadge" class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#eef5fd] border border-[#cfe3ce] text-[#a45d16]"></span>
+          </div>
+          <div id="simToolbar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="sim-canvas-wrap" id="canvasWrap">
+          <canvas id="simCanvas"></canvas>
+          <div id="canvasHint" class="mono absolute bottom-2 right-2.5 text-[10px] sm:text-[11px] text-[#385875] pointer-events-none bg-white/85 border border-[#cbdced] px-2 py-0.5 rounded"></div>
+        </div>
+
+        <!-- Dynamic Reaction Equations Panel -->
+        <div id="rxnStrip" class="rxn-strip hidden"></div>
+
+        <!-- Readouts -->
+        <div id="readoutsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <!-- Controls -->
+        <div id="controlsBox" class="rounded-xl bg-[#f1f7fe] border border-[#cbdced] p-3.5"></div>
+      </section>
+
+      <!-- Notes with PYQ + common-error sidebar -->
+      <div class="study-layout">
+        <article class="rounded-2xl bg-white border border-[#cbdced] p-5 sm:p-7 shadow-sm min-w-0">
+          <div class="flex items-center justify-between flex-wrap gap-2 pb-3.5 mb-4 border-b border-[#dce9f7]">
+            <span class="mono text-xs font-bold uppercase tracking-wider text-[#216e42]">📘 Module Points</span>
+          </div>
+          <div id="notesBody" class="notes-content text-[15px]"></div>
+        </article>
+        <aside class="study-sidebar">
+          <section class="sidebar-card">
+            <div class="sidebar-heading">📝 PYQs &amp; Practice Questions</div>
+            <p class="text-xs text-[#718273] mb-2">This topic’s 2025-26 exam questions come first, then practice questions. Open a hint for a starting point.</p>
+            <div id="pyqList"></div>
+          </section>
+          <section class="sidebar-card">
+            <div class="sidebar-heading">⚠ Common Errors</div>
+            <ul id="commonErrors" class="error-list"></ul>
+          </section>
+        </aside>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button id="backBtnBottom" class="px-4 py-2.5 rounded-xl border border-[#c9dced] bg-white hover:border-[#2865a5] text-sm font-semibold text-[#24405d] cursor-pointer">
+          ← Back to Directory
+        </button>
+        <button id="nextTopicBtnBottom" class="px-4 py-2.5 rounded-xl bg-[#e5f0fc] border border-[#7fa8d4] text-sm font-semibold text-[#235b91] hover:bg-[#d6e8fa] cursor-pointer">
+          Next Topic →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       INTRODUCTION TO ELECTRONICS & COMMUNICATION ENGINEERING (25ESC131) — MODULES 1–5
+       ===================================================================== */
+    const CURRICULUM = [
+  {
+    "id": 1,
+    "name": "Module 1: Introduction to Semiconductor Diode and Applications",
+    "desc": "Electronic materials, PN junction diode operation and characteristics, half-wave, centre-tapped full-wave and bridge rectifiers, power supply filters and voltage regulators.",
+    "topics": [
+      {
+        "letter": "a",
+        "title": "Electronic Materials & PN Junction Diode",
+        "tag": "Conductors • Insulators • Semiconductors • Doping • Depletion region • Forward and reverse bias",
+        "notes": "<h3>1. Materials Used in Electronics</h3><ul><li><strong>Conductors:</strong> Materials with many free electrons and low resistivity; examples include copper, silver and aluminium.</li><li><strong>Insulators:</strong> Materials with very few free charge carriers and high resistivity; examples include rubber, glass and plastic.</li><li><strong>Semiconductors:</strong> Materials whose conductivity lies between conductors and insulators; common examples are silicon (Si) and germanium (Ge).</li></ul>\n<h3>2. Intrinsic and Extrinsic Semiconductors</h3><p><strong>Intrinsic:</strong> Pure semiconductor; electron and hole concentrations are equal. <strong>Extrinsic:</strong> Conductivity is increased by doping with a controlled impurity.</p><ul><li><strong>N-type:</strong> Doped with pentavalent donor impurities such as phosphorus, arsenic or antimony. Electrons are majority carriers; holes are minority carriers.</li><li><strong>P-type:</strong> Doped with trivalent acceptor impurities such as boron, gallium or indium. Holes are majority carriers; electrons are minority carriers.</li></ul>\n<h3>3. PN Junction Diode</h3><p>A PN junction is formed by joining P-type and N-type semiconductor regions. Diffusion and recombination create a <strong>depletion region</strong> containing immobile ions. The electric field across this region produces a barrier potential.</p><ul><li><strong>Forward bias:</strong> P-side to positive and N-side to negative. Depletion width and barrier reduce; current increases strongly after the knee voltage (about 0.7 V for Si and 0.3 V for Ge).</li><li><strong>Reverse bias:</strong> P-side to negative and N-side to positive. Depletion width increases; only a small reverse saturation current flows until breakdown.</li><li><strong>Breakdown:</strong> A large reverse current flows after the breakdown voltage; it must be limited to protect the diode.</li></ul>\n<h3>4. V–I Characteristics</h3><p>Draw the forward and reverse regions with voltage on the horizontal axis and current on the vertical axis. Mark the knee/cut-in voltage, reverse saturation current and breakdown region. Explain how forward current rises rapidly after cut-in and reverse current remains small before breakdown.</p>"
+      },
+      {
+        "letter": "b",
+        "title": "Rectifiers, Filters and Voltage Regulators",
+        "tag": "Half-wave • Full-wave • Bridge rectifier • Ripple • PIV • Filter circuits",
+        "notes": "<h3>1. Rectification</h3><p>A rectifier converts AC into pulsating DC using diodes.</p><ul><li><strong>Half-wave rectifier:</strong> One diode conducts during one half-cycle and blocks the other. It is simple but has high ripple and lower efficiency.</li><li><strong>Centre-tapped full-wave rectifier:</strong> Uses a centre-tapped transformer and two diodes. Both half-cycles contribute to the output.</li><li><strong>Bridge rectifier:</strong> Uses four diodes; two conduct in each half-cycle. It does not require a centre-tapped transformer.</li></ul>\n<h3>2. Important Rectifier Terms</h3><div class=\"eq-box\"><strong>Half-wave:</strong> V<sub>DC</sub> = V<sub>m</sub>/π; V<sub>rms</sub> = V<sub>m</sub>/2; PIV = V<sub>m</sub><br><strong>Full-wave:</strong> V<sub>DC</sub> = 2V<sub>m</sub>/π; V<sub>rms</sub> = V<sub>m</sub>/√2<br><strong>Ripple factor:</strong> γ = V<sub>AC(rms)</sub> / V<sub>DC</sub><br><strong>Efficiency:</strong> η = DC output power / AC input power × 100%</div><p>For a centre-tapped full-wave rectifier, PIV per diode is 2V<sub>m</sub>; for a bridge rectifier it is V<sub>m</sub>, where V<sub>m</sub> is the peak voltage of the relevant secondary winding.</p>\n<h3>3. Power Supply Filters</h3><p>Filters reduce the AC ripple present in rectifier output. Common circuits include capacitor, inductor, LC and π (C-L-C) filters. A capacitor filter is connected across the load and smooths the output by charging near peaks and discharging between peaks.</p>\n<h3>4. Voltage Regulators</h3><p>A voltage regulator maintains an approximately constant DC output despite changes in input voltage or load current. A Zener diode can be used as a shunt regulator in reverse breakdown, with a series resistor to limit current.</p>\n<h3>Exam focus</h3><ul><li>Draw circuit and input/output waveforms for all three rectifiers.</li><li>Compare rectifiers using ripple factor, efficiency, PIV and number of diodes.</li><li>Explain the purpose and operation of a filter and voltage regulator.</li></ul>"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Module 2: Transistors — BJT and FET",
+    "desc": "Bipolar junction transistor structure, operation, characteristics and parameters; BJT as an amplifier and switch; DC operating point (Q-point); JFET structure, operation and characteristics.",
+    "topics": [
+      {
+        "letter": "a",
+        "title": "Bipolar Junction Transistor (BJT)",
+        "tag": "NPN and PNP • Construction • Modes of operation • Characteristics • Amplifier and switch",
+        "notes": "<h3>1. BJT Construction</h3><p>A bipolar junction transistor is a three-layer, three-terminal semiconductor device. It has two PN junctions and is available as NPN and PNP types. The terminals are <strong>emitter, base and collector</strong>.</p><ul><li><strong>Emitter:</strong> Heavily doped to inject charge carriers.</li><li><strong>Base:</strong> Very thin and lightly doped.</li><li><strong>Collector:</strong> Moderately doped and physically larger to collect carriers and dissipate heat.</li></ul>\n<h3>2. BJT Operation and Configurations</h3><p>In the active region, the emitter-base junction is forward biased and collector-base junction is reverse biased. The three configurations are common-base (CB), common-emitter (CE) and common-collector (CC).</p><div class=\"eq-box\">I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub><br>α = I<sub>C</sub>/I<sub>E</sub> &nbsp;&nbsp; β = I<sub>C</sub>/I<sub>B</sub><br>β = α/(1 − α) &nbsp;&nbsp; α = β/(β + 1)</div>\n<h3>3. Characteristics and Parameters</h3><p>Study input and output characteristics for the specified configuration. Important parameters include input resistance, output resistance, current gain, voltage gain and power gain. In CE configuration, the input characteristic is I<sub>B</sub> versus V<sub>BE</sub> and the output characteristic is I<sub>C</sub> versus V<sub>CE</sub> for different base currents.</p>\n<h3>4. BJT as Amplifier and Switch</h3><ul><li><strong>Amplifier:</strong> Operates in the active region; a small input signal controls a larger output variation.</li><li><strong>Switch:</strong> Cut-off represents OFF and saturation represents ON. The base drive must be sufficient to drive the transistor into saturation.</li></ul>\n<h3>5. DC Operating Point (Q-point)</h3><p>The Q-point is the steady DC operating point (I<sub>CQ</sub>, V<sub>CEQ</sub>) in the absence of an input signal. Biasing establishes a stable operating point and helps avoid distortion.</p>"
+      },
+      {
+        "letter": "b",
+        "title": "Junction Field Effect Transistor (JFET)",
+        "tag": "JFET structure • Channel control • Drain characteristics • Transfer characteristics",
+        "notes": "<h3>1. JFET Structure</h3><p>A JFET is a voltage-controlled, unipolar device in which current is carried by majority carriers. It consists of an N-channel or P-channel semiconductor bar with ohmic source and drain contacts and gate regions forming reverse-biased PN junctions.</p>\n<h3>2. Working Principle</h3><p>Applying drain-to-source voltage produces channel current. The reverse-biased gate voltage controls the depletion-region width and hence the channel width. Increasing reverse gate bias narrows the channel and reduces drain current.</p>\n<h3>3. JFET Characteristics</h3><ul><li><strong>Drain characteristics:</strong> Plot I<sub>D</sub> against V<sub>DS</sub> for different values of V<sub>GS</sub>. Identify ohmic, pinch-off/saturation and breakdown regions.</li><li><strong>Transfer characteristics:</strong> Plot I<sub>D</sub> against V<sub>GS</sub> in the saturation region.</li><li><strong>Pinch-off:</strong> The channel is constricted so that drain current approaches its saturation value; it does not mean the current becomes zero.</li></ul>\n<div class=\"eq-box\">Shockley equation: I<sub>D</sub> = I<sub>DSS</sub>(1 − V<sub>GS</sub>/V<sub>P</sub>)²</div><p>Here I<sub>DSS</sub> is the drain current at V<sub>GS</sub> = 0 and V<sub>P</sub> is the pinch-off (cut-off) gate-source voltage, using the sign convention for the device.</p>\n<h3>4. Phototransistor</h3><p>Self-study topic: a phototransistor is a light-sensitive transistor in which incident light generates carriers and controls collector current. Study its construction, working principle and applications in light sensing and switching.</p>"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Module 3: Operational Amplifiers and Oscillators",
+    "desc": "Op-amp introduction and parameters; inverting and non-inverting amplifiers; positive feedback; oscillation conditions; Wien bridge and RC phase-shift oscillators.",
+    "topics": [
+      {
+        "letter": "a",
+        "title": "Operational Amplifiers and Their Parameters",
+        "tag": "Op-amp block • Ideal characteristics • CMRR • Slew rate • Input offset • Gain",
+        "notes": "<h3>1. Introduction to Op-Amps</h3><p>An operational amplifier is a high-gain, DC-coupled differential voltage amplifier with two inputs (inverting and non-inverting) and one output. It amplifies the difference between the input voltages.</p><h3>2. Ideal Op-Amp Characteristics</h3><ul><li>Infinite open-loop voltage gain.</li><li>Infinite input resistance and zero output resistance.</li><li>Infinite bandwidth and infinite common-mode rejection ratio (CMRR).</li><li>Zero input offset voltage and zero bias current.</li></ul><h3>3. Practical Parameters</h3><p>Know input offset voltage, input bias current, input offset current, slew rate, bandwidth, open-loop gain, CMRR and power-supply rejection ratio. Slew rate is the maximum rate of change of output voltage with time.</p><div class=\"eq-box\">CMRR = A<sub>d</sub> / A<sub>c</sub><br>Slew rate = max |dV<sub>out</sub>/dt|</div><h3>4. Inverting Amplifier</h3><p>Input is applied through R<sub>in</sub> to the inverting terminal; the non-inverting terminal is grounded and R<sub>f</sub> provides negative feedback.</p><div class=\"eq-box\">A<sub>v</sub> = V<sub>out</sub>/V<sub>in</sub> = −R<sub>f</sub>/R<sub>in</sub></div><h3>5. Non-inverting Amplifier</h3><p>Input is applied to the non-inverting terminal; the feedback network connects the output to the inverting terminal.</p><div class=\"eq-box\">A<sub>v</sub> = 1 + (R<sub>f</sub>/R<sub>1</sub>)</div><p>For both circuits, draw a labelled circuit, state the role of negative feedback and derive or apply the gain expression.</p>"
+      },
+      {
+        "letter": "b",
+        "title": "Oscillators: Feedback and RC Oscillator Circuits",
+        "tag": "Positive feedback • Barkhausen criterion • Wien bridge • RC phase-shift oscillator",
+        "notes": "<h3>1. Oscillator Principle</h3><p>An oscillator generates a periodic AC signal from a DC supply without requiring an external periodic input. A feedback network returns a portion of the output to the input.</p><h3>2. Positive Feedback and Barkhausen Criterion</h3><p>Positive feedback reinforces the input signal. For sustained sinusoidal oscillations, the loop gain magnitude is unity and total phase shift around the loop is 0° or an integer multiple of 360°.</p><div class=\"eq-box\">|Aβ| = 1 &nbsp;&nbsp; and &nbsp;&nbsp; ∠Aβ = 0° (or 360°)</div><h3>3. Wien Bridge Oscillator</h3><p>Uses a lead-lag RC bridge network and an amplifier. At the oscillation frequency, the feedback network provides zero net phase shift and an attenuation of one-third (for equal R and C arms).</p><div class=\"eq-box\">f<sub>o</sub> = 1 / (2πRC) &nbsp; (for equal R and C)</div><h3>4. RC Phase-Shift Oscillator</h3><p>Uses an amplifier and a three-section RC feedback network. The RC network provides 180° phase shift and the inverting amplifier provides another 180°, giving 360° total phase shift.</p><p>For equal R and C sections, the approximate frequency is <code>f₀ = 1/(2πRC√6)</code>. The minimum amplifier gain condition for the ideal three-section network is commonly stated as 29.</p><h3>Exam focus</h3><ul><li>Explain positive feedback and state Barkhausen criterion.</li><li>Draw and explain Wien bridge and RC phase-shift oscillator circuits.</li><li>Identify the frequency-determining components and write the frequency expression.</li></ul>"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Module 4: Communication Systems",
+    "desc": "Elements and need for modulation; types of communication systems; analog AM, FM and PM; digital ASK, FSK and PSK; superheterodyne receiver.",
+    "topics": [
+      {
+        "letter": "a",
+        "title": "Elements of Communication Systems and Modulation",
+        "tag": "Transmitter • Channel • Receiver • Noise • Need for modulation",
+        "notes": "<h3>1. Basic Communication System</h3><p>A communication system transfers information from a source to a destination. The basic blocks are information source, input transducer, transmitter, communication channel, receiver, output transducer and destination. Noise may enter through the channel.</p><h3>2. Need for Modulation</h3><ul><li>Reduces practical antenna height by shifting the message to a higher carrier frequency.</li><li>Allows different signals to be assigned different frequency bands.</li><li>Improves transmission range and helps avoid mixing of baseband signals.</li><li>Enables efficient radiation and multiplexing.</li></ul><h3>3. Types of Communication Systems</h3><p>Systems may be classified as wired or wireless, simplex / half-duplex / full-duplex, and analog or digital. A communication channel may use guided media or unguided electromagnetic waves.</p><h3>4. Modulation Concept</h3><p>Modulation is the process of varying a parameter of a high-frequency carrier in accordance with the information signal. The carrier amplitude, frequency or phase may be varied.</p>"
+      },
+      {
+        "letter": "b",
+        "title": "Analog and Digital Modulation; Superheterodyne Receiver",
+        "tag": "AM • FM • PM • ASK • FSK • PSK • Receiver block diagram",
+        "notes": "<h3>1. Analog Modulation</h3><ul><li><strong>Amplitude Modulation (AM):</strong> Carrier amplitude varies in accordance with the message; carrier frequency and phase remain constant.</li><li><strong>Frequency Modulation (FM):</strong> Instantaneous carrier frequency varies with the message; amplitude remains constant.</li><li><strong>Phase Modulation (PM):</strong> Carrier phase varies with the message.</li></ul><p>For this syllabus, focus on definitions, labelled waveforms and comparison of AM, FM and PM.</p><h3>2. Digital Modulation</h3><ul><li><strong>ASK:</strong> Digital data is represented by changes in carrier amplitude.</li><li><strong>FSK:</strong> Digital data is represented by changes in carrier frequency.</li><li><strong>PSK:</strong> Digital data is represented by changes in carrier phase.</li></ul><p>Draw and label representative waveforms for binary 0 and 1 for ASK, FSK and PSK. The syllabus specifies definitions and waveforms.</p><h3>3. Superheterodyne Receiver</h3><p>A superheterodyne receiver converts the selected incoming radio-frequency signal to a fixed intermediate frequency (IF) for easier amplification and selectivity.</p><p><strong>Typical block sequence:</strong> Antenna → RF amplifier → Mixer (with local oscillator) → IF amplifier → Detector / demodulator → AF amplifier → Loudspeaker. An automatic gain control (AGC) circuit may be used to maintain a more constant output level.</p><h3>Exam focus</h3><ul><li>Draw the block diagram and explain the function of each receiver stage.</li><li>Compare AM, FM and PM, and distinguish ASK, FSK and PSK using waveforms.</li></ul>"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Module 5: Fundamentals of Digital Logic",
+    "desc": "Number systems and conversions; 1’s and 2’s complement; binary subtraction; digital electronic logic gates; NAND and NOR as universal gates; Boolean algebra, De Morgan’s theorem and simplification.",
+    "topics": [
+      {
+        "letter": "a",
+        "title": "Number Systems and Binary Arithmetic",
+        "tag": "Decimal • Binary • Octal • Hexadecimal • Complements • Binary subtraction",
+        "notes": "<h3>1. Number Systems</h3><p>A number system uses a set of symbols and a base (radix). Common systems are decimal (base 10), binary (base 2), octal (base 8) and hexadecimal (base 16).</p><h3>2. Number Conversion</h3><ul><li><strong>Binary to decimal:</strong> Multiply each bit by its positional weight and add.</li><li><strong>Decimal to binary:</strong> Repeatedly divide the integer part by 2 and read remainders in reverse order; convert fractional parts by repeated multiplication by 2.</li><li><strong>Binary ↔ octal:</strong> Group bits in sets of three from the binary point outward.</li><li><strong>Binary ↔ hexadecimal:</strong> Group bits in sets of four from the binary point outward.</li></ul><h3>3. 1’s and 2’s Complement</h3><p>1’s complement is obtained by inverting every bit. 2’s complement is obtained by adding 1 to the 1’s complement. Use a fixed bit width when representing signed values.</p><h3>4. Binary Subtraction</h3><p>Subtraction can be performed directly using borrow rules or by adding the 2’s complement of the subtrahend. Discard the final carry in fixed-width 2’s-complement subtraction when appropriate.</p><h3>Practice</h3><ul><li>Convert numbers between decimal, binary, octal and hexadecimal.</li><li>Find 1’s and 2’s complements for a specified bit length.</li><li>Perform binary subtraction using the 2’s-complement method.</li></ul>"
+      },
+      {
+        "letter": "b",
+        "title": "Logic Gates and Boolean Algebra",
+        "tag": "AND • OR • NOT • NAND • NOR • XOR • XNOR • De Morgan • Simplification",
+        "notes": "<h3>1. Logic Gates</h3><p>Logic gates perform Boolean operations on binary inputs. Study symbols, Boolean expressions and truth tables for AND, OR, NOT, NAND, NOR, XOR and XNOR gates.</p><h3>2. Universal Gates</h3><p>NAND and NOR are universal gates because any Boolean function can be implemented using only NAND gates or only NOR gates. Practise realizing NOT, AND and OR using each universal gate.</p><h3>3. Boolean Algebra</h3><p>Boolean variables take values 0 or 1. Important laws include identity, null, idempotent, complement, involution, commutative, associative, distributive and absorption laws.</p><div class=\"eq-box\">A + 0 = A &nbsp;&nbsp; A·1 = A<br>A + 1 = 1 &nbsp;&nbsp; A·0 = 0<br>A + A̅ = 1 &nbsp;&nbsp; A·A̅ = 0<br>A + AB = A &nbsp;&nbsp; A(A + B) = A</div><h3>4. De Morgan’s Theorems</h3><div class=\"eq-box\">(A + B)̅ = A̅ · B̅<br>(A · B)̅ = A̅ + B̅</div><p>Use De Morgan’s theorems and Boolean identities to simplify expressions and implement the simplified function using logic gates.</p><h3>5. Case Study: 4-bit Adder Simulator</h3><p>A 4-bit binary adder adds two 4-bit inputs. Each bit position is processed by a full-adder stage (or equivalent logic), producing a 4-bit sum and a carry-out. Understand the role of XOR, AND and OR logic in the sum and carry expressions.</p>"
+      }
+    ]
+  }
+];
+    /* =====================================================================
+       APP STATE, NAVIGATION & SIMULATION ENGINE (MODULES 1–2)
+       Light-Green Scientific Blueprint Canvas Engine
+       ===================================================================== */
+    const FLAT_TOPICS = [];
+    CURRICULUM.forEach(m => m.topics.forEach(t => FLAT_TOPICS.push({ modId: m.id, modName: m.name, eceOnly: !!m.eceOnly, ...t })));
+
+    const state = {
+      currentIndex: 0,
+      simType: "li_ion",
+      time: 0,
+      lastTs: 0,
+      paused: false,
+      // M1c Zn-air
+      znAirMode: "discharge", znAirFlow: 80,
+      // M1d Li-ion
+      liMode: "discharge", liSoC: 72, liRate: 1.0,
+      // M1e SOFC
+      sofcFuel: "H2", sofcTemp: 800,
+      // M1f Solar & EDLC
+      solarMode: "si", solarSun: 80, edlcMode: "charge",
+      // M2a Corrosion
+      corrMode: "oxygen",
+      // M2c Coatings
+      coatMode: "galv", coatScratch: true,
+      // M2d Cathodic protection
+      cpMode: "sacrificial", cpCurr: 65,
+      // M2e Plating
+      plateMode: "pcb", pcbStep: 4,
+      // M3a Nano dim
+      nanoSize: 10,
+      // M3b Nano synth
+      nanoSynthMode: "cuo", nanoLaser: true,
+      // M3c Display
+      dispMode: "lcd", lcdVolt: false, ledEg: 2.1, qdSize: 3.5,
+      // M3d UV-Vis
+      uvConc: 0.6, uvPath: 1.0, uvWave: 520,
+      // M3e Conductometry
+      condMode: "sa_sb", condVol: 6,
+      // M4a Air chem
+      airMode: "scr", airTemp: 350,
+      // M4b ESP
+      espKV: 45, espFlow: 50,
+      // M4d Water treat
+      wtMode: "ed", edOn: true,
+      // M4e RO & TiO2
+      roMode: "ro", roP: 60, tioUV: true,
+      // M5a Silicon
+      siMode: "zone", siSpeed: 1.0,
+      // M5b Conducting polymers
+      cpPolyMode: "pani", paDoped: true, paniState: "salt",
+      // M5c Insulating polymers
+      insulMode: "ptfe", polyTemp: 180,
+      // M5d pH sensor
+      phVal: 4.5,
+      // M5e Optical & Bio sensors
+      optMode: "flame", flameIon: "Na", optConc: 70
+    };
+
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+    const canvasWrap = document.getElementById("canvasWrap");
+    let cW = 640, cH = 340;
+
+    function resizeCanvas() {
+      const rect = canvasWrap.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cW = rect.width; cH = rect.height;
+      canvas.width = Math.round(cW * dpr);
+      canvas.height = Math.round(cH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    /* ---------- Directory ---------- */
+    function renderDirectory(filter = "") {
+      const container = document.getElementById("modulesContainer");
+      container.innerHTML = "";
+      const q = filter.trim().toLowerCase();
+
+      CURRICULUM.forEach(mod => {
+        const modMatch = !q || mod.name.toLowerCase().includes(q) || mod.desc.toLowerCase().includes(q);
+        const filtered = mod.topics.filter(t =>
+          !q || modMatch || t.title.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q) || t.notes.toLowerCase().includes(q)
+        );
+        if (q && filtered.length === 0) return;
+
+        const sec = document.createElement("section");
+        sec.innerHTML = `
+          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-[#1f3853] flex items-center gap-2 flex-wrap">
+                ${mod.name}
+                ${mod.eceOnly ? `<span class="mod-pill ece-pill">ECE &amp; EEE ONLY</span>` : `<span class="mod-pill">${mod.topics.length} Topics</span>`}
+              </h2>
+              <p class="text-xs sm:text-sm text-[#60758e] mt-0.5">${mod.desc}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        `;
+        const grid = sec.querySelector(".grid");
+        filtered.forEach(t => {
+          const flatIdx = FLAT_TOPICS.findIndex(x => x.modId === mod.id && x.letter === t.letter);
+          const card = document.createElement("div");
+          card.className = "topic-card flex items-start justify-between gap-3";
+          card.innerHTML = `
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="mono shrink-0 w-8 h-8 rounded-lg bg-[#e5f0fc] border border-[#9ab9dc] text-[#216e42] font-bold text-sm flex items-center justify-center">${t.letter})</span>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-[15px] font-semibold text-[#1f3853] leading-snug">${t.title}</h3>
+                <p class="text-xs text-[#60758e] mt-1">${t.tag}</p>
+              </div>
+            </div>
+            <span class="text-[#2865a5] text-lg shrink-0 mt-1">→</span>
+          `;
+          card.onclick = () => openTopic(flatIdx);
+          grid.appendChild(card);
+        });
+        container.appendChild(sec);
+      });
+    }
+    document.getElementById("searchInput").addEventListener("input", e => renderDirectory(e.target.value));
+
+    // PYQs transcribed from the NHCE papers supplied with this project.
+    // Hints are prompts, not full solutions.
+    const PYQ_BANK = {
+  "1": [
+    [
+      "Practice",
+      "Explain the formation of depletion region in a PN junction diode.",
+      "Describe diffusion and recombination, then identify the immobile ions and barrier potential."
+    ],
+    [
+      "Practice",
+      "Compare forward and reverse bias of a PN junction diode.",
+      "State the battery connections, depletion-region change and current behaviour in each case."
+    ],
+    [
+      "Practice",
+      "Compare half-wave, centre-tapped full-wave and bridge rectifiers.",
+      "Use a comparison table with diode count, transformer requirement, ripple and PIV."
+    ],
+    [
+      "Practice",
+      "Explain the operation of a capacitor filter and a voltage regulator.",
+      "Describe capacitor charge/discharge action and how regulation maintains a steady output."
+    ]
+  ],
+  "2": [
+    [
+      "Practice",
+      "Explain the construction and working of an NPN transistor.",
+      "Label emitter, base and collector; state doping levels and describe carrier movement in active mode."
+    ],
+    [
+      "Practice",
+      "Draw and explain the input and output characteristics of a BJT in CE configuration.",
+      "Label the axes and show the family of output curves for different base currents."
+    ],
+    [
+      "Practice",
+      "Explain BJT as an amplifier and as a switch.",
+      "Distinguish active-region operation from cut-off and saturation."
+    ],
+    [
+      "Practice",
+      "Explain the drain and transfer characteristics of a JFET.",
+      "Show how reverse gate bias controls depletion width, channel current and pinch-off."
+    ]
+  ],
+  "3": [
+    [
+      "Practice",
+      "Explain the parameters of an operational amplifier.",
+      "Include open-loop gain, input resistance, output resistance, CMRR, bandwidth and slew rate."
+    ],
+    [
+      "Practice",
+      "Derive the voltage gain of inverting and non-inverting op-amp circuits.",
+      "Draw each feedback circuit and apply the ideal-op-amp assumptions."
+    ],
+    [
+      "Practice",
+      "State the Barkhausen criterion for sustained oscillations.",
+      "Mention unity loop-gain magnitude and net phase shift of 0° or 360°."
+    ],
+    [
+      "Practice",
+      "Explain Wien bridge and RC phase-shift oscillators.",
+      "Draw labelled circuits and state their frequency expressions."
+    ]
+  ],
+  "4": [
+    [
+      "Practice",
+      "Draw the block diagram of a basic communication system and explain each block.",
+      "Follow the signal from information source through transmitter and channel to receiver and destination."
+    ],
+    [
+      "Practice",
+      "Why is modulation necessary?",
+      "Mention antenna size, range, interference, channel allocation and multiplexing."
+    ],
+    [
+      "Practice",
+      "Compare AM, FM and PM with suitable waveforms.",
+      "State which carrier parameter varies in each modulation method."
+    ],
+    [
+      "Practice",
+      "Explain ASK, FSK and PSK and draw their waveforms.",
+      "Show how binary 0 and 1 are represented by amplitude, frequency or phase changes."
+    ]
+  ],
+  "5": [
+    [
+      "Practice",
+      "Convert a given decimal number into binary, octal and hexadecimal.",
+      "Show positional weights or repeated division and group binary digits in threes or fours."
+    ],
+    [
+      "Practice",
+      "Perform binary subtraction using 2’s complement.",
+      "Fix the bit width, invert the subtrahend, add one and then add to the minuend."
+    ],
+    [
+      "Practice",
+      "Realize AND, OR and NOT gates using NAND or NOR gates only.",
+      "Use the universal-gate property and show the intermediate Boolean expressions."
+    ],
+    [
+      "Practice",
+      "Simplify a Boolean expression using De Morgan’s theorems.",
+      "Apply the complement laws carefully and verify the simplified result with a truth table."
+    ]
+  ]
+};
+    const COMMON_ERRORS = {
+  "1": [
+    "Confusing majority carriers: electrons in N-type and holes in P-type.",
+    "Reversing the battery connections for forward and reverse bias.",
+    "Treating reverse saturation current as zero rather than very small.",
+    "Mixing up PIV values for centre-tapped and bridge rectifiers.",
+    "Comparing rectifiers without stating the transformer and diode requirements."
+  ],
+  "2": [
+    "Interchanging emitter, base and collector functions or doping levels.",
+    "Using α and β interchangeably without their definitions.",
+    "Confusing cut-off, active and saturation regions.",
+    "Assuming JFET gate current is large; its gate junction is normally reverse biased.",
+    "Treating pinch-off as the point where drain current becomes zero."
+  ],
+  "3": [
+    "Forgetting the negative sign in inverting amplifier gain.",
+    "Using the inverting gain formula for a non-inverting amplifier.",
+    "Confusing common-mode gain with differential gain in CMRR.",
+    "Stating the Barkhausen condition without both magnitude and phase conditions.",
+    "Omitting the amplifier's phase contribution in an RC phase-shift oscillator."
+  ],
+  "4": [
+    "Saying modulation changes the message signal rather than a carrier parameter.",
+    "Interchanging the definitions of AM, FM and PM.",
+    "Mixing up ASK, FSK and PSK parameter changes.",
+    "Leaving out the mixer or local oscillator in the superheterodyne block diagram.",
+    "Not labelling waveforms or receiver blocks."
+  ],
+  "5": [
+    "Using the wrong base when converting number systems.",
+    "Grouping binary digits from the wrong side of the binary point.",
+    "Forgetting to add 1 after taking 1’s complement to obtain 2’s complement.",
+    "Dropping the fixed bit width during signed binary arithmetic.",
+    "Applying De Morgan’s theorem without complementing every term and operator."
+  ]
+};
+    const TOPIC_PYQS = {"1a": [["Q1b, 5 marks, 2025-26", "V-I characteristics of a PN junction diode, with a neat sketch.", "Show knee voltage (0.7 V Si, 0.3 V Ge), reverse saturation current and breakdown."], ["Q2b, 5 marks, 2025-26", "Explain PIV, reverse saturation current, threshold voltage, breakdown voltage and forward voltage drop.", "One definition each, and mark them on the V-I curve where possible."]], "1b": [["Q1a, 10 marks, 2025-26", "Full-wave bridge rectifier with filter and voltage regulator: circuit, working, waveforms.", "Four diodes, two conduct per half-cycle. Then capacitor filter, then Zener or IC regulator. Draw the waveform after each stage."], ["Q1c, 5 marks, 2025-26", "Derive efficiency and ripple factor of a half-wave rectifier.", "Use I<sub>dc</sub> = I<sub>m</sub>/π and I<sub>rms</sub> = I<sub>m</sub>/2. Results: 40.6% (maximum) and 1.21."], ["Q2a, 10 marks, 2025-26", "Half-wave rectifier with filter and voltage regulator: circuit, working, waveforms.", "One diode; the capacitor charges at the peak and discharges into the load until the next peak."], ["Q2c, 5 marks, 2025-26", "Derive efficiency and ripple factor of a full-wave rectifier.", "Use I<sub>dc</sub> = 2I<sub>m</sub>/π and I<sub>rms</sub> = I<sub>m</sub>/√2. Results: 81.2% (maximum) and 0.48."]], "2a": [["Q3a, 10 marks, 2025-26", "Construction and working of an NPN transistor.", "Doping and size of E, B, C; EB forward biased, CB reverse biased; I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>."], ["Q3b, 10 marks, 2025-26", "Single-stage common emitter amplifier: circuit and waveforms.", "Voltage-divider bias, coupling and bypass capacitors; output is 180° out of phase with input."], ["Q4b, 10 marks, 2025-26", "DC load line of a CE configuration and the importance of the Q point.", "End points: (V<sub>CC</sub>, 0) and (0, V<sub>CC</sub>/R<sub>C</sub>). A central Q point avoids clipping."]], "2b": [["Q4a, 10 marks, 2025-26", "Construction and working of a JFET.", "Draw the channel and gates; show how reverse V<sub>GS</sub> widens the depletion region, then pinch-off."]], "3a": [["Q5a, 5 marks, 2025-26", "Define CMRR, input offset voltage, input bias current, input impedance and slew rate.", "Give a formula or unit with each, e.g. CMRR = A<sub>d</sub>/A<sub>cm</sub>, slew rate in V/µs."], ["Q5b, 10 marks, 2025-26", "Derive the gain of a non-inverting amplifier.", "Virtual short: V<sub>in</sub> = V<sub>out</sub>·R<sub>1</sub>/(R<sub>1</sub>+R<sub>f</sub>)."], ["Q6b, 10 marks, 2025-26", "Derive the gain of an inverting amplifier.", "Inverting input is a virtual ground; equate the currents through R<sub>in</sub> and R<sub>f</sub>."]], "3b": [["Q5c, 5 marks, 2025-26", "Wien bridge oscillator: circuit, working, equations.", "Lead-lag network, zero phase shift at f = 1/(2πRC), feedback 1/3, so gain 3."], ["Q6a, 5 marks, 2025-26", "RC phase shift oscillator: circuit, working, equations.", "180° from three RC sections plus 180° from the inverting amplifier; f = 1/(2πRC√6), gain 29."], ["Q6c, 5 marks, 2025-26", "Illustrate the need for oscillations.", "Think of where periodic signals are needed: carriers, clocks, signal generators."]], "4a": [["Q7a, 5 marks, 2025-26", "Elements of a communication system.", "Block diagram from source to destination, with noise entering the channel."], ["Q8a, 5 marks, 2025-26", "Differences between analog and digital communication.", "Signal type, noise immunity, bandwidth, security, examples."]], "4b": [["Q7b, 5 marks, 2025-26", "Compare ASK and FSK.", "What changes in the carrier, noise immunity, bandwidth, complexity."], ["Q7c, 10 marks, 2025-26", "AM and FM with waveforms and diagrams.", "Draw message, carrier and modulated wave for each."], ["Q8b, 5 marks, 2025-26", "Describe FSK and draw its waveform for a digital input.", "Use one frequency for 1 and another for 0; label the bits above the wave."], ["Q8c, 10 marks, 2025-26", "Superheterodyne receiver: block diagram and function of each block.", "RF amp, mixer with local oscillator, IF (455 kHz), detector, AF amp, speaker, plus AGC."]], "5a": [["Q9b, 5 marks, 2025-26", "(FACE.56)<sub>16</sub> = (?)<sub>8</sub> = (?)<sub>2</sub>", "Write 4 bits per hex digit, then regroup in 3s outward from the point."], ["Q9c, 10 marks, 2025-26", "Using 1’s and 2’s complement: (10110)<sub>2</sub> − (1110)<sub>2</sub> and (57)<sub>10</sub> − (92)<sub>10</sub>", "Pad both numbers to equal length. A carry means positive; no carry means negative, so complement the result again."], ["Q10a, 5 marks, 2025-26", "(726.55)<sub>10</sub> = (?)<sub>2</sub> = (?)<sub>8</sub>", "Divide the integer part, multiply the fraction. It does not terminate, so stop after a few places."], ["Q10b, 5 marks, 2025-26", "(65)<sub>10</sub> − (32)<sub>10</sub> using 1’s and 2’s complement.", "Use 7 bits. 1’s: add the end carry back. 2’s: discard it."]], "5b": [["Q9a, 5 marks, 2025-26", "Truth table and logic symbol of OR and XOR gates.", "OR is 0 only for 00; XOR is 1 when the inputs differ."], ["Q10c, 10 marks, 2025-26", "AND, OR and NOT using only NAND gates and only NOR gates.", "Join a gate’s inputs for NOT; then apply De Morgan."]]};
+    function renderStudySidebar(item) {
+      const pyqs = [...(TOPIC_PYQS[item.modId + item.letter] || []), ...(PYQ_BANK[item.modId] || [])];
+      const list = document.getElementById("pyqList");
+      list.innerHTML = pyqs.map((q, i) => `
+        <div class="pyq-item">
+          <div class="pyq-meta">${q[0]} paper · Module ${item.modId}</div>
+          <div class="pyq-question">${q[1]}</div>
+          <button class="hint-toggle" type="button" aria-expanded="false" data-hint="${i}">Show hint ▾</button>
+          <div class="pyq-hint" id="pyqHint${i}">💡 ${q[2]}</div>
+        </div>`).join("");
+      list.querySelectorAll(".hint-toggle").forEach(btn => btn.addEventListener("click", () => {
+        const hint = document.getElementById("pyqHint" + btn.dataset.hint);
+        const open = hint.classList.toggle("open");
+        btn.textContent = open ? "Hide hint ▴" : "Show hint ▾";
+        btn.setAttribute("aria-expanded", String(open));
+      }));
+      document.getElementById("commonErrors").innerHTML = (COMMON_ERRORS[item.modId] || []).map(e => `<li>${e}</li>`).join("");
+    }
+
+    function openTopic(idx) {
+      state.currentIndex = idx;
+      const item = FLAT_TOPICS[idx];
+      state.simType = item.simType;
+      state.paused = false;
+
+      document.getElementById("directoryView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+
+      document.getElementById("topicBadge").textContent = `Module ${item.modId} • Topic ${item.letter}${item.eceOnly ? " (ECE/EEE)" : ""}`;
+      document.getElementById("detailModuleLabel").textContent = item.modName;
+      document.getElementById("detailTitle").textContent = `${item.letter}) ${item.title}`;
+      document.getElementById("detailTag").textContent = item.tag;
+      document.getElementById("notesBody").innerHTML = item.notes;
+      renderStudySidebar(item);
+
+      document.getElementById("prevTopicBtn").disabled = idx === 0;
+      document.getElementById("nextTopicBtn").disabled = idx === FLAT_TOPICS.length - 1;
+      document.getElementById("nextTopicBtnBottom").disabled = idx === FLAT_TOPICS.length - 1;
+
+      const simCard = document.getElementById("simCard");
+      if (item.simType) {
+        simCard.classList.remove("hidden");
+        renderSimToolbar();
+        renderControls();
+        updateReadouts();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        setTimeout(resizeCanvas, 20);
+      } else {
+        simCard.classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    function backToDirectory() {
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("directoryView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    document.getElementById("backBtn").onclick = backToDirectory;
+    document.getElementById("backBtnBottom").onclick = backToDirectory;
+    document.getElementById("prevTopicBtn").onclick = () => { if (state.currentIndex > 0) openTopic(state.currentIndex - 1); };
+    document.getElementById("nextTopicBtn").onclick = () => { if (state.currentIndex < FLAT_TOPICS.length - 1) openTopic(state.currentIndex + 1); };
+    document.getElementById("nextTopicBtnBottom").onclick = () => { if (state.currentIndex < FLAT_TOPICS.length - 1) openTopic(state.currentIndex + 1); };
+
+    /* ---------- UI Helpers ---------- */
+    function setRxns(rows) {
+      const el = document.getElementById("rxnStrip");
+      if (!rows || rows.length === 0) { el.classList.add("hidden"); return; }
+      el.classList.remove("hidden");
+      el.innerHTML = rows.map(r => `
+        <div class="rxn-row ${r.cls || ""}">
+          <span class="rxn-badge">${r.tag}</span>
+          <span>${r.eq}</span>
+        </div>`).join("");
+    }
+
+    function setReadouts(items) {
+      document.getElementById("readoutsGrid").innerHTML = items.map(it => `
+        <div class="rounded-xl bg-[#f1f7fe] border border-[#cbdced] px-3 py-2">
+          <div class="mono text-[10px] uppercase tracking-wider text-[#60758e]">${it.l}</div>
+          <div class="mono text-sm sm:text-[15px] font-bold ${it.c || "text-[#1f6e3f]"} mt-0.5">${it.v}</div>
+        </div>`).join("");
+    }
+
+    function addBtn(tb, text, active, styleType, onClick) {
+      const b = document.createElement("button");
+      let cls = "mono text-[11px] font-bold px-2.5 py-1 rounded-lg border cursor-pointer transition ";
+      if (styleType === "red") cls += active ? "bg-[#fde8e8] border-[#cf4f4f] text-[#9b2525]" : "bg-white border-[#cbdced] text-[#405e48]";
+      else if (styleType === "amber") cls += active ? "bg-[#fef3d6] border-[#c48d22] text-[#7c550b]" : "bg-white border-[#cbdced] text-[#405e48]";
+      else cls += active ? "bg-[#e1f3e4] border-[#2865a5] text-[#175933]" : "bg-white border-[#cbdced] text-[#405e48] hover:border-[#2865a5]";
+      b.className = cls; b.textContent = text; b.onclick = onClick; tb.appendChild(b);
+    }
+
+    function addSlider(grid, label, min, max, step, val, unit, onChange, fmt) {
+      const id = "s_" + Math.random().toString(36).slice(2, 8);
+      const show = v => fmt ? fmt(v) : `${v}${unit ? " " + unit : ""}`;
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-[#20364d] font-semibold">${label}</span>
+          <span id="${id}" class="mono text-[#a45d16] font-bold">${show(val)}</span>
+        </div>
+        <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" />
+      `;
+      div.querySelector("input").addEventListener("input", e => {
+        const v = parseFloat(e.target.value);
+        document.getElementById(id).textContent = show(v);
+        onChange(v);
+        updateReadouts();
+      });
+      grid.appendChild(div);
+    }
+
+    /* ---------- Toolbar ---------- */
+    function renderSimToolbar() {
+      const tb = document.getElementById("simToolbar");
+      const badge = document.getElementById("simModeBadge");
+      const hint = document.getElementById("canvasHint");
+      tb.innerHTML = "";
+      hint.textContent = "Live Reaction Simulation";
+
+      const st = state.simType;
+      const names = {
+        zn_air: "Zn–Air Battery",
+        li_ion: "Li-ion Intercalation", sofc: "SOFC (YSZ)", solar_edlc: "PV / DSSC / EDLC",
+        corrosion: "Electrochemical Corrosion", coatings: "Metal Coatings",
+        cathodic_prot: "Cathodic Protection", plating: "Cr & PCB Plating",
+        nano_dim: "Nano Scale & S/V", nano_synth: "CuO / CNT / AuNP", display: "Display Optics",
+        uv_vis: "Beer–Lambert Law", conductometry: "AC Conductometry",
+        air_chem: "SCR & CO₂ Capture", esp: "Corona ESP",
+        water_treat: "Water Treatment", ro_tio2: "RO & TiO₂ UV",
+        silicon: "Si Refining & CZ", cond_poly: "Conducting Polymers", insul_poly: "PVC & PTFE",
+        ph_sensor: "Glass Electrode pH", sensors_opt: "Optical & Bio Sensors"
+      };
+      badge.textContent = names[st] || st;
+
+      if (st === "zn_air") {
+        addBtn(tb, "Discharge", state.znAirMode === "discharge", "", () => { state.znAirMode = "discharge"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "CO₂ Block", state.znAirMode === "block", "red", () => { state.znAirMode = "block"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "li_ion") {
+        hint.textContent = "Watch Li⁺ & e⁻ reverse between Discharge & Charge";
+        addBtn(tb, "⚡ Discharge (→)", state.liMode === "discharge", "", () => { state.liMode = "discharge"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "🔌 Charge (←)", state.liMode === "charge", "amber", () => { state.liMode = "charge"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, state.paused ? "▶ Play" : "⏸ Pause", state.paused, "", () => { state.paused = !state.paused; renderSimToolbar(); });
+      } else if (st === "sofc") {
+        addBtn(tb, "H₂ Fuel", state.sofcFuel === "H2", "", () => { state.sofcFuel = "H2"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "CO Fuel", state.sofcFuel === "CO", "amber", () => { state.sofcFuel = "CO"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "solar_edlc") {
+        addBtn(tb, "Si Solar", state.solarMode === "si", "", () => { state.solarMode = "si"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "DSSC", state.solarMode === "dssc", "", () => { state.solarMode = "dssc"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "EDLC", state.solarMode === "edlc", "amber", () => { state.solarMode = "edlc"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "corrosion") {
+        addBtn(tb, "Acid (H₂)", state.corrMode === "acid", "red", () => { state.corrMode = "acid"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Neutral (O₂)", state.corrMode === "oxygen", "", () => { state.corrMode = "oxygen"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Waterline", state.corrMode === "waterline", "", () => { state.corrMode = "waterline"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Pitting", state.corrMode === "pitting", "red", () => { state.corrMode = "pitting"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "coatings") {
+        addBtn(tb, "Galvanizing (Zn)", state.coatMode === "galv", "", () => { state.coatMode = "galv"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Tinning (Sn)", state.coatMode === "tin", "amber", () => { state.coatMode = "tin"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Anodizing (Al)", state.coatMode === "anod", "", () => { state.coatMode = "anod"; renderSimToolbar(); updateReadouts(); });
+        if (state.coatMode !== "anod") {
+          addBtn(tb, state.coatScratch ? "Scratch: ON" : "Add Scratch", state.coatScratch, "red", () => { state.coatScratch = !state.coatScratch; renderSimToolbar(); updateReadouts(); });
+        }
+      } else if (st === "cathodic_prot") {
+        addBtn(tb, "Sacrificial (Mg)", state.cpMode === "sacrificial", "", () => { state.cpMode = "sacrificial"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "ICCP (DC)", state.cpMode === "iccp", "amber", () => { state.cpMode = "iccp"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "plating") {
+        addBtn(tb, "Cr Electroplate", state.plateMode === "cr", "", () => { state.plateMode = "cr"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Electroless Cu PCB", state.plateMode === "pcb", "amber", () => { state.plateMode = "pcb"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "nano_synth") {
+        addBtn(tb, "CuO Co-ppt", state.nanoSynthMode === "cuo", "", () => { state.nanoSynthMode = "cuo"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "CNT (CVD)", state.nanoSynthMode === "cnt", "", () => { state.nanoSynthMode = "cnt"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "AuNP Cancer", state.nanoSynthMode === "aunp", "red", () => { state.nanoSynthMode = "aunp"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "display") {
+        addBtn(tb, "LCD", state.dispMode === "lcd", "", () => { state.dispMode = "lcd"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "LED", state.dispMode === "led", "", () => { state.dispMode = "led"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "OLED", state.dispMode === "oled", "", () => { state.dispMode = "oled"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "QLED", state.dispMode === "qled", "amber", () => { state.dispMode = "qled"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "conductometry") {
+        addBtn(tb, "SA–SB (HCl/NaOH)", state.condMode === "sa_sb", "", () => { state.condMode = "sa_sb"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "WA–SB (AcOH/NaOH)", state.condMode === "wa_sb", "amber", () => { state.condMode = "wa_sb"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "SA–WB (HCl/NH₄OH)", state.condMode === "sa_wb", "", () => { state.condMode = "sa_wb"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "air_chem") {
+        addBtn(tb, "SCR of NOₓ", state.airMode === "scr", "", () => { state.airMode = "scr"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "CO₂ Capture", state.airMode === "co2", "amber", () => { state.airMode = "co2"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "water_treat") {
+        addBtn(tb, "Sewage", state.wtMode === "sewage", "", () => { state.wtMode = "sewage"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Ion Exchange", state.wtMode === "ion", "", () => { state.wtMode = "ion"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Electrodialysis", state.wtMode === "ed", "amber", () => { state.wtMode = "ed"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "ro_tio2") {
+        addBtn(tb, "Reverse Osmosis", state.roMode === "ro", "", () => { state.roMode = "ro"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Domestic Purifier", state.roMode === "purifier", "", () => { state.roMode = "purifier"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "TiO₂ UV Dye", state.roMode === "tio2", "amber", () => { state.roMode = "tio2"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "silicon") {
+        addBtn(tb, "Union Carbide", state.siMode === "uc", "", () => { state.siMode = "uc"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Zone Refining", state.siMode === "zone", "amber", () => { state.siMode = "zone"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Czochralski (CZ)", state.siMode === "cz", "", () => { state.siMode = "cz"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "cond_poly") {
+        addBtn(tb, "Polyacetylene", state.cpPolyMode === "pa", "", () => { state.cpPolyMode = "pa"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Polyaniline (PANI)", state.cpPolyMode === "pani", "amber", () => { state.cpPolyMode = "pani"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      } else if (st === "insul_poly") {
+        addBtn(tb, "PVC", state.insulMode === "pvc", "", () => { state.insulMode = "pvc"; renderSimToolbar(); updateReadouts(); });
+        addBtn(tb, "Teflon (PTFE)", state.insulMode === "ptfe", "amber", () => { state.insulMode = "ptfe"; renderSimToolbar(); updateReadouts(); });
+      } else if (st === "sensors_opt") {
+        addBtn(tb, "Flame Photometer", state.optMode === "flame", "", () => { state.optMode = "flame"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "DO Sensor", state.optMode === "do", "", () => { state.optMode = "do"; renderSimToolbar(); renderControls(); updateReadouts(); });
+        addBtn(tb, "Glucose Sensor", state.optMode === "glucose", "amber", () => { state.optMode = "glucose"; renderSimToolbar(); renderControls(); updateReadouts(); });
+      }
+    }
+
+    /* ---------- Controls ---------- */
+    function renderControls() {
+      const box = document.getElementById("controlsBox");
+      box.classList.remove("hidden");
+      box.innerHTML = "";
+      const st = state.simType;
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4";
+      box.appendChild(grid);
+
+      if (st === "zn_air") {
+        addSlider(grid, "Air O₂ Supply", 10, 100, 5, state.znAirFlow, "%", v => state.znAirFlow = v);
+      } else if (st === "li_ion") {
+        addSlider(grid, "State of Charge (SoC)", 5, 98, 1, Math.round(state.liSoC), "%", v => state.liSoC = v);
+        addSlider(grid, "Reaction Speed (C-rate)", 0.4, 2.5, 0.1, state.liRate, "×", v => state.liRate = v);
+      } else if (st === "sofc") {
+        addSlider(grid, "Operating Temp", 600, 1000, 20, state.sofcTemp, "°C", v => state.sofcTemp = v);
+      } else if (st === "solar_edlc") {
+        if (state.solarMode === "edlc") {
+          addBtn(grid, state.edlcMode === "charge" ? "Mode: CHARGING ⚡" : "Mode: DISCHARGING", state.edlcMode === "charge", "", () => { state.edlcMode = state.edlcMode === "charge" ? "discharge" : "charge"; renderControls(); updateReadouts(); });
+        } else {
+          addSlider(grid, "Sunlight Intensity", 10, 100, 5, state.solarSun, "%", v => state.solarSun = v);
+        }
+      } else if (st === "cathodic_prot") {
+        addSlider(grid, "Protective Current", 10, 100, 5, state.cpCurr, "%", v => state.cpCurr = v);
+      } else if (st === "plating" && state.plateMode === "pcb") {
+        addSlider(grid, "PCB Fabrication Step", 1, 5, 1, state.pcbStep, "", v => state.pcbStep = v, v => `Step ${v}/5`);
+      } else if (st === "nano_dim") {
+        addSlider(grid, "Particle Diameter", 2, 100, 1, state.nanoSize, "nm", v => state.nanoSize = v);
+      } else if (st === "nano_synth" && state.nanoSynthMode === "aunp") {
+        addBtn(grid, state.nanoLaser ? "NIR Laser: ON" : "NIR Laser: OFF", state.nanoLaser, "red", () => { state.nanoLaser = !state.nanoLaser; renderControls(); updateReadouts(); });
+      } else if (st === "display") {
+        if (state.dispMode === "lcd") {
+          addBtn(grid, state.lcdVolt ? "Voltage: ON (Dark Pixel)" : "Voltage: OFF (Bright Pixel)", !state.lcdVolt, "", () => { state.lcdVolt = !state.lcdVolt; renderControls(); updateReadouts(); });
+        } else if (state.dispMode === "led") {
+          addSlider(grid, "Bandgap Eg (eV)", 1.7, 3.1, 0.05, state.ledEg, "eV", v => state.ledEg = v, v => v.toFixed(2) + " eV");
+        } else if (state.dispMode === "qled") {
+          addSlider(grid, "Quantum Dot Size", 2.0, 6.2, 0.1, state.qdSize, "nm", v => state.qdSize = v, v => v.toFixed(1) + " nm");
+        } else {
+          box.innerHTML = `<p class="text-xs text-[#405e48]">Self-emissive OLED: <strong>No backlight!</strong> Anode injects holes (h⁺) and cathode injects electrons (e⁻) forming excitons in the emissive organic layer.</p>`;
+        }
+      } else if (st === "uv_vis") {
+        addSlider(grid, "Concentration (c)", 0.05, 1.5, 0.05, state.uvConc, "mM", v => state.uvConc = v, v => v.toFixed(2) + " mM");
+        addSlider(grid, "Path Length (b)", 0.5, 2.5, 0.1, state.uvPath, "cm", v => state.uvPath = v, v => v.toFixed(1) + " cm");
+        addSlider(grid, "Wavelength (λ)", 400, 700, 5, state.uvWave, "nm", v => state.uvWave = v);
+      } else if (st === "conductometry") {
+        addSlider(grid, "Volume of Titrant", 0, 20, 0.5, state.condVol, "mL", v => state.condVol = v, v => v.toFixed(1) + " mL");
+      } else if (st === "air_chem") {
+        addSlider(grid, state.airMode === "scr" ? "Catalyst Bed Temp" : "Stripper Heat Temp", state.airMode === "scr" ? 200 : 40, state.airMode === "scr" ? 450 : 130, 5, state.airTemp, "°C", v => state.airTemp = v);
+      } else if (st === "esp") {
+        addSlider(grid, "Corona Voltage", 10, 65, 1, state.espKV, "kV", v => state.espKV = v);
+        addSlider(grid, "Flue Gas Flow", 20, 100, 5, state.espFlow, "%", v => state.espFlow = v);
+      } else if (st === "water_treat" && state.wtMode === "ed") {
+        addBtn(grid, state.edOn ? "DC Electric Field: ON" : "DC Electric Field: OFF", state.edOn, "", () => { state.edOn = !state.edOn; renderControls(); updateReadouts(); });
+      } else if (st === "ro_tio2") {
+        if (state.roMode === "ro") addSlider(grid, "Applied Pressure P", 0, 100, 2, state.roP, "atm", v => state.roP = v);
+        else if (state.roMode === "tio2") addBtn(grid, state.tioUV ? "UV Light (λ≤388 nm): ON" : "UV Light: OFF", state.tioUV, "amber", () => { state.tioUV = !state.tioUV; renderControls(); updateReadouts(); });
+        else box.innerHTML = `<p class="text-xs text-[#405e48]">Watch feed water pass sequentially through <strong>Sediment → Activated Carbon → RO Membrane → UV Chamber</strong> removing debris, odor, TDS &amp; bacteria.</p>`;
+      } else if (st === "silicon" && state.siMode === "cz") {
+        addSlider(grid, "Pull / Rotate Speed", 0.4, 2.2, 0.1, state.siSpeed, "×", v => state.siSpeed = v);
+      } else if (st === "cond_poly") {
+        if (state.cpPolyMode === "pa") {
+          addBtn(grid, state.paDoped ? "I₂ p-Doping: ON (Conductor)" : "Undoped (Insulator)", state.paDoped, "", () => { state.paDoped = !state.paDoped; renderControls(); updateReadouts(); });
+        } else {
+          ["leuco", "base", "salt", "pernig"].forEach(k => {
+            const lbl = { leuco: "Leucoemeraldine", base: "Emeraldine Base", salt: "Emeraldine Salt (H⁺)", pernig: "Pernigraniline" }[k];
+            addBtn(grid, lbl, state.paniState === k, k === "salt" ? "" : "amber", () => { state.paniState = k; renderControls(); updateReadouts(); });
+          });
+        }
+      } else if (st === "insul_poly") {
+        addSlider(grid, "Operating Temp", 25, 300, 5, state.polyTemp, "°C", v => state.polyTemp = v);
+      } else if (st === "ph_sensor") {
+        addSlider(grid, "Test Solution pH", 0.5, 13.5, 0.1, state.phVal, "pH", v => state.phVal = v, v => "pH " + v.toFixed(1));
+      } else if (st === "sensors_opt") {
+        if (state.optMode === "flame") {
+          ["Na", "K", "Ca", "Li"].forEach(ion => addBtn(grid, ion + "⁺", state.flameIon === ion, "", () => { state.flameIon = ion; renderControls(); updateReadouts(); }));
+        }
+        addSlider(grid, state.optMode === "flame" ? "Ion Conc (ppm)" : state.optMode === "do" ? "Dissolved O₂ (mg/L)" : "Blood Glucose (mg/dL)", 10, 100, 2, state.optConc, "%", v => state.optConc = v);
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    /* ---------- Readouts + Synchronized Reactions ---------- */
+    function updateReadouts() {
+      const st = state.simType;
+      if (st === "zn_air") {
+        const active = state.znAirMode === "discharge";
+        const V = active ? (1.35 + 0.1 * (state.znAirFlow / 100)) : 0.45;
+        setReadouts([
+          { l: "Cell Voltage", v: `${V.toFixed(2)} V`, c: active ? "text-[#1e7a46]" : "text-[#c03c3c]" },
+          { l: "O₂ Flow", v: active ? `${state.znAirFlow}%` : "0% (Blocked)", c: "text-[#a45d16]" },
+          { l: "Electrolyte", v: "35% KOH" },
+          { l: "Status", v: active ? "Active" : "K₂CO₃ Clogged", c: active ? "text-[#1e7a46]" : "text-[#c03c3c]" }
+        ]);
+        setRxns([
+          { tag: "Anode (−)", cls: active ? "active-ox" : "", eq: "2Zn + 4OH⁻ → 2ZnO + 2H₂O + 4e⁻" },
+          { tag: "Cathode (+)", cls: active ? "active-red" : "", eq: "O₂ + 2H₂O + 4e⁻ → 4OH⁻" },
+          { tag: "Overall", cls: active ? "active-net" : "", eq: active ? "2Zn + O₂ → 2ZnO   (E ≈ 1.4 – 1.65 V)" : "CO₂ + 2KOH → K₂CO₃↓ + H₂O  (Pores clogged!)" }
+        ]);
+      } else if (st === "li_ion") {
+        const dis = state.liMode === "discharge";
+        const x = (0.1 + 0.8 * (state.liSoC / 100)).toFixed(2);
+        const V = 3.05 + 1.15 * (state.liSoC / 100);
+        setReadouts([
+          { l: "Mode", v: dis ? "DISCHARGE →" : "← CHARGE", c: dis ? "text-[#1e7a46]" : "text-[#a45d16]" },
+          { l: "Cell Voltage", v: `${V.toFixed(2)} V`, c: "text-[#a45d16]" },
+          { l: "SoC / Li (x)", v: `${Math.round(state.liSoC)}% (x=${x})` },
+          { l: "Electrolyte", v: "LiPF₆ (EC/DMC)" }
+        ]);
+        setRxns(dis ? [
+          { tag: "Anode (−)", cls: "active-ox", eq: `Li_${x}C₆  ⟶  6C + ${x}Li⁺ + ${x}e⁻   [De-intercalation / Oxidation]` },
+          { tag: "Cathode (+)", cls: "active-red", eq: `Li_(1−${x})CoO₂ + ${x}Li⁺ + ${x}e⁻  ⟶  LiCoO₂   [Intercalation / Reduction]` },
+          { tag: "Overall", cls: "active-net", eq: `Li_${x}C₆ + Li_(1−${x})CoO₂  ⟶  6C + LiCoO₂   [Galvanic • Bulb ON]` }
+        ] : [
+          { tag: "Cathode (+)", cls: "active-ox", eq: `LiCoO₂  ⟶  Li_(1−${x})CoO₂ + ${x}Li⁺ + ${x}e⁻   [Oxidation during Charge]` },
+          { tag: "Anode (−)", cls: "active-red", eq: `6C + ${x}Li⁺ + ${x}e⁻  ⟶  Li_${x}C₆   [Li⁺ forced into graphite]` },
+          { tag: "Overall", cls: "active-net", eq: `6C + LiCoO₂  ⟶  Li_${x}C₆ + Li_(1−${x})CoO₂   [Electrolytic • Charger ON]` }
+        ]);
+      } else if (st === "sofc") {
+        const isH2 = state.sofcFuel === "H2";
+        setReadouts([
+          { l: "Fuel Gas", v: isH2 ? "H₂ (Hydrogen)" : "CO (Syngas)" },
+          { l: "Electrolyte", v: "YSZ (O²⁻ cond.)", c: "text-[#a45d16]" },
+          { l: "Temp", v: `${state.sofcTemp} °C`, c: "text-[#c03c3c]" },
+          { l: "Efficiency", v: `${(52 + (state.sofcTemp - 600) * 0.03).toFixed(0)}%`, c: "text-[#1e7a46]" }
+        ]);
+        setRxns([
+          { tag: "Cathode (+)", cls: "active-red", eq: "O₂ + 4e⁻ → 2O²⁻   (O²⁻ hops through dense YSZ ceramic)" },
+          { tag: "Anode (−)", cls: "active-ox", eq: isH2 ? "2H₂ + 2O²⁻ → 2H₂O + 4e⁻" : "2CO + 2O²⁻ → 2CO₂ + 4e⁻" },
+          { tag: "Overall", cls: "active-net", eq: isH2 ? "2H₂ + O₂ → 2H₂O  (E ≈ 0.9–1.0 V)" : "2CO + O₂ → 2CO₂  (No Pt needed!)" }
+        ]);
+      } else if (st === "solar_edlc") {
+        if (state.solarMode === "si") {
+          setReadouts([
+            { l: "Cell Type", v: "Si p–n Junction" }, { l: "Bandgap Eg", v: "1.1 eV" },
+            { l: "Sun Input", v: `${state.solarSun}%`, c: "text-[#a45d16]" }, { l: "Eff. Est.", v: `${(state.solarSun * 0.21).toFixed(1)}%`, c: "text-[#1e7a46]" }
+          ]);
+          setRxns([{ tag: "PV Effect", cls: "active-net", eq: "hν (≥1.1 eV) → e⁻ (to n-side) + h⁺ (to p-side) → DC Current" }]);
+        } else if (state.solarMode === "dssc") {
+          setReadouts([
+            { l: "Anode", v: "TiO₂ + Dye (S)" }, { l: "Redox", v: "I⁻ / I₃⁻ Shuttle", c: "text-[#a45d16]" },
+            { l: "Cathode", v: "Pt / FTO Glass" }, { l: "Output", v: `${(state.solarSun * 0.12).toFixed(1)}%`, c: "text-[#1e7a46]" }
+          ]);
+          setRxns([
+            { tag: "Excite", cls: "active-ox", eq: "S + hν → S* → S⁺ + e⁻ (injected to TiO₂ CB)" },
+            { tag: "Regen", cls: "active-red", eq: "2S⁺ + 3I⁻ → 2S + I₃⁻   |   I₃⁻ + 2e⁻ → 3I⁻ (at Pt cathode)" }
+          ]);
+        } else {
+          setReadouts([
+            { l: "Type", v: "EDLC (Carbon)" }, { l: "Mode", v: state.edlcMode.toUpperCase(), c: "text-[#a45d16]" },
+            { l: "Reaction?", v: "NONE (Physical)", c: "text-[#1e7a46]" }, { l: "Cycle Life", v: "> 100,000" }
+          ]);
+          setRxns([{ tag: "Double Layer", cls: "active-net", eq: "C = εA / d   — Pure electrostatic Helmholtz layer (no redox reaction)" }]);
+        }
+      } else if (st === "corrosion") {
+        const m = state.corrMode;
+        setReadouts([
+          { l: "Type", v: m === "acid" ? "Acidic" : m === "oxygen" ? "Neutral O₂" : m === "waterline" ? "Waterline" : "Pitting", c: "text-[#b83232]" },
+          { l: "Anode", v: m === "waterline" ? "Below Line" : m === "pitting" ? "Pit Bottom" : "Active Spot" },
+          { l: "Cathode", v: m === "waterline" ? "At Air Line" : "O₂-Rich Area" },
+          { l: "O₂ Role", v: m === "acid" ? "Absent (H₂↑)" : "High O₂ = Protected" }
+        ]);
+        setRxns([
+          { tag: "Anode (−)", cls: "active-ox", eq: "Fe → Fe²⁺ + 2e⁻   (Oxidation / Metal loss)" },
+          { tag: "Cathode (+)", cls: "active-red", eq: m === "acid" ? "2H⁺ + 2e⁻ → H₂↑" : "O₂ + 2H₂O + 4e⁻ → 4OH⁻" },
+          { tag: "Product", cls: "active-net", eq: m === "acid" ? "Rapid H₂ evolution bubbles dissolve Fe" : "Fe²⁺ + 2OH⁻ → Fe(OH)₂ → Fe₂O₃·xH₂O (Brown rust)" }
+        ]);
+      } else if (st === "coatings") {
+        if (state.coatMode === "anod") {
+          setReadouts([{ l: "Metal", v: "Al (Anode)" }, { l: "Bath", v: "10% H₂SO₄" }, { l: "Oxide", v: "Al₂O₃ (5–25µm)", c: "text-[#1e7a46]" }, { l: "Sealing", v: "Boiling H₂O" }]);
+          setRxns([
+            { tag: "Anode", cls: "active-ox", eq: "2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻" },
+            { tag: "Cathode", cls: "active-red", eq: "6H⁺ + 6e⁻ → 3H₂↑" }
+          ]);
+        } else {
+          const isGalv = state.coatMode === "galv";
+          setReadouts([
+            { l: "Coating", v: isGalv ? "Zn (Anodic)" : "Sn (Cathodic)" },
+            { l: "Scratch", v: state.coatScratch ? "PRESENT" : "Intact", c: state.coatScratch ? "text-[#b83232]" : "text-[#1e7a46]" },
+            { l: "Who Corrodes?", v: !state.coatScratch ? "None" : isGalv ? "Zn (sacrifices)" : "Fe (pits fast!)", c: (state.coatScratch && !isGalv) ? "text-[#b83232]" : "text-[#1e7a46]" },
+            { l: "Food Safe?", v: isGalv ? "NO (toxic)" : "YES", c: "text-[#a45d16]" }
+          ]);
+          setRxns([{ tag: isGalv ? "Galvanized" : "Tinplate", cls: (state.coatScratch && !isGalv) ? "active-ox" : "active-red", eq: !state.coatScratch ? "Intact coating shields Fe from air & moisture." : isGalv ? "Zn → Zn²⁺ + 2e⁻ (Zn protects exposed Fe!)" : "Fe → Fe²⁺ + 2e⁻ (Small anode / large Sn cathode → severe pitting!)" }]);
+        }
+      } else if (st === "cathodic_prot") {
+        const sac = state.cpMode === "sacrificial";
+        setReadouts([
+          { l: "Method", v: sac ? "Sacrificial" : "ICCP (DC)" }, { l: "Anode", v: sac ? "Mg / Zn Block" : "Graphite / Pt-Ti" },
+          { l: "Pipeline", v: "CATHODE (Safe)", c: "text-[#1e7a46]" }, { l: "Protection", v: `${state.cpCurr}%`, c: "text-[#a45d16]" }
+        ]);
+        setRxns([
+          { tag: "Anode", cls: "active-ox", eq: sac ? "Mg → Mg²⁺ + 2e⁻  (Sacrificed!)" : "2H₂O → O₂↑ + 4H⁺ + 4e⁻  (Inert anode)" },
+          { tag: "Pipe (−)", cls: "active-red", eq: "O₂ + 2H₂O + 4e⁻ → 4OH⁻  (Iron stays untouched)" }
+        ]);
+      } else if (st === "plating") {
+        if (state.plateMode === "cr") {
+          setReadouts([{ l: "Anode", v: "Pb–Sb (Inert)" }, { l: "Bath", v: "CrO₃:H₂SO₄ 100:1" }, { l: "Temp", v: "45–55 °C" }, { l: "Eff.", v: "~12–20%" }]);
+          setRxns([
+            { tag: "Cathode", cls: "active-red", eq: "Cr³⁺ + 3e⁻ → Cr↓  (+ side rxn: 2H⁺ + 2e⁻ → H₂↑)" },
+            { tag: "Anode", cls: "active-ox", eq: "2H₂O → O₂↑ + 4H⁺ + 4e⁻" }
+          ]);
+        } else {
+          const steps = ["", "1. Drill & Degrease FR-4", "2. Acid Etch & SnCl₂ Sensitize", "3. PdCl₂ Activation (Pd nuclei)", "4. Electroless Cu Through-Hole Bath", "5. Electroplate & Solder Mask"];
+          setReadouts([{ l: "Step", v: `${state.pcbStep} / 5` }, { l: "Process", v: steps[state.pcbStep].slice(3, 18) }, { l: "Power", v: "NO Electricity!", c: "text-[#1e7a46]" }, { l: "Reducer", v: "HCHO (pH 12)" }]);
+          setRxns([
+            { tag: "Activate", cls: "active-ox", eq: "Sn²⁺ + Pd²⁺ → Sn⁴⁺ + Pd↓  (catalytic nuclei on hole wall)" },
+            { tag: "Cu Bath", cls: "active-net", eq: "Cu²⁺ + 2HCHO + 4OH⁻ → Cu↓ + 2HCOO⁻ + 2H₂O + H₂↑" }
+          ]);
+        }
+      } else if (st === "nano_dim") {
+        const surfPct = Math.min(95, (300 / state.nanoSize));
+        const mp = Math.round(1064 - 900 * Math.pow(2 / Math.max(state.nanoSize, 2), 0.72));
+        setReadouts([
+          { l: "Diameter", v: `${state.nanoSize} nm` }, { l: "S/V Ratio", v: `${(6 / state.nanoSize).toFixed(2)} nm⁻¹`, c: "text-[#1e7a46]" },
+          { l: "Surface Atoms", v: `~${surfPct.toFixed(0)}%`, c: "text-[#a45d16]" }, { l: "Au Melt Pt", v: `~${mp} °C`, c: "text-[#b83232]" }
+        ]);
+        setRxns([{ tag: "Scale Law", cls: "active-net", eq: `S/V = 6 / d = ${(6 / state.nanoSize).toFixed(3)} nm⁻¹   (As size drops → reactivity ↑, melting point ↓, bandgap ↑)` }]);
+      } else if (st === "nano_synth") {
+        if (state.nanoSynthMode === "cuo") {
+          setReadouts([{ l: "Method", v: "Co-precipitation" }, { l: "Approach", v: "Bottom-Up" }, { l: "Calcine", v: "400–500 °C" }, { l: "Product", v: "Black CuO NPs" }]);
+          setRxns([
+            { tag: "Precip.", cls: "active-ox", eq: "CuSO₄ + 2NaOH → Cu(OH)₂↓ (blue) + Na₂SO₄" },
+            { tag: "Calcine", cls: "active-net", eq: "Cu(OH)₂ →(450°C)→ CuO↓ (black NPs) + H₂O↑" }
+          ]);
+        } else if (state.nanoSynthMode === "cnt") {
+          setReadouts([{ l: "Method", v: "CVD" }, { l: "Catalyst", v: "Fe / Co / Ni" }, { l: "Temp", v: "700–900 °C" }, { l: "Gas", v: "CH₄ / C₂H₂" }]);
+          setRxns([{ tag: "CVD", cls: "active-net", eq: "CH₄(g) →(Fe/Co/Ni, 800°C)→ C (CNT graphene tube) + 2H₂↑" }]);
+        } else {
+          setReadouts([{ l: "Target", v: "Tumor Cells" }, { l: "Mechanism", v: "SPR Photothermal" }, { l: "Laser", v: state.nanoLaser ? "NIR ON (48°C)" : "OFF (37°C)", c: state.nanoLaser ? "text-[#b83232]" : "text-[#60758e]" }, { l: "Wavelength", v: "650–900 nm" }]);
+          setRxns([{ tag: "SPR PTT", cls: state.nanoLaser ? "active-ox" : "", eq: "AuNP + NIR Laser → Localized Heat (~48°C) → Selective Tumor Apoptosis" }]);
+        }
+      } else if (st === "display") {
+        if (state.dispMode === "lcd") {
+          setReadouts([{ l: "Type", v: "Twisted Nematic" }, { l: "Voltage", v: state.lcdVolt ? "ON" : "OFF" }, { l: "LC Twist", v: state.lcdVolt ? "0° (Aligned)" : "90° (Twisted)" }, { l: "Pixel", v: state.lcdVolt ? "DARK" : "BRIGHT", c: state.lcdVolt ? "text-[#475569]" : "text-[#a45d16]" }]);
+          setRxns([{ tag: "Optics", cls: "active-net", eq: state.lcdVolt ? "Voltage aligns LC → light stays unrotated → BLOCKED by 2nd polarizer" : "Zero voltage → LC twists light 90° → PASSES 2nd polarizer" }]);
+        } else if (state.dispMode === "led") {
+          const nm = Math.round(1240 / state.ledEg);
+          setReadouts([{ l: "Bandgap Eg", v: `${state.ledEg.toFixed(2)} eV` }, { l: "λ = hc/Eg", v: `${nm} nm`, c: "text-[#a45d16]" }, { l: "Color", v: nm > 610 ? "Red" : nm > 565 ? "Yellow/Org" : nm > 495 ? "Green" : "Blue" }, { l: "Backlight", v: "Not needed" }]);
+          setRxns([{ tag: "Emission", cls: "active-net", eq: `e⁻(CB) + h⁺(VB) → Photon  (λ = 1240 / ${state.ledEg.toFixed(2)} = ${nm} nm)` }]);
+        } else if (state.dispMode === "oled") {
+          setReadouts([{ l: "Layer", v: "Organic EML" }, { l: "Backlight", v: "NONE (Self-Lit)", c: "text-[#1e7a46]" }, { l: "Contrast", v: "Infinite (True Black)" }, { l: "Substrate", v: "Flexible" }]);
+          setRxns([{ tag: "Exciton", cls: "active-net", eq: "h⁺ (anode) + e⁻ (cathode) → Exciton in Organic EML → Light hν" }]);
+        } else {
+          const nm = Math.round(455 + (state.qdSize - 2) * 44);
+          setReadouts([{ l: "QD Size", v: `${state.qdSize.toFixed(1)} nm` }, { l: "Emitted λ", v: `${nm} nm`, c: "text-[#a45d16]" }, { l: "Color", v: nm < 500 ? "Blue" : nm < 565 ? "Green" : nm < 605 ? "Yellow" : "Red" }, { l: "Excitation", v: "Blue LED" }]);
+          setRxns([{ tag: "Confinement", cls: "active-net", eq: "Smaller QD (2 nm) → Wider Eg → BLUE  |  Larger QD (6 nm) → Narrower Eg → RED" }]);
+        }
+      } else if (st === "uv_vis") {
+        const eps = 1.15 * Math.exp(-Math.pow((state.uvWave - 520) / 70, 2)) + 0.08;
+        const A = eps * state.uvPath * state.uvConc;
+        const T = Math.pow(10, -A) * 100;
+        setReadouts([{ l: "λ", v: `${state.uvWave} nm` }, { l: "Absorbance A", v: A.toFixed(3), c: "text-[#a45d16]" }, { l: "% Transm.", v: `${T.toFixed(1)}%`, c: "text-[#1e7a46]" }, { l: "Cuvette b", v: `${state.uvPath.toFixed(1)} cm` }]);
+        setRxns([{ tag: "Beer-Lambert", cls: "active-net", eq: `A = ε·b·c = ${eps.toFixed(2)} × ${state.uvPath.toFixed(1)} × ${state.uvConc.toFixed(2)} = ${A.toFixed(3)}   (%T = 10⁻ᴬ×100 = ${T.toFixed(1)}%)` }]);
+      } else if (st === "conductometry") {
+        const ep = 10, v = state.condVol;
+        let k = 0;
+        if (state.condMode === "sa_sb") k = v <= ep ? 10 - 0.65 * v : 3.5 + 0.85 * (v - ep);
+        else if (state.condMode === "wa_sb") k = v <= 1.5 ? 2.2 - 0.3 * v : v <= ep ? 1.75 + 0.32 * (v - 1.5) : 4.47 + 0.85 * (v - ep);
+        else k = v <= ep ? 10 - 0.65 * v : 3.5 + 0.04 * (v - ep);
+        setReadouts([{ l: "Added Vol", v: `${v.toFixed(1)} mL` }, { l: "Equiv. Pt", v: "10.0 mL" }, { l: "Cond. κ", v: `${k.toFixed(2)} mS/cm`, c: "text-[#a45d16]" }, { l: "Region", v: Math.abs(v - ep) < 0.6 ? "EQUIV. POINT!" : v < ep ? "Before EP" : "After EP", c: Math.abs(v - ep) < 0.6 ? "text-[#1e7a46]" : "" }]);
+        setRxns([{ tag: "Reaction", cls: "active-net", eq: state.condMode === "sa_sb" ? "H⁺Cl⁻ + Na⁺OH⁻ → Na⁺Cl⁻ + H₂O" : state.condMode === "wa_sb" ? "CH₃COOH + Na⁺OH⁻ → CH₃COO⁻Na⁺ + H₂O" : "H⁺Cl⁻ + NH₄OH → NH₄⁺Cl⁻ + H₂O" }]);
+      } else if (st === "air_chem") {
+        if (state.airMode === "scr") {
+          const eff = state.airTemp < 250 ? 45 : state.airTemp <= 400 ? 94 : 82;
+          setReadouts([{ l: "Catalyst", v: "V₂O₅ / TiO₂" }, { l: "Temp", v: `${state.airTemp} °C` }, { l: "NOₓ Removed", v: `${eff}%`, c: eff > 85 ? "text-[#1e7a46]" : "text-[#a45d16]" }, { l: "Reductant", v: "NH₃" }]);
+          setRxns([{ tag: "SCR Rxn", cls: "active-net", eq: "4NO + 4NH₃ + O₂ →(V₂O₅/TiO₂, 350°C)→ 4N₂↑ + 6H₂O↑" }]);
+        } else {
+          const regen = state.airTemp >= 95;
+          setReadouts([{ l: "Solvent", v: "MEA Amine" }, { l: "Temp", v: `${state.airTemp} °C` }, { l: "Tower", v: regen ? "STRIPPER" : "ABSORBER", c: "text-[#a45d16]" }, { l: "CO₂", v: regen ? "Released (Pure)" : "Captured!" }]);
+          setRxns([{ tag: regen ? "Stripper" : "Absorber", cls: regen ? "active-ox" : "active-red", eq: regen ? "RNH₃⁺ + RNHCOO⁻ →(Heat ≥100°C)→ CO₂↑ + 2RNH₂" : "CO₂ + 2RNH₂ (MEA, 40°C) → RNH₃⁺ + RNHCOO⁻" }]);
+        }
+      } else if (st === "esp") {
+        const eff = Math.min(99.8, Math.max(20, 45 + state.espKV * 1.15 - state.espFlow * 0.25));
+        setReadouts([{ l: "Voltage", v: `−${state.espKV} kV` }, { l: "Efficiency", v: `${eff.toFixed(1)}%`, c: eff > 90 ? "text-[#1e7a46]" : "text-[#a45d16]" }, { l: "Collector", v: "Grounded (+)" }, { l: "Gas Flow", v: `${state.espFlow}%` }]);
+        setRxns([{ tag: "Corona ESP", cls: "active-net", eq: "30–60 kV (−) wire ionizes gas → Dust becomes (−) → Collected on (+) plate" }]);
+      } else if (st === "water_treat") {
+        if (state.wtMode === "sewage") {
+          setReadouts([{ l: "Stage 1", v: "Screen + Grit" }, { l: "Stage 2", v: "Activated Sludge" }, { l: "Air", v: "O₂ Aeration" }, { l: "Output", v: "BOD ↓ >90%" }]);
+          setRxns([{ tag: "Bio-Oxide", cls: "active-net", eq: "Organic Waste + O₂ →(Aerobic microbes)→ CO₂ + H₂O + Biomass" }]);
+        } else if (state.wtMode === "ion") {
+          setReadouts([{ l: "Cation", v: "RH (H⁺ form)" }, { l: "Anion", v: "R'OH (OH⁻ form)" }, { l: "Hardness", v: "0 ppm!", c: "text-[#1e7a46]" }, { l: "Regen", v: "HCl / NaOH" }]);
+          setRxns([{ tag: "Resins", cls: "active-net", eq: "2RH + Ca²⁺ → R₂Ca + 2H⁺   |   R'OH + Cl⁻ → R'Cl + OH⁻   |   H⁺ + OH⁻ → H₂O" }]);
+        } else {
+          setReadouts([{ l: "Field", v: state.edOn ? "DC ON" : "OFF" }, { l: "CEM", v: "Passes Na⁺" }, { l: "AEM", v: "Passes Cl⁻" }, { l: "Result", v: state.edOn ? "Desalinated!" : "Mixed Brine", c: state.edOn ? "text-[#1e7a46]" : "text-[#b83232]" }]);
+          setRxns([{ tag: "ED Cell", cls: "active-net", eq: "Na⁺ → Cathode (via CEM)  |  Cl⁻ → Anode (via AEM)  → Alternate Fresh / Brine" }]);
+        }
+      } else if (st === "ro_tio2") {
+        if (state.roMode === "ro") {
+          const mode = state.roP > 52 ? "REVERSE OSMOSIS" : state.roP < 48 ? "NORMAL OSMOSIS" : "EQUILIBRIUM";
+          setReadouts([{ l: "Applied P", v: `${state.roP} atm` }, { l: "Osmotic Π", v: "50 atm" }, { l: "Flow", v: mode, c: state.roP > 52 ? "text-[#1e7a46]" : "text-[#a45d16]" }, { l: "Salt Rej.", v: "95–99%" }]);
+          setRxns([{ tag: "RO Rule", cls: "active-net", eq: state.roP > 52 ? "P > Π → Pure H₂O pushed from Saline → Fresh side!" : "P < Π → Natural osmosis dilutes saline side." }]);
+        } else if (state.roMode === "purifier") {
+          setReadouts([{ l: "Stage 1", v: "Sediment" }, { l: "Stage 2", v: "Act. Carbon" }, { l: "Stage 3", v: "RO Membrane" }, { l: "Stage 4", v: "UV (254 nm)" }]);
+          setRxns([{ tag: "Stages", cls: "active-net", eq: "Feed → Mud/Rust → Cl₂/Odor → TDS/Metals → DNA Kill (UV) → Pure Water" }]);
+        } else {
+          setReadouts([{ l: "Catalyst", v: "TiO₂ (3.2 eV)" }, { l: "UV Light", v: state.tioUV ? "ON (≤388 nm)" : "OFF", c: state.tioUV ? "text-[#1e7a46]" : "text-[#b83232]" }, { l: "Oxidant", v: "•OH Radicals" }, { l: "End Product", v: "CO₂ + H₂O" }]);
+          setRxns([
+            { tag: "Excite", cls: state.tioUV ? "active-ox" : "", eq: "TiO₂ + hν(UV) → e⁻_CB + h⁺_VB   |   h⁺ + H₂O → •OH + H⁺" },
+            { tag: "Degrade", cls: state.tioUV ? "active-net" : "", eq: "Organic Dye + •OH / •O₂⁻ → CO₂↑ + H₂O (Colorless!)" }
+          ]);
+        }
+      } else if (st === "silicon") {
+        if (state.siMode === "uc") {
+          setReadouts([{ l: "Process", v: "Union Carbide" }, { l: "Grade", v: "Solar (6N)" }, { l: "Intermediate", v: "SiH₄ (Silane)" }, { l: "Temp", v: "500→800 °C" }]);
+          setRxns([{ tag: "Silane", cls: "active-net", eq: "Si + 2H₂ + 3SiCl₄ → 4SiHCl₃ → SiH₄ →(800°C)→ Pure Si + 2H₂↑" }]);
+        } else if (state.siMode === "zone") {
+          setReadouts([{ l: "Process", v: "Zone Refining" }, { l: "Principle", v: "k < 1 (melt)" }, { l: "Purity", v: "99.9999999%", c: "text-[#1e7a46]" }, { l: "Grade", v: "9N Si" }]);
+          setRxns([{ tag: "Segregation", cls: "active-net", eq: "Impurities prefer liquid zone → RF coil sweeps them to right end (cut off!)" }]);
+        } else {
+          setReadouts([{ l: "Process", v: "Czochralski (CZ)" }, { l: "Melt Temp", v: "1425 °C" }, { l: "Gas", v: "Inert Argon" }, { l: "Product", v: "Single Crystal" }]);
+          setRxns([{ tag: "CZ Pull", cls: "active-net", eq: "Seed <100> dips in molten Si + dopant → Pull & counter-rotate → Monocrystal Boule" }]);
+        }
+      } else if (st === "cond_poly") {
+        if (state.cpPolyMode === "pa") {
+          setReadouts([{ l: "Polymer", v: "Polyacetylene" }, { l: "Doping", v: state.paDoped ? "I₂ p-Doped" : "Undoped" }, { l: "σ (S/cm)", v: state.paDoped ? "~10³ S/cm" : "~10⁻⁹ S/cm", c: state.paDoped ? "text-[#1e7a46]" : "text-[#b83232]" }, { l: "Carriers", v: state.paDoped ? "Polarons (+)" : "None" }]);
+          setRxns([{ tag: state.paDoped ? "p-Doped" : "Undoped", cls: state.paDoped ? "active-net" : "", eq: state.paDoped ? "[−CH=CH−]ₙ + 3/2 I₂ → [−CH=CH−]ₙ⁺ + I₃⁻  (Mobile holes!)" : "n HC≡CH →(Ziegler-Natta)→ [−CH=CH−]ₙ  (Insulator)" }]);
+        } else {
+          const info = {
+            leuco: { name: "Leucoemeraldine", col: "White/Yellow", sig: "Insulator", rxn: "Fully reduced amine units (no charge carriers)" },
+            base: { name: "Emeraldine Base", col: "Dark Blue", sig: "10⁻¹⁰ S/cm", rxn: "Half-oxidized base — add HCl to protonate & conduct!" },
+            salt: { name: "Emeraldine Salt", col: "Dark Green", sig: "10–100 S/cm", rxn: "Emeraldine Base + HCl (H⁺ doping) → Conducting Polaron Salt!" },
+            pernig: { name: "Pernigraniline", col: "Violet", sig: "Insulator", rxn: "Fully oxidized imine state (over-oxidized, non-conducting)" }
+          }[state.paniState];
+          setReadouts([{ l: "State", v: info.name }, { l: "Color", v: info.col }, { l: "Conductivity", v: info.sig, c: state.paniState === "salt" ? "text-[#1e7a46]" : "text-[#b83232]" }, { l: "Doping Type", v: "Protonic (H⁺)" }]);
+          setRxns([{ tag: "PANI", cls: state.paniState === "salt" ? "active-net" : "", eq: info.rxn }]);
+        }
+      } else if (st === "insul_poly") {
+        const isPtfe = state.insulMode === "ptfe";
+        const ok = isPtfe ? state.polyTemp <= 260 : state.polyTemp <= 75;
+        setReadouts([{ l: "Polymer", v: isPtfe ? "Teflon (PTFE)" : "PVC" }, { l: "Temp", v: `${state.polyTemp} °C` }, { l: "Thermal Limit", v: isPtfe ? "260 °C" : "~75 °C" }, { l: "Status", v: ok ? "Stable Insulator" : "Softens/Degrades!", c: ok ? "text-[#1e7a46]" : "text-[#b83232]" }]);
+        setRxns([{ tag: "Polymerize", cls: "active-net", eq: isPtfe ? "n CF₂=CF₂ →(Persulphate)→ [−CF₂−CF₂−]ₙ   (εᵣ = 2.1, RF cables)" : "n CH₂=CHCl →(Peroxide)→ [−CH₂−CHCl−]ₙ   (Wire insulation)" }]);
+      } else if (st === "ph_sensor") {
+        const EG = 0.24 - 0.0591 * state.phVal;
+        const Ecell = 0.2422 - EG;
+        setReadouts([{ l: "pH", v: state.phVal.toFixed(1), c: "text-[#a45d16]" }, { l: "E_G (Glass)", v: `${EG.toFixed(3)} V` }, { l: "E_cell vs SCE", v: `${Ecell.toFixed(3)} V`, c: "text-[#1e7a46]" }, { l: "Nature", v: state.phVal < 6.8 ? "Acidic" : state.phVal > 7.2 ? "Alkaline" : "Neutral" }]);
+        setRxns([{ tag: "Glass Elec.", cls: "active-net", eq: `E_G = E°_G − 0.0591 × pH = 0.240 − 0.0591(${state.phVal.toFixed(1)}) = ${EG.toFixed(3)} V` }]);
+      } else if (st === "sensors_opt") {
+        if (state.optMode === "flame") {
+          const map = { Na: ["589 nm", "Yellow"], K: ["766 nm", "Violet"], Ca: ["622 nm", "Red-Orange"], Li: ["671 nm", "Crimson"] };
+          setReadouts([{ l: "Ion", v: state.flameIon + "⁺" }, { l: "λ Emit", v: map[state.flameIon][0], c: "text-[#a45d16]" }, { l: "Flame Color", v: map[state.flameIon][1] }, { l: "Signal", v: `${state.optConc}% FS`, c: "text-[#1e7a46]" }]);
+          setRxns([{ tag: "Emission", cls: "active-net", eq: `${state.flameIon}⁺ →(flame)→ ${state.flameIon}* → ${state.flameIon} + hν (${map[state.flameIon][0]})   [I ∝ Conc.]` }]);
+        } else if (state.optMode === "do") {
+          const mgL = (state.optConc * 0.12).toFixed(1);
+          setReadouts([{ l: "Sensor", v: "Clark DO Probe" }, { l: "DO Level", v: `${mgL} mg/L`, c: parseFloat(mgL) >= 5 ? "text-[#1e7a46]" : "text-[#b83232]" }, { l: "Membrane", v: "PTFE (O₂ perm.)" }, { l: "Current", v: `${(state.optConc * 0.4).toFixed(1)} µA` }]);
+          setRxns([{ tag: "DO Cathode", cls: "active-red", eq: "O₂ + 2H₂O + 4e⁻ → 4OH⁻   |   Anode: 4Ag + 4Cl⁻ → 4AgCl + 4e⁻" }]);
+        } else {
+          const mgdL = Math.round(50 + state.optConc * 2.5);
+          setReadouts([{ l: "Enzyme", v: "GOx" }, { l: "Glucose", v: `${mgdL} mg/dL`, c: mgdL > 180 ? "text-[#b83232]" : "text-[#1e7a46]" }, { l: "Current", v: `${(mgdL * 0.18).toFixed(1)} µA` }, { l: "Status", v: mgdL < 70 ? "Low" : mgdL <= 140 ? "Normal" : "High!" }]);
+          setRxns([{ tag: "GOx Rxn", cls: "active-net", eq: "Glucose + O₂ →(GOx)→ Gluconic acid + H₂O₂  |  H₂O₂ → O₂ + 2H⁺ + 2e⁻" }]);
+        }
+      }
+    }
+
+    /* ---------- Light-Green Canvas Helpers ---------- */
+    function drawGrid() {
+      ctx.fillStyle = "#eaf7eb";
+      ctx.fillRect(0, 0, cW, cH);
+      ctx.strokeStyle = "rgba(34, 110, 62, 0.10)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= cW; x += 28) { ctx.moveTo(x, 0); ctx.lineTo(x, cH); }
+      for (let y = 0; y <= cH; y += 28) { ctx.moveTo(0, y); ctx.lineTo(cW, y); }
+      ctx.stroke();
+    }
+
+    function rr(x, y, w, h, r, fill, stroke, lw = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function label(txt, x, y, color = "#1f3853", size = 11, align = "center", bold = true) {
+      ctx.font = `${bold ? "bold " : ""}${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.fillStyle = color; ctx.textAlign = align;
+      ctx.fillText(txt, x, y);
+    }
+
+    function ion(x, y, r, color, txt) {
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      if (txt) {
+        ctx.font = `bold ${Math.max(8, r - 1)}px ui-monospace, monospace`;
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, x, y + 0.5); ctx.textBaseline = "alphabetic";
+      }
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, txt) {
+      const a = Math.atan2(y2 - y1, x2 - x1);
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 8 * Math.cos(a - 0.42), y2 - 8 * Math.sin(a - 0.42));
+      ctx.lineTo(x2 - 8 * Math.cos(a + 0.42), y2 - 8 * Math.sin(a + 0.42));
+      ctx.closePath(); ctx.fill();
+      if (txt) label(txt, (x1 + x2) / 2, (y1 + y2) / 2 - 7, color, 10, "center");
+    }
+
+    function drawWireDots(pts, speed, count, color = "#d97706", txt = "") {
+      let tot = 0, segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segs.push(l); tot += l;
+      }
+      const off = ((state.time * speed) % tot + tot) % tot;
+      for (let k = 0; k < count; k++) {
+        let d = (off + (k / count) * tot) % tot;
+        for (let i = 0; i < segs.length; i++) {
+          if (d <= segs[i]) {
+            const t = d / segs[i];
+            const px = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;
+            const py = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t;
+            ion(px, py, txt ? 6.5 : 4, color, txt);
+            break;
+          }
+          d -= segs[i];
+        }
+      }
+    }
+
+    /* =====================================================================
+       MODULE 1 SIMULATIONS
+       ===================================================================== */
+    function renderZnAir() {
+      const active = state.znAirMode === "discharge";
+      const cx = cW / 2, x0 = Math.max(70, cx - 190), w = Math.min(380, cW - 140), y0 = 96, h = 175;
+      rr(x0, y0, w, h, 12, "#ecfdf5", "#4c6d56", 2.5);
+      // Porous Zn Anode
+      rr(x0 + 8, y0 + 8, 92, h - 16, 8, "#cbd5e1", "#475569", 2);
+      label("Zn Anode", x0 + 54, y0 + 28, "#1e293b", 10);
+      label("(−)", x0 + 54, y0 + 44, "#b83232", 11);
+      // KOH Electrolyte
+      rr(x0 + 104, y0 + 10, w - 196, h - 20, 6, "rgba(16,185,129,0.14)", "#86efac", 1.2);
+      label("35% KOH", cx, y0 + 30, "#166534", 11);
+      label("Electrolyte", cx, y0 + 44, "#166534", 9);
+      // Air Cathode
+      rr(x0 + w - 88, y0 + 8, 80, h - 16, 8, active ? "#1f2937" : "#64748b", "#0f172a", 2);
+      label("Air", x0 + w - 48, y0 + 28, "#f8fafc", 10);
+      label("Cathode", x0 + w - 48, y0 + 42, "#f8fafc", 9);
+      label("(+)", x0 + w - 48, y0 + 58, "#86efac", 11);
+      // External load wire
+      const wx1 = x0 + 54, wx2 = x0 + w - 48, wy = 44;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(wx1, y0 + 8); ctx.lineTo(wx1, wy); ctx.lineTo(wx2, wy); ctx.lineTo(wx2, y0 + 8); ctx.stroke();
+      rr(cx - 40, wy - 15, 80, 30, 8, active ? "#fef3c7" : "#f1f5f9", active ? "#d97706" : "#94a3b8", 2);
+      label(active ? "LOAD ON" : "NO FLOW", cx, wy + 4, active ? "#92400e" : "#64748b", 10);
+      if (active) {
+        drawWireDots([[wx1, y0 + 8], [wx1, wy], [wx2, wy], [wx2, y0 + 8]], 70 * (state.znAirFlow / 80), 8, "#d97706", "e⁻");
+        // O2 entering from right
+        for (let i = 0; i < 4; i++) {
+          const ox = x0 + w + 48 - ((state.time * 42 + i * 24) % 58);
+          ion(ox, y0 + 78 + i * 22, 8, "#0284c7", "O₂");
+        }
+        // OH- migrating right -> left
+        for (let i = 0; i < 5; i++) {
+          const ix = (x0 + w - 98) - ((state.time * 38 + i * 40) % (w - 210));
+          ion(ix, y0 + 80 + i * 18, 8.5, "#16a34a", "OH⁻");
+        }
+      } else {
+        label("K₂CO₃ BLOCK!", x0 + w + 16, y0 + 115, "#b83232", 10, "left");
+        ctx.fillStyle = "rgba(220,38,38,0.28)";
+        ctx.fillRect(x0 + w - 12, y0 + 16, 12, h - 32);
+      }
+      label("Zn + 4OH⁻ → ZnO + 2H₂O + 4e⁻", x0 + 8, y0 + h + 20, "#7c2d12", 10, "left");
+      label("O₂ + 2H₂O + 4e⁻ → 4OH⁻", x0 + w - 8, y0 + h + 20, "#14532d", 10, "right");
+    }
+
+    function renderLiIon() {
+      const dis = state.liMode === "discharge";
+      if (!state.paused) {
+        state.liSoC += (dis ? -1 : 1) * state.liRate * 0.08;
+        if (state.liSoC <= 6) state.liMode = "charge";
+        if (state.liSoC >= 96) state.liMode = "discharge";
+      }
+      const soc = state.liSoC / 100;
+      const x0 = Math.max(40, cW * 0.08), cellW = Math.min(410, cW * 0.60), y0 = 96, cellH = 186;
+      const anW = 104, caW = 104, sepX = x0 + cellW / 2;
+
+      // Battery shell
+      rr(x0, y0, cellW, cellH, 12, "#ffffff", "#2865a5", 2.5);
+      // Cu current collector + Graphite Anode (layered sheets!)
+      rr(x0 + 4, y0 + 6, 14, cellH - 12, 4, "#c26d27", "#78350f", 1.5);
+      rr(x0 + 20, y0 + 6, anW, cellH - 12, 6, "#334155", "#0f172a", 1.8);
+      for (let i = 0; i < 6; i++) {
+        const ly = y0 + 26 + i * 25;
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x0 + 28, ly); ctx.lineTo(x0 + 16 + anW, ly); ctx.stroke();
+      }
+      // Static intercalated Li inside graphite proportional to SoC
+      const anCount = Math.round(soc * 12);
+      for (let i = 0; i < anCount; i++) {
+        ion(x0 + 36 + (i % 3) * 28, y0 + 38 + Math.floor(i / 3) * 25, 6.2, "#10b981", "Li");
+      }
+
+      // Cathode LiCoO2 + Al current collector
+      const caX = x0 + cellW - 20 - caW;
+      rr(caX, y0 + 6, caW, cellH - 12, 6, "#1e3a5f", "#0f172a", 1.8);
+      for (let i = 0; i < 6; i++) {
+        const ly = y0 + 26 + i * 25;
+        ctx.strokeStyle = "#60a5fa"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(caX + 8, ly); ctx.lineTo(caX + caW - 8, ly); ctx.stroke();
+      }
+      rr(x0 + cellW - 18, y0 + 6, 14, cellH - 12, 4, "#94a3b8", "#475569", 1.5);
+      const caCount = Math.round((1 - soc) * 12);
+      for (let i = 0; i < caCount; i++) {
+        ion(caX + 18 + (i % 3) * 28, y0 + 38 + Math.floor(i / 3) * 25, 6.2, "#10b981", "Li");
+      }
+
+      // Electrolyte + Separator
+      rr(x0 + 22 + anW, y0 + 8, caX - (x0 + 22 + anW), cellH - 16, 4, "rgba(56,189,248,0.12)", null);
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 4; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.moveTo(sepX, y0 + 10); ctx.lineTo(sepX, y0 + cellH - 10); ctx.stroke();
+      ctx.setLineDash([]);
+      label("Separator", sepX, y0 + cellH + 16, "#065f46", 9);
+      label("LiPF₆ / EC", sepX, y0 + 24, "#0369a1", 9);
+
+      // Moving Li+ ions across electrolyte!
+      const moveStart = x0 + 22 + anW + 10, moveEnd = caX - 10;
+      const span = moveEnd - moveStart;
+      for (let i = 0; i < 6; i++) {
+        const prog = ((state.time * 0.55 * state.liRate + i / 6) % 1);
+        const px = dis ? (moveStart + prog * span) : (moveEnd - prog * span);
+        const py = y0 + 48 + i * 21 + Math.sin(state.time * 4 + i) * 3;
+        ion(px, py, 8.2, "#16a34a", "Li⁺");
+      }
+      drawArrow(dis ? moveStart + 18 : moveEnd - 18, y0 + cellH - 20, dis ? moveEnd - 18 : moveStart + 18, y0 + cellH - 20, "#15803d", dis ? "Li⁺ →" : "← Li⁺");
+
+      // Labels below cell
+      label("Cu | LiₓC₆ (Anode −)", x0 + 68, y0 + cellH + 16, "#7c2d12", 10);
+      label("Li₁₋ₓCoO₂ | Al (+)", caX + caW / 2 + 6, y0 + cellH + 16, "#1e3a8a", 10);
+
+      // External circuit (Top!) with glowing bulb OR DC charger
+      const wx1 = x0 + 11, wx2 = x0 + cellW - 11, wy = 40;
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(wx1, y0 + 6); ctx.lineTo(wx1, wy); ctx.lineTo(wx2, wy); ctx.lineTo(wx2, y0 + 6); ctx.stroke();
+      const ePts = dis ? [[wx1, y0 + 6], [wx1, wy], [wx2, wy], [wx2, y0 + 6]] : [[wx2, y0 + 6], [wx2, wy], [wx1, wy], [wx1, y0 + 6]];
+      drawWireDots(ePts, 88 * state.liRate, 9, "#d97706", "e⁻");
+
+      if (dis) {
+        const g = ctx.createRadialGradient(sepX, wy, 4, sepX, wy, 30);
+        g.addColorStop(0, "rgba(250,204,21,0.9)"); g.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sepX, wy, 30, 0, Math.PI * 2); ctx.fill();
+        rr(sepX - 42, wy - 14, 84, 28, 14, "#fef08a", "#ca8a04", 2);
+        label("💡 LOAD", sepX, wy + 4, "#713f12", 10);
+      } else {
+        rr(sepX - 52, wy - 14, 104, 28, 8, "#dbeafe", "#2563eb", 2);
+        label("🔌 DC CHARGER", sepX, wy + 4, "#1e3a8a", 10);
+      }
+
+      // Side Voltage-SoC mini chart (only if wide enough)
+      const px = x0 + cellW + 24;
+      if (cW - px > 125) {
+        const pw = cW - px - 18, py = y0, ph = cellH;
+        rr(px, py, pw, ph, 10, "#ffffff", "#cfe3ce", 1.8);
+        label("V vs SoC", px + pw / 2, py + 20, "#216e42", 10);
+        const ax = px + 24, ay = py + ph - 26, aw = pw - 36, ah = ph - 62;
+        ctx.strokeStyle = "#4c6d56"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay); ctx.stroke();
+        ctx.strokeStyle = "#2865a5"; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const s = i / 30;
+          const v = 3.0 + 1.2 * (0.45 * s + 0.55 * (1 / (1 + Math.exp(-9 * (s - 0.5)))));
+          const cxp = ax + s * aw, cyp = ay - ((v - 2.9) / 1.4) * ah;
+          if (i === 0) ctx.moveTo(cxp, cyp); else ctx.lineTo(cxp, cyp);
+        } ctx.stroke();
+        const curV = 3.0 + 1.2 * (0.45 * soc + 0.55 * (1 / (1 + Math.exp(-9 * (soc - 0.5)))));
+        ion(ax + soc * aw, ay - ((curV - 2.9) / 1.4) * ah, 6, dis ? "#16a34a" : "#2563eb", "");
+        label(`${Math.round(state.liSoC)}%`, px + pw / 2, py + ph - 8, "#a45d16", 11);
+      }
+      // Refresh live readout every ~10 frames during animation
+      if (!state.paused && Math.floor(state.time * 12) !== Math.floor((state.time - 0.016) * 12)) updateReadouts();
+    }
+
+    function renderSOFC() {
+      const isH2 = state.sofcFuel === "H2";
+      const cx = cW / 2, x0 = Math.max(66, cx - 180), w = Math.min(360, cW - 132), y0 = 96, h = 175;
+      rr(x0, y0, w, h, 10, "#fff7ed", "#9a3412", 2.2);
+      rr(x0 + 8, y0 + 8, 88, h - 16, 6, "#cbd5e1", "#475569", 1.8);
+      label("Ni–YSZ", x0 + 52, y0 + 28, "#0f172a", 10); label("Anode (−)", x0 + 52, y0 + 42, "#b83232", 9);
+      rr(x0 + 102, y0 + 8, w - 204, h - 16, 6, "#fde68a", "#b45309", 1.8);
+      label("Dense YSZ", cx, y0 + 28, "#78350f", 10); label(`${state.sofcTemp}°C`, cx, y0 + 44, "#b45309", 11);
+      rr(x0 + w - 96, y0 + 8, 88, h - 16, 6, "#fed7aa", "#9a3412", 1.8);
+      label("LSM", x0 + w - 52, y0 + 28, "#7c2d12", 10); label("Cathode (+)", x0 + w - 52, y0 + 42, "#15803d", 9);
+      // External load
+      const wx1 = x0 + 52, wx2 = x0 + w - 52, wy = 42;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(wx1, y0 + 8); ctx.lineTo(wx1, wy); ctx.lineTo(wx2, wy); ctx.lineTo(wx2, y0 + 8); ctx.stroke();
+      drawWireDots([[wx1, y0 + 8], [wx1, wy], [wx2, wy], [wx2, y0 + 8]], 78, 9, "#d97706", "e⁻");
+      rr(cx - 38, wy - 14, 76, 28, 8, "#fef08a", "#ca8a04", 2);
+      label("0.95 V", cx, wy + 4, "#713f12", 10);
+      // O2- ions hopping right -> left through YSZ!
+      for (let i = 0; i < 5; i++) {
+        const px = (x0 + w - 102) - ((state.time * 42 + i * 38) % (w - 208));
+        ion(px, y0 + 78 + i * 19, 8.5, "#dc2626", "O²⁻");
+      }
+      // Fuel inlet left & Air inlet right
+      label(isH2 ? "H₂ →" : "CO →", x0 - 30, y0 + 76, "#15803d", 11);
+      label(isH2 ? "← H₂O" : "← CO₂", x0 - 30, y0 + 132, "#0369a1", 10);
+      label("← O₂", x0 + w + 28, y0 + 100, "#dc2626", 11);
+    }
+
+    function renderSolarEDLC() {
+      const cx = cW / 2, y0 = 96, h = 178, w = Math.min(410, cW - 90), x0 = cx - w / 2;
+      if (state.solarMode === "si") {
+        rr(x0, y0, w, 72, 6, "#bae6fd", "#0369a1", 2);
+        rr(x0, y0 + 72, w, 26, 0, "#fef3c7", "#d97706", 1.5);
+        rr(x0, y0 + 98, w, 80, 6, "#fecaca", "#b91c1c", 2);
+        label("n-type Si (P-doped)", x0 + 82, y0 + 28, "#0c4a6e", 11);
+        label("Depletion Zone (E-field ↑)", cx, y0 + 89, "#92400e", 10);
+        label("p-type Si (B-doped)", x0 + 82, y0 + 148, "#7f1d1d", 11);
+        const rays = Math.max(2, Math.round(state.solarSun / 18));
+        for (let i = 0; i < rays; i++) {
+          const sx = x0 + 70 + i * 56, sy = 20 + ((state.time * 72 + i * 25) % 85);
+          drawArrow(sx, sy, sx - 12, sy + 26, "#eab308", "hν");
+        }
+        // e- up, h+ down
+        const p = (state.time * 0.7) % 1;
+        ion(cx - 28, y0 + 85 - p * 60, 7, "#0284c7", "e⁻");
+        ion(cx + 28, y0 + 85 + p * 60, 7, "#dc2626", "h⁺");
+      } else if (state.solarMode === "dssc") {
+        rr(x0, y0, 96, h, 8, "#dbeafe", "#1d4ed8", 2);
+        rr(x0 + 96, y0 + 8, w - 192, h - 16, 4, "#fef9c3", "#ca8a04", 1.5);
+        rr(x0 + w - 96, y0, 96, h, 8, "#e2e8f0", "#475569", 2);
+        label("TiO₂ + Dye", x0 + 48, y0 + 30, "#1e3a8a", 10);
+        label("I⁻ / I₃⁻", cx, y0 + 30, "#854d0e", 11);
+        label("Pt / FTO", x0 + w - 48, y0 + 30, "#334155", 10);
+        const p = (state.time * 0.65) % 1;
+        drawArrow(x0 - 24, y0 + 90, x0 + 26, y0 + 90, "#eab308", "hν");
+        ion(x0 + 98 + p * (w - 196), y0 + 82, 9, "#16a34a", "I⁻");
+        ion(x0 + w - 98 - p * (w - 196), y0 + 132, 9, "#b45309", "I₃⁻");
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(x0 + 48, y0); ctx.lineTo(x0 + 48, 44); ctx.lineTo(x0 + w - 48, 44); ctx.lineTo(x0 + w - 48, y0); ctx.stroke();
+        drawWireDots([[x0 + 48, y0], [x0 + 48, 44], [x0 + w - 48, 44], [x0 + w - 48, y0]], 75, 7, "#d97706", "e⁻");
+      } else {
+        const chg = state.edlcMode === "charge";
+        rr(x0, y0, 86, h, 8, "#334155", "#0f172a", 2);
+        rr(x0 + w - 86, y0, 86, h, 8, "#334155", "#0f172a", 2);
+        rr(x0 + 86, y0 + 6, w - 172, h - 12, 4, "rgba(16,185,129,0.12)", null);
+        ctx.strokeStyle = "#2865a5"; ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(cx, y0 + 10); ctx.lineTo(cx, y0 + h - 10); ctx.stroke(); ctx.setLineDash([]);
+        label(chg ? "Carbon (−)" : "Carbon", x0 + 43, y0 + 26, "#f8fafc", 10);
+        label(chg ? "Carbon (+)" : "Carbon", x0 + w - 43, y0 + 26, "#f8fafc", 10);
+        label("Double Layer", cx, y0 + h + 18, "#166534", 10);
+        for (let i = 0; i < 6; i++) {
+          const py = y0 + 42 + i * 22;
+          const off = chg ? 0 : Math.sin(state.time * 2 + i) * 35;
+          ion(x0 + 102 + Math.abs(off), py, 7.5, "#16a34a", "+");
+          ion(x0 + w - 102 - Math.abs(off), py, 7.5, "#2563eb", "−");
+        }
+      }
+    }
+
+    /* =====================================================================
+       MODULE 2 SIMULATIONS
+       ===================================================================== */
+    function renderCorrosion() {
+      const m = state.corrMode;
+      const x0 = Math.max(58, cW * 0.14), w = Math.min(460, cW * 0.72), yBase = cH - 80;
+      if (m === "waterline") {
+        // Steel tank + water level
+        rr(x0, 72, w, yBase - 60, 8, "rgba(56,189,248,0.16)", "#0284c7", 1.5);
+        rr(x0, 140, w, yBase - 128, 6, "rgba(14,165,233,0.28)", null);
+        rr(x0 + 16, 48, 30, yBase - 30, 4, "#64748b", "#334155", 2);
+        rr(x0 + w - 46, 48, 30, yBase - 30, 4, "#64748b", "#334155", 2);
+        ctx.strokeStyle = "#0369a1"; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(x0, 140); ctx.lineTo(x0 + w, 140); ctx.stroke(); ctx.setLineDash([]);
+        label("Waterline (High O₂ = Cathode)", cW / 2, 130, "#0c4a6e", 10);
+        // Rust band just BELOW waterline
+        ctx.fillStyle = "#b45309";
+        ctx.fillRect(x0 + 44, 152, 16, 52); ctx.fillRect(x0 + w - 60, 152, 16, 52);
+        label("Rust Zone (Low O₂ = ANODE)", cW / 2, 182, "#92400e", 11);
+      } else {
+        // Electrolyte droplet / film over iron plate
+        rr(x0, yBase, w, 46, 6, "#64748b", "#334155", 2);
+        label("IRON (Fe) METAL SURFACE", cW / 2, yBase + 27, "#f8fafc", 11);
+        // Water droplet
+        ctx.fillStyle = m === "acid" ? "rgba(239,68,68,0.18)" : "rgba(56,189,248,0.22)";
+        ctx.strokeStyle = m === "acid" ? "#dc2626" : "#0284c7"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cW / 2, yBase, w * 0.38, 128, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+        // Pit cavity
+        const pitD = m === "pitting" ? 32 : 14;
+        ctx.fillStyle = "#92400e";
+        ctx.beginPath(); ctx.arc(cW / 2, yBase + 2, pitD, 0, Math.PI); ctx.fill();
+        label("ANODE: Fe→Fe²⁺+2e⁻", cW / 2, yBase + 16, "#fef3c7", 9);
+        // e- moving inside metal to cathode sides
+        const eP = (state.time * 0.7) % 1;
+        ion(cW / 2 - eP * w * 0.25, yBase + 8, 6, "#f59e0b", "e⁻");
+        ion(cW / 2 + eP * w * 0.25, yBase + 8, 6, "#f59e0b", "e⁻");
+        if (m === "acid") {
+          for (let i = 0; i < 6; i++) {
+            const bx = cW / 2 + (i - 2.5) * 42, by = yBase - 14 - ((state.time * 48 + i * 24) % 92);
+            ion(bx, by, 7, "#ef4444", "H₂");
+          }
+        } else {
+          ion(cW / 2, yBase - 26 - ((state.time * 24) % 45), 8, "#b45309", "Fe²⁺");
+          ion(cW / 2 - w * 0.23, yBase - 42, 8.5, "#16a34a", "OH⁻");
+          ion(cW / 2 + w * 0.23, yBase - 42, 8.5, "#16a34a", "OH⁻");
+          label("Rust: Fe₂O₃·xH₂O", cW / 2, yBase - 96, "#92400e", 11);
+        }
+      }
+    }
+
+    function renderCoatings() {
+      const cx = cW / 2, bx = cx - 190, bw = 380, by = 148;
+      if (state.coatMode === "anod") {
+        // Anodizing bath
+        rr(bx, 68, bw, 200, 10, "rgba(56,189,248,0.15)", "#0284c7", 2);
+        rr(bx + 42, 92, 34, 150, 4, "#cbd5e1", "#334155", 2);
+        const thick = 6 + ((state.time * 4) % 12);
+        ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = thick;
+        ctx.strokeRect(bx + 42, 92, 34, 150);
+        label("Al Anode (+)", bx + 59, 84, "#92400e", 10);
+        label("Al₂O₃ Film", bx + 59, 258, "#b45309", 10);
+        rr(bx + bw - 76, 92, 28, 150, 4, "#475569", "#0f172a", 2);
+        label("Steel (−)", bx + bw - 62, 84, "#334155", 10);
+        for (let i = 0; i < 4; i++) ion(bx + bw - 92, 220 - ((state.time * 40 + i * 32) % 120), 6.5, "#0284c7", "H₂");
+        label("10% H₂SO₄ Bath", cx, 165, "#0369a1", 11);
+      } else {
+        const isGalv = state.coatMode === "galv";
+        rr(bx, by + 32, bw, 76, 6, "#64748b", "#334155", 2);
+        label("IRON BASE (Fe)", cx, by + 76, "#f8fafc", 12);
+        if (state.coatScratch) {
+          rr(bx, by, bw / 2 - 22, 32, 4, isGalv ? "#a3e635" : "#e2e8f0", isGalv ? "#4d7c0f" : "#64748b", 2);
+          rr(bx + bw / 2 + 22, by, bw / 2 - 22, 32, 4, isGalv ? "#a3e635" : "#e2e8f0", isGalv ? "#4d7c0f" : "#64748b", 2);
+          if (isGalv) {
+            ion(cx - 46, by - 14 - ((state.time * 24) % 28), 7, "#65a30d", "Zn");
+            ion(cx + 46, by - 14 - ((state.time * 24) % 28), 7, "#65a30d", "Zn");
+            label("✓ Zn Sacrifices — Fe PROTECTED!", cx, 88, "#166534", 13);
+          } else {
+            ctx.fillStyle = "#b91c1c";
+            ctx.beginPath(); ctx.arc(cx, by + 34, 24 + Math.sin(state.time * 4) * 3, 0, Math.PI); ctx.fill();
+            label("⚠ DEEP Fe PITTING (Small Anode!)", cx, 88, "#991b1b", 13);
+          }
+        } else {
+          rr(bx, by, bw, 32, 4, isGalv ? "#a3e635" : "#e2e8f0", isGalv ? "#4d7c0f" : "#64748b", 2);
+          label(isGalv ? "Intact Zinc (Zn) Coating" : "Intact Tin (Sn) Coating", cx, by + 20, "#1e293b", 11);
+        }
+      }
+    }
+
+    function renderCathodicProt() {
+      const sac = state.cpMode === "sacrificial";
+      const cx = cW / 2, bx = Math.max(50, cx - 210), bw = Math.min(420, cW - 100);
+      rr(bx, 118, bw, 178, 10, "rgba(180,83,9,0.12)", "#b45309", 1.5);
+      label("Moist Soil Electrolyte", cx, 282, "#78350f", 10);
+      // Pipeline (protected cathode)
+      rr(bx + 24, 186, 175, 42, 18, "#64748b", "#16a34a", 3);
+      label("Steel Pipe (CATHODE)", bx + 111, 211, "#f8fafc", 10);
+      // Anode
+      rr(bx + bw - 95, 165, 62, 72, 6, sac ? "#a3e635" : "#1e293b", "#334155", 2);
+      label(sac ? "Mg" : "Inert", bx + bw - 64, 200, sac ? "#1e293b" : "#f8fafc", 11);
+      label(sac ? "Anode" : "Graphite", bx + bw - 64, 215, sac ? "#1e293b" : "#cbd5e1", 9);
+      // Top wire + DC source
+      const wy = 68, x1 = bx + 111, x2 = bx + bw - 64;
+      ctx.strokeStyle = "#166534"; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(x1, 186); ctx.lineTo(x1, wy); ctx.lineTo(x2, wy); ctx.lineTo(x2, 165); ctx.stroke();
+      drawWireDots([[x2, 165], [x2, wy], [x1, wy], [x1, 186]], 38 + state.cpCurr * 0.8, 9, "#d97706", "e⁻");
+      if (!sac) {
+        rr(cx - 46, wy - 16, 92, 32, 8, "#dbeafe", "#2563eb", 2);
+        label("DC Rectifier", cx, wy + 4, "#1e3a8a", 10);
+      } else {
+        label("e⁻ supply (No Power!)", cx, wy - 10, "#166534", 10);
+      }
+      label("✓ Pipe stays 100% Uncorroded", bx + 111, 246, "#166534", 10);
+    }
+
+    function renderPlating() {
+      const cx = cW / 2;
+      if (state.plateMode === "cr") {
+        rr(cx - 175, 76, 350, 198, 10, "rgba(245,158,11,0.16)", "#b45309", 2);
+        rr(cx - 140, 102, 26, 146, 4, "#64748b", "#1e293b", 2);
+        label("Pb–Sb (+)", cx - 127, 94, "#334155", 9);
+        rr(cx + 114, 102, 26, 146, 4, "#cbd5e1", "#0ea5e9", 3);
+        label("Workpiece (−)", cx + 127, 94, "#0369a1", 9);
+        for (let i = 0; i < 5; i++) {
+          const px = cx - 104 + ((state.time * 48 + i * 44) % 208);
+          ion(px, 126 + i * 24, 8, "#b45309", "Cr³⁺");
+        }
+        label("CrO₃ + H₂SO₄ (100:1)", cx, 260, "#78350f", 10);
+      } else {
+        // Double-sided PCB cross-section with through-hole!
+        const s = state.pcbStep;
+        const bx = cx - 180, bw = 360, by = 110, bh = 120;
+        rr(bx, by, 140, bh, 4, "#fef3c7", "#a16207", 2);
+        rr(bx + 220, by, 140, bh, 4, "#fef3c7", "#a16207", 2);
+        label("FR-4 Epoxy Board", bx + 70, by + 64, "#78350f", 10);
+        label("Through-Hole", cx, by - 12, "#216e42", 10);
+        // Top & bottom Cu foil
+        ctx.fillStyle = "#c26d27";
+        ctx.fillRect(bx, by - 8, 140, 8); ctx.fillRect(bx + 220, by - 8, 140, 8);
+        ctx.fillRect(bx, by + bh, 140, 8); ctx.fillRect(bx + 220, by + bh, 140, 8);
+        if (s >= 2) {
+          ctx.fillStyle = "#64748b";
+          ctx.fillRect(bx + 140, by, 6, bh); ctx.fillRect(bx + 214, by, 6, bh);
+        }
+        if (s >= 3) {
+          for (let i = 0; i < 6; i++) {
+            ion(bx + 144, by + 16 + i * 18, 4, "#0f172a", "");
+            ion(bx + 216, by + 16 + i * 18, 4, "#0f172a", "");
+          }
+        }
+        if (s >= 4) {
+          ctx.fillStyle = "#c26d27";
+          ctx.fillRect(bx + 140, by, s >= 5 ? 12 : 7, bh);
+          ctx.fillRect(bx + (s >= 5 ? 208 : 213), by, s >= 5 ? 12 : 7, bh);
+          label("Cu Connected!", cx, by + bh / 2, "#9a3412", 10);
+        }
+        if (s >= 5) {
+          ctx.fillStyle = "#16a34a";
+          ctx.fillRect(bx, by - 14, 140, 6); ctx.fillRect(bx + 220, by - 14, 140, 6);
+        }
+        const stTxt = ["", "Step 1: Drilled FR-4 Board", "Step 2: SnCl₂ Sensitizing", "Step 3: PdCl₂ Catalytic Activation", "Step 4: Electroless Cu Deposited!", "Step 5: Electroplated + Solder Mask"];
+        label(stTxt[s], cx, by + bh + 44, "#1f3853", 12);
+      }
+    }
+    /* =====================================================================
+       MODULES 3, 4 & 5 INTERACTIVE SIMULATIONS + MAIN LOOP
+       ===================================================================== */
+
+    /* ---- MODULE 3 ---- */
+    function renderNanoDim() {
+      const cx = cW * 0.28, cy = cH / 2;
+      const d = state.nanoSize;
+      const r = 18 + (d / 100) * 68;
+      // Glowing nanoparticle scaled with size
+      const surfRatio = Math.min(1, 14 / d);
+      ctx.fillStyle = surfRatio > 0.5 ? "#f59e0b" : "#3b82f6";
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#16a34a"; ctx.lineWidth = Math.max(2, 6 * surfRatio);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      label(`${d} nm`, cx, cy + 4, "#ffffff", 13);
+      label("Surface atoms (green rim)", cx, cy + r + 22, "#166534", 10);
+
+      // Right: S/V curve
+      const gx = cW * 0.52, gy = 54, gw = cW - gx - 28, gh = cH - 108;
+      rr(gx, gy, gw, gh, 8, "#ffffff", "#cfe3ce", 1.5);
+      const ax = gx + 34, ay = gy + gh - 28, aw = gw - 48, ah = gh - 50;
+      ctx.strokeStyle = "#4c6d56"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay); ctx.stroke();
+      label("S/V Ratio (6/d)", ax + aw / 2, gy + 18, "#216e42", 10);
+      label("Diameter (nm)", ax + aw / 2, gy + gh - 8, "#216e42", 10);
+      ctx.strokeStyle = "#2865a5"; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const dd = 2 + (i / 40) * 98;
+        const sv = 6 / dd;
+        const px = ax + (i / 40) * aw, py = ay - Math.min(1, sv / 3) * ah;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      } ctx.stroke();
+      const px = ax + ((d - 2) / 98) * aw, py = ay - Math.min(1, (6 / d) / 3) * ah;
+      ion(px, py, 6.5, "#d97706", "");
+    }
+
+    function renderNanoSynth() {
+      const cx = cW / 2;
+      if (state.nanoSynthMode === "cuo") {
+        rr(cx - 120, 74, 240, 198, 14, "rgba(59,130,246,0.16)", "#2563eb", 2.4);
+        label("CuSO₄ + 2NaOH → Cu(OH)₂↓ → CuO", cx, 58, "#1e3a8a", 11);
+        for (let i = 0; i < 12; i++) {
+          const settled = ((state.time * 0.35 + i * 0.08) % 1);
+          const x = cx - 90 + (i * 37) % 180;
+          const y = 110 + settled * 138;
+          ion(x, y, 7, settled > 0.65 ? "#1e293b" : "#0284c7", "");
+        }
+        label("Blue Cu(OH)₂ → Black CuO NPs (450°C)", cx, 294, "#1e293b", 10);
+      } else if (state.nanoSynthMode === "cnt") {
+        rr(cx - 200, 96, 400, 128, 14, "rgba(254,215,170,0.45)", "#b45309", 2.5);
+        label("CVD Quartz Furnace (700–900°C)", cx, 82, "#9a3412", 11);
+        label("CH₄ →", cx - 224, 162, "#15803d", 11);
+        label("→ H₂", cx + 224, 162, "#0369a1", 11);
+        // Growing CNT cylinders on Fe/Co/Ni catalyst
+        for (let i = 0; i < 4; i++) {
+          const tx = cx - 105 + i * 70;
+          const h = 36 + ((state.time * 22 + i * 16) % 52);
+          ion(tx, 208, 8, "#dc2626", "Fe");
+          rr(tx - 9, 200 - h, 18, h, 4, "#334155", "#0f172a", 1.5);
+        }
+        label("Carbon atoms grow tubular CNT walls", cx, 250, "#334155", 10);
+      } else {
+        // Tumor cell + AuNP photothermal therapy
+        ctx.fillStyle = state.nanoLaser ? "rgba(239,68,68,0.28)" : "rgba(148,163,184,0.24)";
+        ctx.strokeStyle = state.nanoLaser ? "#dc2626" : "#64748b"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, 178, 76, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        label("Cancer Cell", cx, 272, "#7f1d1d", 11);
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2 + state.time * 0.4;
+          ion(cx + Math.cos(a) * 34, 178 + Math.sin(a) * 30, 8, "#d97706", "Au");
+        }
+        if (state.nanoLaser) {
+          ctx.strokeStyle = "rgba(220,38,38,0.75)"; ctx.lineWidth = 10;
+          ctx.beginPath(); ctx.moveTo(cx - 190, 62); ctx.lineTo(cx, 178); ctx.stroke();
+          label("NIR Laser (650–900 nm) → ~48°C HEAT!", cx, 50, "#991b1b", 12);
+        } else {
+          label("Turn NIR Laser ON to trigger SPR heating", cx, 50, "#475569", 11);
+        }
+      }
+    }
+
+    function renderDisplay() {
+      const cx = cW / 2;
+      if (state.dispMode === "lcd") {
+        // Backlight -> P1 -> LC -> P2
+        rr(cx - 210, 86, 44, 168, 6, "#fef08a", "#ca8a04", 2);
+        label("Backlight", cx - 188, 272, "#854d0e", 9);
+        rr(cx - 130, 86, 18, 168, 4, "#64748b", "#334155", 1.5); label("Pol 1", cx - 121, 76, "#334155", 9);
+        rr(cx - 88, 86, 176, 168, 8, "#e0f2fe", "#0284c7", 2); label("Liquid Crystal", cx, 76, "#0369a1", 10);
+        rr(cx + 112, 86, 18, 168, 4, "#64748b", "#334155", 1.5); label("Pol 2 (90°)", cx + 121, 76, "#334155", 9);
+        // LC molecules twist or align
+        for (let i = 0; i < 5; i++) {
+          const mx = cx - 64 + i * 32;
+          const ang = state.lcdVolt ? 0 : (i / 4) * (Math.PI / 2);
+          ctx.save(); ctx.translate(mx, 170); ctx.rotate(ang);
+          rr(-6, -24, 12, 48, 6, "#0ea5e9", "#0369a1", 1.5);
+          ctx.restore();
+        }
+        // Output screen pixel
+        rr(cx + 158, 108, 62, 124, 8, state.lcdVolt ? "#1e293b" : "#fef08a", "#334155", 2);
+        label(state.lcdVolt ? "DARK" : "BRIGHT", cx + 189, 174, state.lcdVolt ? "#f8fafc" : "#854d0e", 10);
+      } else if (state.dispMode === "led") {
+        const nm = Math.round(1240 / state.ledEg);
+        const col = nm > 610 ? "#ef4444" : nm > 565 ? "#f59e0b" : nm > 495 ? "#22c55e" : "#3b82f6";
+        rr(cx - 170, 96, 160, 148, 8, "#bae6fd", "#0369a1", 2);
+        rr(cx + 10, 96, 160, 148, 8, "#fecaca", "#b91c1c", 2);
+        label("n-type (e⁻)", cx - 90, 122, "#0c4a6e", 11);
+        label("p-type (h⁺)", cx + 90, 122, "#7f1d1d", 11);
+        const p = (state.time * 0.7) % 1;
+        ion(cx - 100 + p * 94, 170, 7, "#0284c7", "e⁻");
+        ion(cx + 100 - p * 94, 170, 7, "#dc2626", "h⁺");
+        if (p > 0.85) {
+          const g = ctx.createRadialGradient(cx, 170, 4, cx, 170, 56);
+          g.addColorStop(0, col); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, 170, 56, 0, Math.PI * 2); ctx.fill();
+        }
+        drawArrow(cx, 140, cx, 44, col, `λ = ${nm} nm`);
+      } else if (state.dispMode === "oled") {
+        rr(cx - 180, 96, 70, 148, 6, "#cbd5e1", "#475569", 2); label("Anode (+)", cx - 145, 264, "#334155", 9);
+        rr(cx - 110, 96, 220, 148, 6, "#f3e8ff", "#7e22ce", 2); label("Organic EML (Excitons)", cx, 264, "#6b21a8", 10);
+        rr(cx + 110, 96, 70, 148, 6, "#334155", "#0f172a", 2); label("Cathode (−)", cx + 145, 264, "#0f172a", 9);
+        const p = (state.time * 0.75) % 1;
+        ion(cx - 96 + p * 90, 170, 7.5, "#9333ea", "h⁺");
+        ion(cx + 96 - p * 90, 170, 7.5, "#0284c7", "e⁻");
+        drawArrow(cx, 150, cx, 48, "#a855f7", "Self-Emitted Light hν");
+      } else {
+        const nm = Math.round(455 + (state.qdSize - 2) * 44);
+        const col = nm < 500 ? "#3b82f6" : nm < 565 ? "#22c55e" : nm < 605 ? "#eab308" : "#ef4444";
+        rr(cx - 190, 118, 64, 108, 8, "#3b82f6", "#1d4ed8", 2); label("Blue LED", cx - 158, 246, "#1e3a8a", 10);
+        drawArrow(cx - 122, 172, cx - 54, 172, "#2563eb", "hν");
+        const r = 18 + (state.qdSize - 2) * 8;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, 172, r, 0, Math.PI * 2); ctx.fill();
+        label(`${state.qdSize.toFixed(1)} nm`, cx, 176, "#ffffff", 11);
+        label("Quantum Dot", cx, 246, "#1f3853", 10);
+        drawArrow(cx + r + 10, 172, cx + 170, 172, col, `${nm} nm`);
+      }
+    }
+
+    function renderUVVis() {
+      const eps = 1.15 * Math.exp(-Math.pow((state.uvWave - 520) / 70, 2)) + 0.08;
+      const A = eps * state.uvPath * state.uvConc;
+      const T = Math.pow(10, -A);
+      const y = 112;
+      const hue = 270 - ((state.uvWave - 400) / 300) * 270;
+      const beamCol = `hsl(${hue}, 82%, 48%)`;
+      // Source -> Monochromator -> Cuvette -> Detector
+      rr(28, y - 34, 72, 68, 8, "#fef3c7", "#b45309", 2); label("Lamp", 64, y + 4, "#78350f", 10);
+      rr(132, y - 34, 78, 68, 8, "#e2e8f0", "#475569", 2); label("Mono", 171, y - 2, "#1e293b", 10); label(`${state.uvWave}nm`, 171, y + 14, "#475569", 9);
+      const cuvW = 36 + state.uvPath * 44, cuvX = Math.min(cW * 0.45, 250);
+      rr(cuvX, y - 46, cuvW, 92, 6, `rgba(219, 39, 119, ${Math.min(0.85, 0.1 + state.uvConc * 0.45)})`, "#831843", 2);
+      label(`b=${state.uvPath.toFixed(1)}cm`, cuvX + cuvW / 2, y + 64, "#831843", 10);
+      const detX = Math.min(cW - 96, cuvX + cuvW + 58);
+      rr(detX, y - 34, 72, 68, 8, "#dcfce7", "#166534", 2); label("PMT", detX + 36, y + 4, "#14532d", 10);
+      // Beams
+      ctx.strokeStyle = beamCol; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(100, y); ctx.lineTo(132, y); ctx.moveTo(210, y); ctx.lineTo(cuvX, y); ctx.stroke();
+      ctx.globalAlpha = Math.max(0.08, T);
+      ctx.beginPath(); ctx.moveTo(cuvX + cuvW, y); ctx.lineTo(detX, y); ctx.stroke();
+      ctx.globalAlpha = 1;
+      label(`I₀`, (210 + cuvX) / 2, y - 16, "#1f3853", 10);
+      label(`I (${(T * 100).toFixed(0)}%)`, (cuvX + cuvW + detX) / 2, y - 16, "#166534", 10);
+      // Mini spectrum bottom
+      const gx = 54, gy = 198, gw = cW - 108, gh = 114;
+      rr(gx, gy, gw, gh, 8, "#ffffff", "#cfe3ce", 1.5);
+      ctx.strokeStyle = "#2865a5"; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const wl = 400 + (i / 50) * 300;
+        const aa = (1.15 * Math.exp(-Math.pow((wl - 520) / 70, 2)) + 0.08) * state.uvPath * state.uvConc;
+        const px = gx + 18 + (i / 50) * (gw - 36);
+        const py = gy + gh - 20 - Math.min(1, aa / 3.0) * (gh - 36);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      } ctx.stroke();
+      const mx = gx + 18 + ((state.uvWave - 400) / 300) * (gw - 36);
+      const my = gy + gh - 20 - Math.min(1, A / 3.0) * (gh - 36);
+      ion(mx, my, 6, beamCol, "");
+      label("Absorbance Spectrum (λ_max = 520 nm)", cW / 2, gy + gh - 5, "#216e42", 9);
+    }
+
+    function renderConductometry() {
+      // Left: Beaker with ions
+      const bx = 44, by = 92, bw = Math.min(180, cW * 0.27), bh = 180;
+      rr(bx, by + 28, bw, bh - 28, 8, "rgba(56,189,248,0.14)", "#0284c7", 1.5);
+      rr(bx, by, bw, bh, 10, null, "#4c6d56", 2.4);
+      // Pt electrodes
+      rr(bx + bw / 2 - 26, by - 12, 8, 128, 2, "#334155", null);
+      rr(bx + bw / 2 + 18, by - 12, 8, 128, 2, "#334155", null);
+      const v = state.condVol;
+      const numH = Math.max(0, Math.round((10 - v) * 0.7));
+      for (let i = 0; i < numH; i++) ion(bx + 26 + (i * 29) % (bw - 52), by + 58 + (i * 33) % 90, 6.5, "#dc2626", "H⁺");
+      const numOH = state.condMode === "sa_wb" ? 0 : Math.max(0, Math.round((v - 10) * 0.7));
+      for (let i = 0; i < numOH; i++) ion(bx + 30 + (i * 31) % (bw - 60), by + 62 + (i * 29) % 85, 7, "#16a34a", "OH⁻");
+      label(`V = ${v.toFixed(1)} mL`, bx + bw / 2, by + bh + 18, "#1f3853", 11);
+
+      // Right: Live conductance curve
+      const gx = bx + bw + 44, gy = 54, gw = cW - gx - 26, gh = cH - 108;
+      rr(gx, gy, gw, gh, 8, "#ffffff", "#cfe3ce", 1.5);
+      const ax = gx + 34, ay = gy + gh - 28, aw = gw - 50, ah = gh - 50;
+      ctx.strokeStyle = "#4c6d56"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay); ctx.stroke();
+      const kFn = vv => {
+        if (state.condMode === "sa_sb") return vv <= 10 ? 10 - 0.65 * vv : 3.5 + 0.85 * (vv - 10);
+        if (state.condMode === "wa_sb") return vv <= 1.5 ? 2.2 - 0.3 * vv : vv <= 10 ? 1.75 + 0.32 * (vv - 1.5) : 4.47 + 0.85 * (vv - 10);
+        return vv <= 10 ? 10 - 0.65 * vv : 3.5 + 0.04 * (vv - 10);
+      };
+      ctx.strokeStyle = "#2865a5"; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const vv = (i / 40) * 20;
+        const px = ax + (vv / 20) * aw, py = ay - (kFn(vv) / 13) * ah;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      } ctx.stroke();
+      // EP dashed line
+      ctx.strokeStyle = "#d97706"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(ax + aw / 2, ay); ctx.lineTo(ax + aw / 2, ay - ah); ctx.stroke(); ctx.setLineDash([]);
+      ion(ax + (v / 20) * aw, ay - (kFn(v) / 13) * ah, 6.5, "#d97706", "");
+      label("Equiv. Pt (10 mL)", ax + aw / 2, gy + 18, "#a45d16", 10);
+    }
+
+    /* ---- MODULE 4 ---- */
+    function renderAirChem() {
+      const cx = cW / 2;
+      if (state.airMode === "scr") {
+        // Honeycomb catalyst bed
+        rr(cx - 100, 92, 200, 152, 10, "#fef3c7", "#b45309", 2.4);
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 6; c++) {
+            rr(cx - 86 + c * 30, 108 + r * 26, 20, 18, 3, "#fde68a", "#d97706", 1);
+          }
+        }
+        label("V₂O₅ / TiO₂ Honeycomb", cx, 80, "#92400e", 11);
+        label(`${state.airTemp} °C`, cx, 266, "#92400e", 12);
+        // NO + NH3 entering left -> N2 + H2O exiting right
+        for (let i = 0; i < 4; i++) {
+          const p = (state.time * 0.45 + i * 0.25) % 1;
+          const x = cx - 220 + p * 440;
+          const yy = 122 + i * 32;
+          if (x < cx - 100) ion(x, yy, 9, i % 2 === 0 ? "#dc2626" : "#2563eb", i % 2 === 0 ? "NO" : "NH₃");
+          else if (x > cx + 100) ion(x, yy, 9, i % 2 === 0 ? "#16a34a" : "#0284c7", i % 2 === 0 ? "N₂" : "H₂O");
+        }
+      } else {
+        const regen = state.airTemp >= 95;
+        rr(cx - 190, 74, 120, 198, 10, "#dbeafe", "#1d4ed8", 2.2);
+        label("Absorber", cx - 130, 62, "#1e3a8a", 11); label("40°C (MEA)", cx - 130, 286, "#1e3a8a", 9);
+        rr(cx + 70, 74, 120, 198, 10, "#fee2e2", "#dc2626", 2.2);
+        label("Stripper", cx + 130, 62, "#991b1b", 11); label("110°C (Heat)", cx + 130, 286, "#991b1b", 9);
+        // Loop arrow
+        drawArrow(cx - 64, 130, cx + 64, 130, "#b45309", "Rich MEA");
+        drawArrow(cx + 64, 210, cx - 64, 210, "#16a34a", "Lean MEA");
+        ion(regen ? cx + 130 : cx - 130, regen ? 120 - ((state.time * 40) % 52) : 170, 11, regen ? "#dc2626" : "#1d4ed8", "CO₂");
+      }
+    }
+
+    function renderESP() {
+      const cx = cW / 2, x0 = cx - 190, w = 380, y0 = 78, h = 178;
+      rr(x0, y0, w, h, 8, "#f8fafc", "#334155", 2.5);
+      // Grounded collector plates top & bottom
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(x0 + 10, y0 + 2, w - 20, 12); ctx.fillRect(x0 + 10, y0 + h - 14, w - 20, 12);
+      label("Grounded Collector Plates (+)", cx, y0 - 10, "#166534", 10);
+      // High-voltage discharge wires down middle
+      for (let i = 0; i < 4; i++) {
+        const wx = x0 + 75 + i * 75;
+        ion(wx, y0 + h / 2, 7, "#dc2626", "−");
+      }
+      label(`Corona −${state.espKV} kV`, cx, y0 + h + 22, "#991b1b", 10);
+      // Dust particles deflected to plates!
+      const strength = (state.espKV / 65) * (1.2 - state.espFlow / 140);
+      for (let i = 0; i < 10; i++) {
+        const p = (state.time * (0.25 + state.espFlow * 0.004) + i * 0.1) % 1;
+        const px = x0 + p * w;
+        const dir = i % 2 === 0 ? -1 : 1;
+        const drift = dir * Math.min(h / 2 - 22, p * p * 165 * strength);
+        const py = y0 + h / 2 + (i % 3 - 1) * 14 + drift;
+        ion(px, py, 5.5, p > 0.25 ? "#b45309" : "#64748b", "");
+      }
+      label("Dirty →", x0 - 28, y0 + h / 2, "#64748b", 10);
+      label("→ Clean", x0 + w + 28, y0 + h / 2, "#166534", 10);
+    }
+
+    function renderWaterTreat() {
+      const cx = cW / 2;
+      if (state.wtMode === "sewage") {
+        const stages = ["Bar Screen", "Grit Tank", "1° Clarifier", "Aeration (O₂)", "2° Clarifier"];
+        const w = Math.min(92, (cW - 80) / 5);
+        stages.forEach((s, i) => {
+          const sx = 32 + i * (w + 10);
+          rr(sx, 110, w, 116, 8, i === 3 ? "rgba(56,189,248,0.28)" : "#e2e8f0", "#2865a5", 2);
+          label(s, sx + w / 2, 168, "#1f3853", 9);
+          if (i < 4) drawArrow(sx + w, 168, sx + w + 10, 168, "#2865a5", "");
+          if (i === 3) for (let b = 0; b < 4; b++) ion(sx + 18 + b * 18, 212 - ((state.time * 40 + b * 18) % 80), 4.5, "#0284c7", "");
+        });
+        label("Raw Sewage → Primary (Physical) → Secondary (Biological) → Disinfected", cx, 266, "#166534", 10);
+      } else if (state.wtMode === "ion") {
+        rr(cx - 170, 74, 112, 198, 12, "rgba(245,158,11,0.18)", "#b45309", 2.2);
+        label("Cation (RH)", cx - 114, 62, "#92400e", 11);
+        rr(cx + 58, 74, 112, 198, 12, "rgba(16,185,129,0.18)", "#16a34a", 2.2);
+        label("Anion (R'OH)", cx + 114, 62, "#166534", 11);
+        drawArrow(cx - 56, 172, cx + 56, 172, "#0284c7", "H⁺ + Cl⁻");
+        ion(cx - 114, 110 + ((state.time * 36) % 120), 9, "#d97706", "Ca²⁺");
+        ion(cx + 114, 110 + ((state.time * 36) % 120), 9, "#2563eb", "Cl⁻");
+        label("Hard Water →", cx - 220, 172, "#64748b", 10);
+        label("→ Pure H₂O", cx + 220, 172, "#166534", 10);
+      } else {
+        // Electrodialysis alternating CEM / AEM
+        const x0 = cx - 180, w = 360, y0 = 86, h = 166;
+        rr(x0, y0, w, h, 8, "rgba(56,189,248,0.12)", "#334155", 2);
+        label("Cathode (−)", x0 + 18, y0 - 10, "#1d4ed8", 9);
+        label("Anode (+)", x0 + w - 18, y0 - 10, "#dc2626", 9);
+        for (let i = 1; i <= 3; i++) {
+          const mx = x0 + i * (w / 4);
+          ctx.strokeStyle = i % 2 === 1 ? "#16a34a" : "#d97706"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(mx, y0); ctx.lineTo(mx, y0 + h); ctx.stroke();
+          label(i % 2 === 1 ? "CEM" : "AEM", mx, y0 + h + 16, i % 2 === 1 ? "#166534" : "#92400e", 9);
+        }
+        const p = state.edOn ? (state.time * 0.5) % 1 : 0;
+        ion(cx - p * 120, y0 + 62, 8.5, "#16a34a", "Na⁺");
+        ion(cx + p * 120, y0 + 118, 8.5, "#dc2626", "Cl⁻");
+        label("FRESH", x0 + w / 2, y0 + h / 2, "#166534", 11);
+      }
+    }
+
+    function renderROTio2() {
+      const cx = cW / 2;
+      if (state.roMode === "ro") {
+        const roActive = state.roP > 52, eq = state.roP >= 48 && state.roP <= 52;
+        rr(cx - 190, 96, 185, 166, 8, "rgba(245,158,11,0.2)", "#b45309", 2);
+        rr(cx + 5, 96, 185, 166, 8, "rgba(56,189,248,0.18)", "#0284c7", 2);
+        ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 6; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(cx, 96); ctx.lineTo(cx, 262); ctx.stroke(); ctx.setLineDash([]);
+        label(`Saline (P=${state.roP} atm)`, cx - 98, 82, "#92400e", 10);
+        label("Fresh Water", cx + 98, 82, "#0369a1", 10);
+        label("SPM", cx, 282, "#166534", 10);
+        for (let i = 0; i < 6; i++) ion(cx - 150 + (i * 42) % 115, 128 + (i * 33) % 110, 6.5, "#b45309", "Na");
+        if (!eq) {
+          for (let i = 0; i < 4; i++) {
+            const p = (state.time * 0.65 + i * 0.25) % 1;
+            const wx = roActive ? (cx - 48 + p * 120) : (cx + 72 - p * 120);
+            ion(wx, 128 + i * 32, 7.5, "#0284c7", "H₂O");
+          }
+        }
+      } else if (state.roMode === "purifier") {
+        const st = ["Sediment", "Carbon", "RO", "UV 254nm"];
+        st.forEach((s, i) => {
+          const sx = cx - 210 + i * 112;
+          rr(sx, 118, 92, 108, 10, i === 3 ? "#ede9fe" : "#e5f0fc", "#2865a5", 2);
+          label(s, sx + 46, 174, "#1f3853", 10);
+          if (i < 3) drawArrow(sx + 92, 172, sx + 112, 172, "#2865a5", "");
+        });
+        label("Domestic Purifier: 4-Stage Complete Purification", cx, 266, "#166534", 11);
+      } else {
+        const p = (state.time * 0.45) % 1;
+        rr(cx - 180, 96, 360, 178, 12, state.tioUV ? `rgba(167,243,208,${0.18 + 0.1 * Math.sin(state.time)})` : "rgba(219,39,119,0.22)", "#2865a5", 2);
+        if (state.tioUV) {
+          for (let i = 0; i < 4; i++) drawArrow(cx - 120 + i * 80, 26 + p * 54, cx - 120 + i * 80, 62 + p * 54, "#7c3aed", "UV");
+        }
+        ion(cx - 80, 198, 22, "#475569", "TiO₂"); ion(cx + 80, 198, 22, "#475569", "TiO₂");
+        ion(cx, 152, 10, state.tioUV ? "#16a34a" : "#db2777", state.tioUV ? "•OH" : "Dye");
+        label(state.tioUV ? "Colored Dye → CO₂ + H₂O (Colorless!)" : "Turn UV ON to activate TiO₂ (3.2 eV)", cx, 294, "#1f3853", 10);
+      }
+    }
+
+    /* ---- MODULE 5 (ECE & EEE ONLY) ---- */
+    function renderSilicon() {
+      const cx = cW / 2;
+      if (state.siMode === "uc") {
+        const st = ["Si + H₂ + SiCl₄", "SiHCl₃", "SiH₄ (Silane)", "6N Pure Si"];
+        st.forEach((s, i) => {
+          const sx = cx - 220 + i * 114;
+          rr(sx, 126, 98, 88, 10, i === 3 ? "#dcfce7" : "#f1f5f9", "#2865a5", 2);
+          label(s, sx + 49, 174, "#1f3853", 9);
+          if (i < 3) drawArrow(sx + 98, 170, sx + 114, 170, "#2865a5", "");
+        });
+        label("Union Carbide Process (500°C → 800°C)", cx, 250, "#166534", 11);
+      } else if (state.siMode === "zone") {
+        const ix = cx - 190, iw = 380, iy = 140, ih = 58;
+        rr(ix, iy, iw, ih, 8, "#cbd5e1", "#334155", 2);
+        const pos = (state.time * 0.28) % 1;
+        const zx = ix + pos * (iw - 52);
+        // Molten zone
+        rr(zx, iy - 4, 52, ih + 8, 6, "#fb923c", "#dc2626", 3);
+        label("RF Coil", zx + 26, iy - 16, "#9a3412", 10);
+        // Impurities swept right
+        for (let i = 0; i < 9; i++) {
+          const mx = zx + 28 + ((i * 23) % Math.max(12, ix + iw - zx - 32));
+          ion(Math.min(ix + iw - 10, mx), iy + 16 + (i % 3) * 14, 4.5, "#991b1b", "");
+        }
+        label("9N Pure Si →", ix + 62, iy + ih + 26, "#166534", 11);
+        label("Impurities (Cut off)", ix + iw - 54, iy + ih + 26, "#991b1b", 10);
+      } else {
+        // Czochralski crucible + rising single crystal ingot
+        rr(cx - 110, 178, 220, 96, 18, "#fb923c", "#9a3412", 2.5);
+        label("Molten Si (1425°C, Ar)", cx, 240, "#7c2d12", 10);
+        const pull = 36 + ((state.time * 24 * state.siSpeed) % 72);
+        rr(cx - 32, 180 - pull, 64, pull, 10, "#94a3b8", "#1e293b", 2);
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(cx, 180 - pull); ctx.lineTo(cx, 38); ctx.stroke();
+        label("Seed <100> ↑ Rotate", cx, 28, "#1f3853", 11);
+        label("Single-Crystal Boule", cx + 112, 150, "#334155", 10);
+      }
+    }
+
+    function renderCondPoly() {
+      const cx = cW / 2;
+      if (state.cpPolyMode === "pa") {
+        // Conjugated chain
+        const col = state.paDoped ? "#16a34a" : "#64748b";
+        ctx.strokeStyle = col; ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let i = 0; i < 9; i++) {
+          const x = cx - 180 + i * 45, y = 164 + (i % 2 === 0 ? -18 : 18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        } ctx.stroke();
+        label("[−CH=CH−]ₙ  Polyacetylene Backbone", cx, 222, "#1f3853", 11);
+        if (state.paDoped) {
+          for (let i = 0; i < 4; i++) {
+            const p = (state.time * 0.6 + i * 0.25) % 1;
+            ion(cx - 170 + p * 340, 164, 9, "#d97706", "⊕");
+          }
+          label("Mobile Polarons (+ Holes) — Conductor! (~10³ S/cm)", cx, 104, "#166534", 12);
+        } else {
+          label("Undoped — Insulator (~10⁻⁹ S/cm)", cx, 104, "#991b1b", 12);
+        }
+      } else {
+        const pal = {
+          leuco: ["#fef9c3", "#a16207", "Leucoemeraldine (Insulator)"],
+          base: ["#1d4ed8", "#1e3a8a", "Emeraldine Base (Insulator)"],
+          salt: ["#15803d", "#14532d", "Emeraldine Salt — H⁺ DOPED CONDUCTOR!"],
+          pernig: ["#7e22ce", "#581c87", "Pernigraniline (Insulator)"]
+        }[state.paniState];
+        rr(cx - 175, 114, 350, 96, 16, pal[0], pal[1], 3);
+        label(pal[2], cx, 166, state.paniState === "leuco" ? "#713f12" : "#ffffff", 11);
+        if (state.paniState === "salt") {
+          for (let i = 0; i < 5; i++) ion(cx - 140 + ((state.time * 90 + i * 70) % 280), 232, 8, "#d97706", "H⁺");
+        }
+      }
+    }
+
+    function renderInsulPoly() {
+      const cx = cW / 2, isPtfe = state.insulMode === "ptfe";
+      const ok = isPtfe ? state.polyTemp <= 260 : state.polyTemp <= 75;
+      // Polymer chain growing
+      const n = 5;
+      for (let i = 0; i < n; i++) {
+        const x = cx - 160 + i * 72, y = 148 + (ok ? 0 : Math.sin(state.time * 18 + i) * 6);
+        rr(x, y - 22, 56, 44, 10, isPtfe ? "#dbeafe" : "#fef3c7", isPtfe ? "#1d4ed8" : "#b45309", 2);
+        label(isPtfe ? "CF₂" : "CHCl", x + 28, y + 4, isPtfe ? "#1e3a8a" : "#78350f", 10);
+      }
+      label(isPtfe ? "Teflon [−CF₂−CF₂−]ₙ  (Limit: 260°C, εᵣ=2.1)" : "PVC [−CH₂−CHCl−]ₙ  (Limit: ~75°C)", cx, 212, "#1f3853", 11);
+      rr(cx - 150, 240, 300, 26, 12, ok ? "#dcfce7" : "#fee2e2", ok ? "#16a34a" : "#dc2626", 2);
+      label(ok ? `STABLE at ${state.polyTemp}°C` : `OVERHEAT / SOFTENS at ${state.polyTemp}°C!`, cx, 257, ok ? "#166534" : "#991b1b", 10);
+    }
+
+    function renderPhSensor() {
+      const ph = state.phVal;
+      const hue = Math.round((ph / 14) * 240);
+      const solCol = `hsla(${hue}, 78%, 55%, 0.25)`;
+      // Left: Glass electrode beaker
+      const bx = 46, by = 114, bw = 188, bh = 166;
+      rr(bx, by + 26, bw, bh - 26, 8, solCol, `hsl(${hue}, 68%, 38%)`, 2);
+      rr(bx, by, bw, bh, 10, null, "#4c6d56", 2.4);
+      // Glass electrode stem + thin bulb
+      rr(bx + 54, by - 46, 22, 130, 4, "#e2e8f0", "#475569", 2);
+      ctx.fillStyle = "rgba(186,230,253,0.75)"; ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(bx + 65, by + 98, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      label("0.1M", bx + 65, by + 101, "#0369a1", 8);
+      // Reference electrode SCE
+      rr(bx + 122, by - 46, 22, 138, 4, "#fef3c7", "#b45309", 2);
+      label("SCE", bx + 133, by - 54, "#92400e", 9);
+      label("Glass", bx + 65, by - 54, "#0369a1", 9);
+      label(`pH = ${ph.toFixed(1)}`, bx + bw / 2, by + bh + 18, `hsl(${hue}, 70%, 30%)`, 12);
+
+      // Right: E_G = E°_G - 0.0591 pH line
+      const gx = 278, gy = 54, gw = cW - gx - 28, gh = cH - 108;
+      if (gw > 100) {
+        rr(gx, gy, gw, gh, 8, "#ffffff", "#cfe3ce", 1.5);
+        const ax = gx + 34, ay = gy + gh - 26, aw = gw - 48, ah = gh - 50;
+        ctx.strokeStyle = "#4c6d56"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(ax, ay - ah); ctx.lineTo(ax, ay); ctx.lineTo(ax + aw, ay); ctx.stroke();
+        ctx.strokeStyle = "#2865a5"; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 14; i++) {
+          const eg = 0.24 - 0.0591 * i;
+          const px = ax + (i / 14) * aw, py = ay - ((eg + 0.65) / 1.0) * ah;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        } ctx.stroke();
+        const curEG = 0.24 - 0.0591 * ph;
+        ion(ax + (ph / 14) * aw, ay - ((curEG + 0.65) / 1.0) * ah, 6.5, `hsl(${hue}, 75%, 45%)`, "");
+        label("E_G = E°_G − 0.0591·pH", gx + gw / 2, gy + 18, "#216e42", 10);
+      }
+    }
+
+    function renderSensorsOpt() {
+      const cx = cW / 2;
+      if (state.optMode === "flame") {
+        const fCol = { Na: "#facc15", K: "#a855f7", Ca: "#f97316", Li: "#dc2626" }[state.flameIon];
+        const wl = { Na: "589 nm", K: "766 nm", Ca: "622 nm", Li: "671 nm" }[state.flameIon];
+        // Nebulizer -> Flame -> Filter -> Detector
+        rr(cx - 220, 148, 72, 60, 8, "#dbeafe", "#1d4ed8", 2); label("Atomizer", cx - 184, 224, "#1e3a8a", 9);
+        // Flame glow
+        ctx.fillStyle = fCol;
+        ctx.beginPath(); ctx.ellipse(cx - 75, 160 + Math.sin(state.time * 12) * 3, 28, 52 + state.optConc * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+        label(`${state.flameIon}⁺`, cx - 75, 168, "#0f172a", 12);
+        rr(cx + 12, 128, 22, 92, 4, fCol, "#334155", 2); label("Filter", cx + 23, 118, "#334155", 9);
+        rr(cx + 100, 140, 86, 68, 8, "#dcfce7", "#166534", 2); label("PMT", cx + 143, 178, "#14532d", 11);
+        drawArrow(cx - 42, 174, cx + 10, 174, fCol, wl);
+        drawArrow(cx + 36, 174, cx + 98, 174, fCol, `${state.optConc}%`);
+      } else if (state.optMode === "do") {
+        rr(cx - 170, 96, 340, 168, 12, "rgba(56,189,248,0.18)", "#0284c7", 2);
+        rr(cx - 56, 96, 14, 168, 2, "#f8fafc", "#334155", 1.8); label("PTFE", cx - 49, 86, "#334155", 9);
+        rr(cx + 42, 126, 22, 108, 4, "#475569", "#0f172a", 2); label("Pt (−)", cx + 53, 116, "#1f3853", 9);
+        const speed = 28 + state.optConc * 0.7;
+        for (let i = 0; i < 4; i++) ion(cx - 140 + ((state.time * speed + i * 48) % 180), 134 + i * 28, 8, "#0284c7", "O₂");
+        label(`DO = ${(state.optConc * 0.12).toFixed(1)} mg/L`, cx + 118, 182, "#166534", 11);
+      } else {
+        rr(cx - 180, 118, 360, 112, 12, "#fef3c7", "#b45309", 2);
+        label("GOx Enzyme Layer → Electrode", cx, 104, "#92400e", 11);
+        drawArrow(cx - 160, 174, cx - 50, 174, "#d97706", "Glucose+O₂");
+        ion(cx, 174, 18, "#16a34a", "GOx");
+        drawArrow(cx + 24, 174, cx + 140, 174, "#2563eb", "H₂O₂→2e⁻");
+        label(`Signal: ${(Math.round(50 + state.optConc * 2.5))} mg/dL`, cx, 256, "#166534", 12);
+      }
+    }
+
+    /* ---------- Main 60fps Loop ---------- */
+    function animate(ts) {
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+      state.lastTs = ts;
+      if (!state.paused) state.time += dt;
+
+      if (!document.getElementById("detailView").classList.contains("hidden") && state.simType) {
+        drawGrid();
+        const st = state.simType;
+        if (st === "zn_air") renderZnAir();
+        else if (st === "li_ion") renderLiIon();
+        else if (st === "sofc") renderSOFC();
+        else if (st === "solar_edlc") renderSolarEDLC();
+        else if (st === "corrosion") renderCorrosion();
+        else if (st === "coatings") renderCoatings();
+        else if (st === "cathodic_prot") renderCathodicProt();
+        else if (st === "plating") renderPlating();
+        else if (st === "nano_dim") renderNanoDim();
+        else if (st === "nano_synth") renderNanoSynth();
+        else if (st === "display") renderDisplay();
+        else if (st === "uv_vis") renderUVVis();
+        else if (st === "conductometry") renderConductometry();
+        else if (st === "air_chem") renderAirChem();
+        else if (st === "esp") renderESP();
+        else if (st === "water_treat") renderWaterTreat();
+        else if (st === "ro_tio2") renderROTio2();
+        else if (st === "silicon") renderSilicon();
+        else if (st === "cond_poly") renderCondPoly();
+        else if (st === "insul_poly") renderInsulPoly();
+        else if (st === "ph_sensor") renderPhSensor();
+        else if (st === "sensors_opt") renderSensorsOpt();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      renderDirectory();
+      requestAnimationFrame(animate);
+    };
+  </script>
+<script>
+/* ECE simulations */
+(()=>{
+const W=640,H=300,P=Math.PI,S=Math.sin;
+let x,cur,v={},t=0,last=0;
+const txt=(s,a,b,c='#1f3853')=>{x.fillStyle=c;x.font='14px monospace';x.fillText(s,a,b)};
+const line=(f,c,a=0,b=W,w=2)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let i=a;i<=b;i++)i==a?x.moveTo(i,f(i)):x.lineTo(i,f(i));x.stroke()};
+const seg=(a,b,c,d,col)=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+const dot=(a,b)=>{x.fillStyle='#cf4f4f';x.beginPath();x.arc(a,b,6,0,7);x.fill()};
+const R=(id,l,a,b,s,d)=>[id,l,a,b,s,d], O=(id,l,o)=>[id,l,o];
+const SIMS={
+'1a':[[O('m','Diode',['Silicon','Germanium']),R('V','Voltage (V)',-5,1,.01,.5)],()=>{
+ const k=v.m=='Silicon'?.7:.3,I=u=>u<0?-.001:Math.min(30,Math.exp((u-k)/.05)),X=u=>400+u*(u<0?70:200),Y=i=>240-i*7;
+ seg(20,240,620,240,'#999');seg(400,20,400,290,'#999');
+ line(a=>Y(I(a<400?(a-400)/70:(a-400)/200)),'#2865a5',50,600);dot(X(v.V),Y(I(v.V)));
+ txt('I (mA)',408,30);txt('Knee '+k+' V',470,265);
+ return v.V<0?'Reverse bias: only a tiny leakage current':v.V<k?'Forward bias, below knee: very small current':'Conducting: I ≈ '+I(v.V).toFixed(1)+' mA'}],
+'1b':[[O('m','Rectifier',['Half wave','Centre tap','Bridge']),R('C','Filter capacitor',0,100,1,0)],()=>{
+ let o=0,sum=0,sq=0,n=0;const out=[];
+ for(let i=0;i<W*2;i++){const s=10*S((i+t*60)/25),r=v.m=='Half wave'?Math.max(0,s):Math.abs(s);o=v.C>0?Math.max(r,o*Math.exp(-1/(v.C*6))):r;if(i>=W){out[i-W]=o;sum+=o;sq+=o*o;n++}}
+ line(a=>75-5*S((a+W+t*60)/25)*10,'#a45d16');line(a=>270-(out[Math.min(a,W-1)])*13,'#2865a5');
+ txt('AC input',8,18);txt('DC output',8,128);
+ const d=sum/n;return 'Vdc ≈ '+d.toFixed(2)+' V, ripple factor ≈ '+Math.sqrt(Math.max(0,sq/n/d/d-1)).toFixed(2)+' (peak 10 V, ideal diodes)'}],
+'2a':[[R('B','Base current (µA)',0,80,1,30),R('C','VCC (V)',5,20,1,12)],()=>{
+ const X=u=>50+u*28,Y=i=>260-i*22,sat=v.C/2,ic=Math.min(.1*v.B,(v.C-.2)/2),vce=v.C-2*ic;
+ seg(50,260,620,260,'#999');seg(50,20,50,260,'#999');
+ for(let b=20;b<=80;b+=20)line(a=>Y(.1*b*(1-Math.exp(-(a-50)/10))),'#9ab9dc',50,610);
+ seg(X(0),Y(sat),X(v.C),Y(0),'#a45d16');dot(X(vce),Y(ic));txt('IC (mA)',56,18);txt('VCE →',560,282);
+ return 'β=100, RC=2 kΩ: IC='+ic.toFixed(2)+' mA, VCE='+vce.toFixed(2)+' V, '+(v.B==0?'CUTOFF':.1*v.B>=(v.C-.2)/2?'SATURATION':'ACTIVE')}],
+'2b':[[R('G','VGS (V)',-4,0,.1,-1),R('D','VDS (V)',0,15,.1,8)],()=>{
+ const id=(g,d)=>{const p=4+g;return p<=0?0:d<p?10/16*(2*p*d-d*d):10/16*p*p},X=d=>50+d*37,Y=i=>260-i*22;
+ seg(50,260,620,260,'#999');seg(50,20,50,260,'#999');
+ for(let g=-3;g<=0;g++){line(a=>Y(id(g,(a-50)/37)),'#9ab9dc',50,605);txt(g+'V',608,Y(id(g,15))+4)}
+ line(a=>Y(id(v.G,(a-50)/37)),'#2865a5',50,605);dot(X(v.D),Y(id(v.G,v.D)));txt('ID (mA)',56,18);
+ return 'IDSS=10 mA, VP=−4 V: ID='+id(v.G,v.D).toFixed(2)+' mA, '+(v.G<=-4?'CUT OFF':v.D<4+v.G?'ohmic region':'saturation (constant current)')}],
+'3a':[[O('m','Amplifier',['Inverting','Non-inverting']),R('g','Rf / R1',1,20,1,5),R('A','Input peak (V)',.1,3,.1,1)],()=>{
+ const G=v.m=='Inverting'?-v.g:1+v.g,s=a=>v.A*S(a/40+t*2),c=u=>Math.max(-12,Math.min(12,u));
+ seg(0,150,W,150,'#999');line(a=>150-10*s(a),'#a45d16');line(a=>150-10*c(G*s(a)),'#2865a5');
+ txt('orange: input   blue: output (supply ±12 V)',8,18);
+ return 'Gain = '+G+', output peak = '+Math.min(12,Math.abs(G)*v.A).toFixed(1)+' V'+(Math.abs(G)*v.A>12?' (CLIPPING)':'')}],
+'3b':[[R('A','Amplifier gain',20,40,1,29),R('r','R (kΩ)',1,20,1,10)],()=>{
+ const L=v.A/29;line(a=>150-Math.max(-110,Math.min(110,50*Math.exp((L-1)*(a-200)/60)*S(a*v.r**-1*1.2+t*3))),'#2865a5');
+ txt('RC phase-shift oscillator, C = 0.1 µF',8,18);
+ return 'Loop gain Aβ='+L.toFixed(2)+': '+(L<1?'dies out':L>1?'grows, then clips':'sustained')+'. f = '+(1/(2*P*v.r*1e3*1e-7*Math.sqrt(6))).toFixed(0)+' Hz'}],
+'4a':[[O('m','Type',['AM','FM','PM']),R('k','Modulation index',0,1.5,.05,.5)],()=>{
+ const m=a=>S(a/50+t),c=a=>a/6+t*6;
+ line(a=>60-30*m(a),'#a45d16');line(a=>200-35*(v.m=='AM'?(1+v.k*m(a))*S(c(a)):S(c(a)+v.k*(v.m=='FM'?-8*Math.cos(a/50+t):4*m(a)))),'#2865a5');
+ txt('message',8,18);txt('modulated carrier',8,112);
+ return v.m=='AM'?(v.k>1?'Over-modulation: envelope is distorted':'Amplitude follows the message'):v.m=='FM'?'Frequency follows the message':'Phase follows the message'}],
+'4b':[[O('m','View',['ASK','FSK','PSK','Superheterodyne']),R('f','Station (kHz, superhet)',540,1600,10,800)],()=>{
+ if(v.m=='Superheterodyne'){['RF amp','Mixer','IF 455 kHz','Detector','Audio amp'].forEach((n,i)=>{x.strokeStyle='#2865a5';x.strokeRect(8+i*127,110,112,50);txt(n,16+i*127,140);if(i<4)seg(120+i*127,135,135+i*127,135,'#2865a5')});
+  seg(191,230,191,160,'#a45d16');txt('Local oscillator '+(v.f+455)+' kHz',100,250);return 'IF = '+(v.f+455)+' − '+v.f+' = 455 kHz. Image frequency = '+(v.f+910)+' kHz'}
+ const bits=[1,0,1,1,0,0,1,0],b=a=>bits[Math.floor(a/80)%8];
+ line(a=>80-40*b(a),'#a45d16');line(a=>{const p=a*P/20-t*6;return 200-45*(v.m=='ASK'?b(a)*S(p):v.m=='FSK'?S(a*P/(b(a)?10:20)-t*6):S(p+(b(a)?0:P)))},'#2865a5');
+ bits.forEach((n,i)=>txt(n,i*80+36,22));return {ASK:'Bit changes the amplitude',FSK:'Bit changes the frequency',PSK:'Bit flips the phase by 180°'}[v.m]}],
+'5a':[[R('a','A',0,255,1,13),R('b','B',0,255,1,10)],()=>{
+ const n=u=>u.toString(2).padStart(8,'0'),one=n(255-v.b),two=n((256-v.b)%256),s=v.a+(256-v.b)%256,neg=v.a<v.b;
+ ['A = '+v.a+'  bin '+n(v.a)+'  oct '+v.a.toString(8)+'  hex '+v.a.toString(16).toUpperCase(),'B = '+v.b+'  bin '+n(v.b)+'  oct '+v.b.toString(8)+'  hex '+v.b.toString(16).toUpperCase(),'A + B = '+(v.a+v.b).toString(2),'',"A − B using 2's complement (8 bit)","1's complement of B: "+one,"2's complement of B: "+two,'A + that = '+n(s%256)+(neg?'  (no carry: negative)':'  (drop the carry)')].forEach((l,i)=>txt(l,30,40+i*32));
+ return 'A − B = '+(v.a-v.b)}],
+'5b':[[O('g','Gate',['AND','OR','NOT','NAND','NOR','XOR','XNOR']),O('A','A',['0','1']),O('B','B (unused for NOT)',['0','1'])],()=>{
+ const f=(a,b)=>+{AND:a&b,OR:a|b,NOT:!a,NAND:!(a&b),NOR:!(a|b),XOR:a^b,XNOR:!(a^b)}[v.g],y=f(+v.A,+v.B),one=v.g=='NOT';
+ txt(one?'A | Y':'A B | Y',80,50);(one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]]).forEach(([a,b],i)=>txt((one?a:a+' '+b)+' | '+f(a,b),80,85+i*34,a==+v.A&&(one||b==+v.B)?'#cf4f4f':'#1f3853'));
+ x.fillStyle=y?'#facc15':'#cbd5e1';x.beginPath();x.arc(450,130,55,0,7);x.fill();txt(v.g+' output Y = '+y,380,230);
+ return y?'Lamp ON':'Lamp OFF'}]
+};
+const box=document.createElement('div');
+box.style.cssText='background:#fff;border:1px solid #cbdced;border-radius:14px;padding:14px;margin:14px 0';
+box.innerHTML='<b>Try it: interactive simulation</b><div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0"></div><canvas width="640" height="300" style="width:100%;height:auto"></canvas><p class="mono" style="font-size:.85rem" aria-live="polite"></p>';
+const [,ui,cv,out]=box.children;x=cv.getContext('2d');
+document.getElementById('simCard').before(box);
+function mount(item){
+ cur=SIMS[item.modId+item.letter];box.hidden=!cur;if(!cur)return;ui.innerHTML='';v={};
+ cur[0].forEach(c=>{const l=document.createElement('label'),sel=c.length==3,e=document.createElement(sel?'select':'input'),n=document.createElement('span');
+  if(sel)c[2].forEach(o=>e.add(new Option(o)));else{e.type='range';[e.min,e.max,e.step,e.value]=c.slice(2)}
+  const set=()=>{v[c[0]]=sel?e.value:+e.value;n.textContent=c[1]+(sel?': ':': '+e.value+' ')};
+  e.oninput=set;set();l.append(n,e);ui.append(l)});
+}
+const base=openTopic;openTopic=i=>{base(i);mount(FLAT_TOPICS[i])};
+(function loop(ts=0){t+=Math.min(.05,(ts-last)/1000);last=ts;
+ if(cur&&box.offsetParent){x.clearRect(0,0,W,H);const s=cur[1]();if(out.textContent!==s)out.textContent=s}
+ requestAnimationFrame(loop)})();
+window.ECE_SIMS=[SIMS,v,o=>v=o];
+})();
+</script>
+</body>
+</html>
