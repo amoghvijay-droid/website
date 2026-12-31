@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAED — NHCE · 25CAD15/25 Computer Aided Engineering Drawing</title>
+  <meta name="description" content="Standalone NHCE 25CAD15/25 Computer Aided Engineering Drawing (CAED) study hub: Modules 1–5 notes, interactive HTML5 Canvas simulations, NHCE Course Manual Problem Bank & Priority Tracker, and randomized quiz." />
+  <style>
+    /* =========================================================================
+       1. THEME & COLOR CUSTOM PROPERTIES (NoteSim Dark-Slate Palette)
+       ========================================================================= */
+    :root {
+      --bg-page: #0B1120;
+      --bg-nav: #0F172A;
+      --bg-card: #161F33;
+      --bg-elevated: #1E293B;
+      --border-subtle: #2A364F;
+      --text-primary: #F1F5F9;
+      --text-muted: #94A3B8;
+
+      --accent-blue: #3B82F6;
+      --accent-blue-hover: #2563EB;
+      --accent-blue-tint: rgba(59, 130, 246, 0.15);
+
+      --accent-emerald: #10B981;
+      --accent-emerald-tint: rgba(16, 185, 129, 0.15);
+
+      --accent-amber: #F59E0B;
+      --accent-amber-tint: rgba(245, 158, 11, 0.15);
+
+      --danger-bg: #1F131A;
+      --danger-border: #4C1D24;
+      --danger-accent: #EF4444;
+      --danger-rose: #F43F5E;
+      --danger-tint: rgba(239, 68, 68, 0.15);
+
+      --topbar-h: 98px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.35);
+      --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.55);
+    }
+
+    /* =========================================================================
+       2. BASE & MOBILE-FIRST RESET
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-blue);
+    }
+
+    code, pre, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .note-body code, .steps-box code, .quiz-q-title code, .quiz-opt-btn code, .quiz-feedback code {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #93C5FD;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       3. STICKY TOP BAR & SUBJECT NAVIGATION
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-nav);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--bg-elevated);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subject-nav {
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(11, 17, 32, 0.72);
+    }
+
+    .subject-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .subject-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subject-nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .subject-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .subject-link:hover {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+      color: #93C5FD;
+    }
+
+    .subject-link.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 60px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 4px 6px 4px 0;
+      color: var(--text-primary);
+      text-align: left;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .course-badge {
+      background-color: var(--accent-blue-tint);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+      color: #93C5FD;
+    }
+
+    .nav-btn.primary {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.primary:hover {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER & HERO BANNER
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 14px 52px;
+      flex: 1;
+    }
+
+    .dash-hero {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .dash-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #161F33 60%, #1E293B 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dash-banner h1 {
+      margin: 0 0 5px;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .dash-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .dash-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background-color: var(--accent-blue-tint);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD;
+      padding: 5px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stat-chip.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #FBBF24;
+    }
+
+    .stat-chip.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #34D399;
+    }
+
+    /* =========================================================================
+       5. PRIMARY 4-TAB NAVIGATION
+       ========================================================================= */
+    .caed-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .caed-tab-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .caed-tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      background-color: var(--accent-blue-tint);
+    }
+
+    .caed-tab-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       6. TAB 1 — MODULE NOTES (COLLAPSIBLE ACCORDIONS)
+       ========================================================================= */
+    .notes-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .notes-jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-elevated);
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: #253349;
+    }
+
+    .acc-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .acc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.blue {
+      background-color: var(--accent-blue-tint);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #60A5FA;
+    }
+
+    .badge.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .badge.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #FBBF24;
+    }
+
+    .badge.rose {
+      background-color: var(--danger-tint);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #FCA5A5;
+    }
+
+    .acc-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .acc-sub {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .acc-chevron {
+      font-size: 1rem;
+      color: #60A5FA;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-card.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .accordion-card.open .accordion-body {
+      display: block;
+    }
+
+    .note-block {
+      margin-bottom: 18px;
+    }
+
+    .note-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-block h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #60A5FA;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 4px;
+    }
+
+    .note-body p {
+      margin: 0 0 9px;
+      font-size: 0.94rem;
+    }
+
+    .note-body ul, .note-body ol {
+      margin: 0 0 10px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .note-body li {
+      margin-bottom: 5px;
+    }
+
+    .note-callout {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger-rose);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout strong.trap-head {
+      color: var(--danger-rose);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .formula-pill {
+      display: block;
+      margin: 9px 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      overflow-x: auto;
+    }
+
+    .cmd-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .cmd-chip {
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #93C5FD;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table.nhce-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      min-width: 480px;
+    }
+
+    table.nhce-table th {
+      background-color: var(--bg-elevated);
+      color: #93C5FD;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.nhce-table td {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.nhce-table tbody tr:nth-child(even) {
+      background-color: rgba(30, 41, 59, 0.5);
+    }
+
+    /* =========================================================================
+       7. TAB 2 — INTERACTIVE SIMULATIONS (HTML5 CANVAS)
+       ========================================================================= */
+    .sim-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sim-switch-btn {
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .sim-switch-btn:hover {
+      border-color: var(--accent-emerald);
+      background-color: var(--accent-emerald-tint);
+      color: #34D399;
+    }
+
+    .sim-switch-btn.active {
+      background-color: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #06281E;
+    }
+
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .section-header {
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-body {
+      padding: 16px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .sim-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sim-ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sim-ctrl-val {
+      color: var(--accent-emerald);
+      font-family: ui-monospace, monospace;
+    }
+
+    .sim-ctrl input[type="range"] {
+      width: 100%;
+      min-height: 28px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    .sim-ctrl select {
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sim-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sim-chip-btn {
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .sim-chip-btn:hover {
+      border-color: var(--accent-emerald);
+    }
+
+    .sim-chip-btn.active {
+      background-color: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #06281E;
+    }
+
+    .sim-toggles-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .toggle-pill {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-pill.active {
+      border-color: rgba(16, 185, 129, 0.55);
+      background-color: var(--accent-emerald-tint);
+      color: #34D399;
+    }
+
+    .canvas-frame {
+      width: 100%;
+      background-color: #080E1B;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+    }
+
+    canvas.sim-canvas {
+      display: block;
+      width: 100%;
+      height: 370px;
+      touch-action: pan-y;
+    }
+
+    @media (max-width: 640px) {
+      canvas.sim-canvas {
+        height: 300px;
+      }
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 12px;
+      background-color: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .leg-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .sim-readout {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .readout-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .readout-k {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .readout-v {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      font-family: ui-monospace, monospace;
+    }
+
+    /* =========================================================================
+       8. TAB 3 — PRACTICE BANK & PRIORITY TRACKER
+       ========================================================================= */
+    .bank-notice {
+      background-color: var(--accent-amber-tint);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #FDE68A;
+    }
+
+    .bank-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bank-stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+    }
+
+    .bank-stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .bank-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-family: ui-monospace, monospace;
+    }
+
+    .bank-stat-val.amber { color: #FBBF24; }
+    .bank-stat-val.blue { color: #60A5FA; }
+    .bank-stat-val.emerald { color: #34D399; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .problem-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prob-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prob-card.practiced {
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .prob-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prob-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prob-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .prob-statement {
+      margin: 0 0 11px;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .prob-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .action-btn.done {
+      background-color: var(--accent-emerald-tint);
+      border-color: var(--accent-emerald);
+      color: #34D399;
+    }
+
+    .steps-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.89rem;
+    }
+
+    .steps-box.open {
+      display: block;
+    }
+
+    .steps-box ol {
+      margin: 6px 0 8px;
+      padding-left: 20px;
+    }
+
+    .steps-box li {
+      margin-bottom: 5px;
+    }
+
+    /* =========================================================================
+       9. TAB 4 — RANDOMIZED QUIZ
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .quiz-score-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-score {
+      font-weight: 800;
+      color: #60A5FA;
+      font-size: 0.96rem;
+    }
+
+    .quiz-best {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #34D399;
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-select {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .quiz-shuffle-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quiz-shuffle-btn:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .quiz-q-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-q-meta {
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: var(--accent-emerald-tint);
+      border-color: var(--accent-emerald);
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-accent);
+      color: #FCA5A5;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .quiz-feedback.bad {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FCA5A5;
+    }
+
+    /* =========================================================================
+       10. FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-nav);
+      color: var(--text-muted);
+      padding: 16px 14px;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP BAR + CROSS-SUBJECT NAVIGATION
+       ======================================================================= -->
+  <header class="topbar">
+    <nav class="subject-nav" aria-label="NHCE Subject Study Hubs">
+      <div class="subject-nav-inner">
+        <span class="subject-nav-label">NHCE Hubs:</span>
+        <a class="subject-link active" href="caed.html" aria-current="page">CAED (25CAD15/25)</a>
+        <a class="subject-link" href="index.html">CAED Split Sim</a>
+        <a class="subject-link" href="ee_lab.html">EEE (25ESC132)</a>
+        <a class="subject-link" href="python_lab.html">Python (25CSE144)</a>
+        <a class="subject-link" href="ai_lab.html">AI (25ETC15)</a>
+      </div>
+    </nav>
+
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="CAED Study Hub Home">
+        <span class="brand-crest" aria-hidden="true">CAD</span>
+        <span class="brand-title-group">
+          <span class="course-badge">25CAD15/25</span>
+          <span class="brand-name">CAED Lab — NHCE</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="nav-btn" data-jump-tab="notes">Notes</button>
+        <button type="button" class="nav-btn" data-jump-tab="sims">Simulators</button>
+        <button type="button" class="nav-btn" data-jump-tab="practice">Practice Bank</button>
+        <button type="button" class="nav-btn primary" data-jump-tab="quiz">Quiz</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN APP CONTAINER
+       ======================================================================= -->
+  <main class="app-container">
+    <!-- Hero Banner -->
+    <section class="dash-hero" aria-label="CAED Course Overview">
+      <div class="dash-banner">
+        <div>
+          <h1>25CAD15/25 — Computer Aided Engineering Drawing (CAED)</h1>
+          <p>New Horizon College of Engineering (NHCE) · AY 2025–26 · BIS SP 46 First-Angle Projection · Solid Edge 2010 (ST2/ST3)</p>
+        </div>
+        <div class="dash-stats">
+          <span class="stat-chip">5 Modules (M5 CIE Only)</span>
+          <span class="stat-chip emerald">3 Interactive Canvas Sims</span>
+          <span class="stat-chip amber" id="heroProblemsChip">20 Manual Problems</span>
+          <span class="stat-chip" id="heroQuizChip">24 Quiz Questions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Primary Tabs -->
+    <div class="caed-tabs-bar" role="tablist" aria-label="CAED Study Sections">
+      <button type="button" class="caed-tab-btn active" role="tab" aria-selected="true" data-tab="notes">
+        <span class="tab-num">1</span> Module Notes
+      </button>
+      <button type="button" class="caed-tab-btn" role="tab" aria-selected="false" data-tab="sims">
+        <span class="tab-num">2</span> Interactive Simulations
+      </button>
+      <button type="button" class="caed-tab-btn" role="tab" aria-selected="false" data-tab="practice">
+        <span class="tab-num">3</span> Practice Bank &amp; Priority Tracker
+      </button>
+      <button type="button" class="caed-tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+        <span class="tab-num">4</span> Randomized Quiz
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         TAB 1 — MODULE NOTES (COLLAPSIBLE ACCORDIONS)
+         ===================================================================== -->
+    <section id="tab-notes" role="tabpanel" aria-label="Module Notes">
+      <div class="notes-toolbar">
+        <div class="notes-jump-pills">
+          <button type="button" class="pill-btn" data-open-mod="m1">Module 1</button>
+          <button type="button" class="pill-btn" data-open-mod="m2">Module 2</button>
+          <button type="button" class="pill-btn" data-open-mod="m3">Module 3</button>
+          <button type="button" class="pill-btn" data-open-mod="m4">Module 4</button>
+          <button type="button" class="pill-btn" data-open-mod="m5">Module 5 (CIE)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn" id="expandAllBtn">Expand All</button>
+          <button type="button" class="action-btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="modulesAccordionMount" class="accordion-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2 — INTERACTIVE SIMULATIONS (HTML5 CANVAS)
+         ===================================================================== -->
+    <section id="tab-sims" class="view-hidden" role="tabpanel" aria-label="Interactive Simulations">
+      <div class="sim-switcher" role="group" aria-label="Select Simulation">
+        <button type="button" class="sim-switch-btn active" data-sim="point">
+          a) Point in All 4 Quadrants (+ RPP Miter)
+        </button>
+        <button type="button" class="sim-switch-btn" data-sim="plane">
+          b) Plane Surface (Lamina 3-Stage Tilt)
+        </button>
+        <button type="button" class="sim-switch-btn" data-sim="solid">
+          c) Solid Axis Tilt (Edge vs. Corner &amp; β)
+        </button>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <h2 id="simPanelTitle">Point Projection in All 4 Quadrants</h2>
+          <span class="badge emerald" id="simMethodBadge">First-Angle Projection</span>
+        </div>
+        <div class="section-body">
+          <div id="simControlsMount" class="sim-controls"></div>
+
+          <div class="canvas-frame">
+            <canvas id="caedCanvas" class="sim-canvas" aria-label="Interactive CAED Construction Canvas"></canvas>
+            <div class="canvas-legend">
+              <span class="leg-item"><i class="leg-swatch" style="background:#F8FAFC;"></i>Visible Outline (0.50 mm)</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#FBBF24;border-top:2px dashed #FBBF24;height:0;"></i>Hidden / [ ] (0.35 mm)</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#38BDF8;"></i>Projectors / Rays (0.05 mm)</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#34D399;"></i>Locus / Miter / β</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#CBD5E1;"></i>XY / X₁Y₁ Reference (0.15 mm)</span>
+            </div>
+          </div>
+
+          <div id="simReadoutMount" class="sim-readout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3 — PRACTICE BANK & PRIORITY TRACKER
+         ===================================================================== -->
+    <section id="tab-practice" class="view-hidden" role="tabpanel" aria-label="NHCE Course Manual Problem Bank">
+      <div class="bank-notice">
+        <strong>NHCE Course Manual Problem Bank &amp; Priority Tracker (25CAD15/25):</strong>
+        No past CAED semester exam PDFs were included, so all problems, target β/distance checks, and Solid Edge 2010 construction steps below are curated directly from the <strong>NHCE 25CAD15/25 Course Manual</strong>.
+      </div>
+
+      <div class="bank-stats-bar">
+        <div class="bank-stat-card">
+          <div class="bank-stat-label">Total Problems</div>
+          <div class="bank-stat-val blue" id="statTotalProbs">20</div>
+        </div>
+        <div class="bank-stat-card">
+          <div class="bank-stat-label">High Priority Count</div>
+          <div class="bank-stat-val amber" id="statHighProbs">0</div>
+        </div>
+        <div class="bank-stat-card">
+          <div class="bank-stat-label">Modules Covered</div>
+          <div class="bank-stat-val">5 / 5</div>
+        </div>
+        <div class="bank-stat-card">
+          <div class="bank-stat-label">Practiced</div>
+          <div class="bank-stat-val emerald" id="statPracticedProbs">0 / 20</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="practiceFilterBar" role="group" aria-label="Filter problems by module">
+        <button type="button" class="pill-btn active" data-filter="all">All</button>
+        <button type="button" class="pill-btn" data-filter="m1">Module 1 (Points &amp; Planes)</button>
+        <button type="button" class="pill-btn" data-filter="m2">Module 2 (Solids)</button>
+        <button type="button" class="pill-btn" data-filter="m3">Module 3 (Orthographic)</button>
+        <button type="button" class="pill-btn" data-filter="m4">Module 4 (Isometric)</button>
+        <button type="button" class="pill-btn" data-filter="m5">Module 5 (CIE Apps)</button>
+      </div>
+
+      <div id="practiceListMount" class="problem-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4 — RANDOMIZED QUIZ
+         ===================================================================== -->
+    <section id="tab-quiz" class="view-hidden" role="tabpanel" aria-label="Randomized CAED Quiz">
+      <div class="quiz-topbar">
+        <div class="quiz-score-group">
+          <span class="quiz-score" id="quizScoreText">Score: 0 / 0</span>
+          <span class="quiz-best" id="quizBestText">Best: 0%</span>
+        </div>
+        <div class="quiz-controls">
+          <label class="sr-only" for="quizCountSelect">Questions per session</label>
+          <select id="quizCountSelect" class="quiz-select">
+            <option value="10" selected>10 Random Questions</option>
+            <option value="24">All 24 Questions (Shuffled)</option>
+          </select>
+          <button type="button" class="quiz-shuffle-btn" id="shuffleQuizBtn">↻ Retake / Shuffle Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizMount"></div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>NHCE · 25CAD15/25 CAED</strong> — Computer Aided Engineering Drawing (AY 2025–26 · BIS SP 46 · Solid Edge 2010)
+      </div>
+      <div class="footer-links">
+        <a href="caed.html">CAED Study Hub</a>
+        <a href="index.html">CAED Split Sim</a>
+        <a href="ee_lab.html">EEE (25ESC132)</a>
+        <a href="python_lab.html">Python (25CSE144)</a>
+        <a href="ai_lab.html">AI (25ETC15)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       VANILLA JAVASCRIPT ENGINE
+       ======================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------------
+         1. DATA: MODULES 1-5 NOTES (NHCE 25CAD15/25 SYLLABUS)
+         --------------------------------------------------------------------- */
+      const MODULES_NOTES = [
+        {
+          id: "m1",
+          code: "Module 1",
+          title: "Module 1: Introduction, Projections of Points & Plane Surfaces",
+          subtitle: "BIS conventions, lettering, dimensioning, Solid Edge 2010, 4-quadrant points (HP/VP/RPP/LPP), and plane laminas.",
+          badges: [
+            { text: "Module 1", cls: "blue" },
+            { text: "Points & Planes", cls: "emerald" },
+            { text: "SEE + CIE", cls: "" }
+          ],
+          blocks: [
+            {
+              heading: "1.1 Introduction, BIS Conventions, Lettering, Dimensioning & Solid Edge 2010",
+              html: `
+                <p><strong>Engineering Drawing</strong> is the universal graphical language of engineers used to specify exact geometry, size, tolerances, and manufacturing intent unambiguously.</p>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr>
+                        <th>BIS SP 46 Element</th>
+                        <th>Standard Practice &amp; Proportions</th>
+                        <th>Solid Edge 2010 (ST2/ST3) Equivalent</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Line Weights &amp; Types</strong></td>
+                        <td>Visible outline: Continuous thick (<code>0.50 mm</code>); XY / Dimension / Construction: Continuous thin (<code>0.15 mm</code>); Projection rays: <code>0.05 mm</code>; Hidden edges: Dashed medium (<code>0.35 mm</code>); Axes / Centerlines: Chain thin.</td>
+                        <td><code>Format → Style</code> or Ribbon Line Width selector (<code>0.05</code>, <code>0.15</code>, <code>0.35</code>, <code>0.50 mm</code>) &amp; Line Type (<code>Continuous</code>, <code>Dashed</code>, <code>Chain</code>).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Lettering (BIS)</strong></td>
+                        <td>Single-stroke Gothic vertical or 75° inclined uppercase letters; standard heights <code>2.5, 3.5, 5, 7, 10, 14 mm</code>; stroke width ≈ <code>h/10</code>; height-to-width ratio <code>7:4</code> or <code>5:4</code>.</td>
+                        <td><code>Text</code> tool (Draft environment) with clean sans-serif font, consistent height (<code>3.5 mm</code> labels, <code>5 mm</code> titles).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Dimensioning</strong></td>
+                        <td><strong>Aligned</strong> (read from bottom/right) or <strong>Unidirectional</strong> (all read horizontally). Closed filled arrowheads at <code>3:1</code> length-to-width ratio; never cross dimension lines.</td>
+                        <td><code>SmartDimension</code>, <code>Distance Between</code>, <code>Angle Between</code>, <code>Leader</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Geometrical Constructions &amp; Freehand</strong></td>
+                        <td>Line/angle bisection, dividing a line into <code>n</code> equal parts via acute-angle auxiliary ray, regular polygons (arc/interior-angle method), and freehand sketching of orthographic/isometric views.</td>
+                        <td><code>Line</code>, <code>Polygon by Center</code>, <code>Circle by Center Point</code>, <code>Arc by Center Point</code>, <code>Trim</code>, <code>Extend to Next</code>, <code>Move (Copy On)</code>, <code>Rotate</code>, <code>IntelliSketch</code>.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="cmd-strip">
+                  <span class="cmd-chip">Line</span>
+                  <span class="cmd-chip">Polygon by Center</span>
+                  <span class="cmd-chip">Circle by Center</span>
+                  <span class="cmd-chip">Arc by Center</span>
+                  <span class="cmd-chip">Move (Copy On)</span>
+                  <span class="cmd-chip">Rotate</span>
+                  <span class="cmd-chip">Trim</span>
+                  <span class="cmd-chip">SmartDimension</span>
+                  <span class="cmd-chip">Angle Between</span>
+                </div>
+              `
+            },
+            {
+              heading: "1.2 Projections of Points (All 4 Quadrants, HP / VP / RPP / LPP)",
+              html: `
+                <p>Under <strong>First-Angle Projection (BIS SP 46)</strong>, the Horizontal Plane (<strong>HP</strong>) is always rotated <strong>90° clockwise</strong> to flatten onto the Vertical Plane (<strong>VP</strong>). Front View (FV) uses primed letters (<code>a'</code>); Top View (TV) uses lowercase letters (<code>a</code>); Side View on RPP/LPP uses double-primed letters (<code>a''</code>).</p>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr>
+                        <th>Quadrant / Position</th>
+                        <th>Space Location</th>
+                        <th>Front View (a')</th>
+                        <th>Top View (a)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>I Quadrant</strong></td><td>Above HP, In front of VP</td><td>Above <code>XY</code></td><td>Below <code>XY</code></td></tr>
+                      <tr><td><strong>II Quadrant</strong></td><td>Above HP, Behind VP</td><td>Above <code>XY</code></td><td>Above <code>XY</code></td></tr>
+                      <tr><td><strong>III Quadrant</strong></td><td>Below HP, Behind VP</td><td>Below <code>XY</code></td><td>Above <code>XY</code></td></tr>
+                      <tr><td><strong>IV Quadrant</strong></td><td>Below HP, In front of VP</td><td>Below <code>XY</code></td><td>Below <code>XY</code></td></tr>
+                      <tr><td><strong>On HP / On VP</strong></td><td>Lies on HP or VP</td><td>On HP → <code>a'</code> on <code>XY</code></td><td>On VP → <code>a</code> on <code>XY</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>Profile Planes (RPP / LPP) &amp; Shortest Distance:</strong> Draw <code>X₁Y₁ ⊥ XY</code> and a <strong>45° miter line</strong> through <code>O = XY ∩ X₁Y₁</code>. In First-Angle, Left Side View (on RPP) lies to the right of <code>X₁Y₁</code>; Right Side View (on LPP) lies to the left of <code>X₁Y₁</code>. The shortest distance from <code>XY</code> (or <code>XY ∩ X₁Y₁</code>) equals the true distance from <code>O</code> to <code>a''</code>:</p>
+                <code class="formula-pill">Shortest Distance R = √(d_HP² + d_VP²)   ⇒   d_VP = √(R² − d_HP²)</code>
+              `
+            },
+            {
+              heading: "1.3 Projections of Plane Surfaces (Triangle, Square, Rectangle, Pentagon, Hexagon, Circle)",
+              html: `
+                <p>Laminas (thin flat surfaces of negligible thickness) are solved using the <strong>3-Stage Change of Position Method</strong>:</p>
+                <ol>
+                  <li><strong>Stage 1 (Initial Position):</strong> Rest the lamina flat on HP (True Shape in TV; straight line on <code>XY</code> in FV). If resting on an <strong>edge</strong>, keep that edge <strong>⊥ to VP (vertical on left)</strong>. If resting on a <strong>corner</strong>, keep that corner on the left with adjacent edges equally inclined. For a <strong>circle</strong>, divide into <code>12 equal parts (30° intervals)</code>.</li>
+                  <li><strong>Stage 2 (HP Inclination θ):</strong> Copy and <code>Rotate</code> Stage 1 FV by surface angle <strong>θ</strong> above <code>XY</code> about the resting edge/corner. Drop <code>0.05 mm</code> vertical projectors to intersect horizontal projectors from Stage 1 TV → yields <strong>foreshortened TV</strong>.</li>
+                  <li><strong>Stage 3 (VP Inclination φ / Apparent Angle β):</strong> Rotate Stage 2 TV so the specified edge/median/diagonal meets the VP condition, then project upward to intersect horizontal rays from Stage 2 FV → yields <strong>Final FV</strong>.</li>
+                </ol>
+                <div class="trap-callout">
+                  <strong class="trap-head">Critical Exam Trap: True Angle (φ) vs. Apparent Angle (β)</strong>
+                  <ul>
+                    <li><strong>"Edge / Median / Diagonal is inclined to VP at φ":</strong> Because its length foreshortened in Stage 2, draw a <strong>green locus line</strong> at true offset <code>L·sin(φ)</code> and swing an arc of Stage-2 foreshortened length <code>L₂</code> to construct the apparent angle <strong>β</strong> (<code>sin β = sin φ / cos θ</code>).</li>
+                    <li><strong>"Appears to be inclined at β" or "Top view of diameter/diagonal makes φ with VP":</strong> Rotate Stage 2 TV directly at that given angle — <strong>NO locus or arc construction</strong>!</li>
+                  </ul>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          id: "m2",
+          code: "Module 2",
+          title: "Module 2: Projections of Solids",
+          subtitle: "Prisms, pyramids, cylinders, cones, cube, tetrahedron; edge/corner/slant-edge/slant-face/freely suspended & β-angle.",
+          badges: [
+            { text: "Module 2", cls: "blue" },
+            { text: "High Weightage", cls: "amber" },
+            { text: "3-Stage Method", cls: "emerald" }
+          ],
+          blocks: [
+            {
+              heading: "2.1 Classification of Solids & Stage 1 Base Orientation",
+              html: `
+                <ul>
+                  <li><strong>Polyhedra (Prisms &amp; Pyramids):</strong> Square, pentagonal, and hexagonal prisms (two parallel congruent bases + rectangular lateral faces) and pyramids (polygon base + triangular slant faces meeting at apex <code>o</code>).</li>
+                  <li><strong>Solids of Revolution:</strong> Cylinder (circular bases) and Cone (circular base + curved surface tapering to apex <code>o</code>, divided into <code>12 generators</code>).</li>
+                  <li><strong>Regular Solids:</strong> <strong>Cube</strong> (6 equal squares; axis height = edge) and <strong>Tetrahedron</strong> (4 equilateral triangles; height <code>h = a√(2/3)</code>).</li>
+                </ul>
+                <div class="note-callout">
+                  <strong>Stage 1 Rule:</strong> If resting on a <strong>base edge</strong>, keep that edge <strong>⊥ to VP (vertical on right/left)</strong> in Stage 1 TV. If resting on a <strong>base corner</strong>, keep that corner on the extreme right/left so the two adjacent base edges are equally inclined to VP.
+                </div>
+              `
+            },
+            {
+              heading: "2.2 Resting Positions: Edge, Corner, Slant Edge, Slant Face & Freely Suspended",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr>
+                        <th>Resting Condition on HP</th>
+                        <th>Stage 1 TV Setup</th>
+                        <th>Stage 2 FV Tilt Rule</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Base Edge / Base Corner on HP</strong> (axis at <code>θ</code> to HP)</td>
+                        <td>Resting edge vertical (⊥ XY) or resting corner on right/left.</td>
+                        <td>Tilt base at <code>(90° − θ)</code> to XY so axis makes <code>θ</code> with HP.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Slant Edge on HP</strong> (Pyramids)</td>
+                        <td>Keep corner on extreme right so slant edge <code>o-c</code> is horizontal in TV (true length in FV).</td>
+                        <td>Rotate Stage 1 FV until slant edge <code>o'c'</code> lies flat on <code>XY</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Slant Triangular Face / Cone Generator on HP</strong></td>
+                        <td>Keep base edge vertical (⊥ XY) on right (or 12-div generator on right for cone).</td>
+                        <td>Rotate Stage 1 FV until the extreme slant edge/generator line lies flat on <code>XY</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Freely Suspended from Base Corner</strong></td>
+                        <td>Keep suspension corner on extreme left/right; locate axis &amp; CG.</td>
+                        <td>Join suspension corner to CG (<code>G</code> at <code>h/4</code> from base for pyramids/cones; <code>h/2</code> for prisms/cylinders) and rotate until line <code>corner–G</code> is <strong>vertical (⊥ XY)</strong>.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "2.3 Apparent vs. True Inclination (β-Angle) & Visibility Rules [ ]",
+              html: `
+                <ul>
+                  <li><strong>True Inclination to VP (<code>axis is inclined to VP at φ</code>):</strong> Axis foreshortened in Stage 2 TV (<code>L₂ = L·cos θ</code> or <code>|x_apex − x_base_center|</code>). Draw a line at <code>φ</code> to XY, mark True Length <code>L</code> to draw a horizontal green locus line, and swing an arc of radius <code>L₂</code> from the start point to cut the locus → gives apparent angle <strong>β</strong>.</li>
+                  <li><strong>Apparent Inclination (<code>axis appears to be inclined at φ</code>):</strong> Rotate Stage 2 TV directly at angle <code>φ</code> to XY (no locus).</li>
+                  <li><strong>Visibility &amp; Brackets <code>[ ]</code>:</strong>
+                    <ol>
+                      <li><strong>Outer boundary</strong> of any view is <strong>always continuous thick (0.50 mm)</strong>.</li>
+                      <li>For <strong>Top View</strong>, look from above (top base/apex visible); for <strong>Front View</strong>, look from below TV upwards toward XY (frontmost edges visible).</li>
+                      <li>Obscured corners/edges behind visible faces are drawn <strong>dashed (0.35 mm)</strong> and hidden vertex labels are enclosed in square brackets like <code>[a]</code> or <code>[b']</code>.</li>
+                    </ol>
+                  </li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m3",
+          code: "Module 3",
+          title: "Module 3: Orthographic Projections of Solids",
+          subtitle: "Converting 3D pictorial / isometric views of simple machine parts into First-Angle FV, TV, and Side Views.",
+          badges: [
+            { text: "Module 3", cls: "blue" },
+            { text: "First-Angle", cls: "emerald" },
+            { text: "Machine Parts", cls: "" }
+          ],
+          blocks: [
+            {
+              heading: "3.1 Pictorial-to-Orthographic Conversion Rules",
+              html: `
+                <p>Orthographic projection converts a 3D pictorial/isometric machine block into three aligned 2D views in <strong>First-Angle Projection</strong>:</p>
+                <ul>
+                  <li><strong>Front View (FV — above XY):</strong> Viewed along the arrow marked <em>Front</em>. Displays <strong>Length (X)</strong> and <strong>Height (Z)</strong>.</li>
+                  <li><strong>Top View (TV — directly below FV, below XY):</strong> Shares exact vertical <code>0.05 mm</code> projectors with FV for Length (X) and displays <strong>Depth / Width (Y)</strong>.</li>
+                  <li><strong>Left Side View (LSV — right of X₁Y₁, aligned with FV):</strong> Draw vertical <code>X₁Y₁</code> to the right of FV/TV and a <strong>45° miter line</strong> in the bottom-right quadrant from <code>XY ∩ X₁Y₁</code>. Project TV horizontal lines to hit the 45° miter, then go vertically up to meet horizontal height projectors from FV.</li>
+                  <li><strong>Hidden Features &amp; Holes:</strong> Unseen steps, internal slots, and through-holes are represented with <strong>dashed lines (0.35 mm)</strong>; circular holes and symmetrical axes require <strong>chain thin centerlines</strong>.</li>
+                </ul>
+                <div class="cmd-strip">
+                  <span class="cmd-chip">Line (0.50 / 0.15 / 0.05)</span>
+                  <span class="cmd-chip">Line @ 45° Miter</span>
+                  <span class="cmd-chip">Circle by Center</span>
+                  <span class="cmd-chip">Center Mark / Line</span>
+                  <span class="cmd-chip">Trim</span>
+                  <span class="cmd-chip">SmartDimension</span>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          id: "m4",
+          code: "Module 4",
+          title: "Module 4: Isometric Projections",
+          subtitle: "Isometric scale (0.816×), 30°/30°/90° axes, plane figures, solids, sphere true-radius rule & 2-solid combinations.",
+          badges: [
+            { text: "Module 4", cls: "blue" },
+            { text: "0.816× Scale", cls: "emerald" },
+            { text: "2-Solid Stacks", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "4.1 Isometric Axes & Isometric Scale Construction",
+              html: `
+                <p>The three mutually perpendicular principal axes (X, Y, Z) are spaced <strong>120° apart</strong> in Isometric Projection: X and Y tilt at <strong>30°</strong> above the horizontal baseline, and Z is vertical (<strong>90°</strong>). Edges parallel to these axes foreshorten uniformly:</p>
+                <code class="formula-pill">Isometric Length = True Length × (cos 45° / cos 30°) = True Length × √(2/3) ≈ 0.8165 × TL</code>
+                <ul>
+                  <li><strong>Graphical Construction:</strong> Draw a horizontal base line. From origin <code>O</code>, draw a <strong>30° Isometric Length</strong> line and a <strong>45° True Length</strong> line. Mark true dimensions along the 45° line and drop vertical projectors onto the 30° line to measure isometric lengths.</li>
+                  <li><strong>Isometric Projection vs. Isometric View (Drawing):</strong> <em>Isometric Projection</em> uses the foreshortened <strong>Isometric Scale (0.816×)</strong>; <em>Isometric View / Drawing</em> uses <strong>True Scale (1.0×)</strong>.</li>
+                </ul>
+              `
+            },
+            {
+              heading: "4.2 Plane Figures, Simple Solids, Spheres & Two-Solid Combinations",
+              html: `
+                <ul>
+                  <li><strong>Plane Figures &amp; Non-Isometric Lines:</strong> Enclose triangles, pentagons, hexagons, and irregular shapes in a bounding rectangle/box (Box Method); transfer vertex offsets along the 30° isometric box edges.</li>
+                  <li><strong>Circles, Cylinders &amp; Cones (Four-Center Method):</strong> Construct an isometric rhombus of side = isometric diameter, join obtuse corners to opposite midpoints to locate 4 arc centers, and draw the isometric ellipse.</li>
+                  <li><strong>Prisms &amp; Pyramids:</strong> Build the base polygon in the 30° horizontal isometric plane; for prisms, raise parallel vertical edges by isometric height; for pyramids/cones, locate the base center and raise the vertical axis to the apex.</li>
+                  <li><strong>Two-Solid Combinations:</strong> Construct the bottom solid first, mark the center of its top face via diagonals, and stack the upper solid coaxially (draw invisible rear/interior edges lightly or omit per convention).</li>
+                </ul>
+                <div class="trap-callout">
+                  <strong class="trap-head">Sphere &amp; Hemisphere Rule (High-Yield Exam Check)</strong>
+                  In Isometric Projection, the outer circular silhouette of a <strong>sphere</strong> (or curved dome of a <strong>hemisphere</strong>) is <em>always</em> drawn with its <strong>TRUE RADIUS (1.0 × R)</strong>, while the center of the sphere is positioned along the vertical axis using the <strong>ISOMETRIC RADIUS (0.816 × R)</strong>!
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          id: "m5",
+          code: "Module 5 · CIE Only",
+          title: "Module 5 (For CIE Only): Multi-Disciplinary Applications and Practice",
+          subtitle: "Industrial drawing, Google SketchUp, Tinkercad, Energy 2D, 3D printing & 5 applied engineering systems.",
+          badges: [
+            { text: "Module 5", cls: "blue" },
+            { text: "For CIE Only", cls: "rose" },
+            { text: "Prototyping Tools", cls: "emerald" }
+          ],
+          blocks: [
+            {
+              heading: "5.1 Industrial Drawing & Modern Digital Design Tools",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr>
+                        <th>Tool / Domain</th>
+                        <th>Role in 25CAD15/25 Module 5 (CIE Only)</th>
+                        <th>Key Workflow / Outputs</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Industrial Drawing Concepts</strong></td>
+                        <td>Standardized engineering communication across mechanical, civil, and electrical disciplines.</td>
+                        <td>Title blocks, section views, BOM, symbols for switches/doors/tolerances.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Google SketchUp</strong></td>
+                        <td>Rapid 3D architectural &amp; mechanical surface modeling.</td>
+                        <td><code>Line</code>, <code>Rectangle</code>, <code>Push/Pull</code>, <code>Follow Me</code>, <code>Tape Measure</code>, <code>Group/Component</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Tinkercad</strong></td>
+                        <td>Browser-based CSG 3D CAD + live virtual electronic circuit testing.</td>
+                        <td>Solid/Hole boolean union, breadboard wiring, switches, buzzers, batteries, Arduino testing.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Energy 2D</strong></td>
+                        <td>Interactive 2D multiphysics thermal &amp; fluid heat-transfer simulation.</td>
+                        <td>Conduction, convection, radiation visualization, thermal conductivity &amp; boundary sensors.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3D Printing (Additive Mfg.)</strong></td>
+                        <td>Physical prototyping from CAD solids via layer-by-layer deposition (FDM/SLA).</td>
+                        <td>Watertight manifold check → Export <code>.STL</code> → Slicer (layer height, infill %, supports) → <code>.GCODE</code>.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "5.2 Five Multi-Disciplinary Applications (NHCE Manual pp. 55–57)",
+              html: `
+                <ol>
+                  <li><strong>Slider-Crank Mechanism:</strong> Converts rotary crank motion (<code>r</code>) via connecting rod (<code>L</code>) into reciprocating linear piston motion; modeled and animated in 2D/3D CAD.</li>
+                  <li><strong>Pulley &amp; Belt Mechanism:</strong> Transmits torque between driver (<code>D₁</code>) and driven (<code>D₂</code>) shafts with velocity ratio <code>N₂ / N₁ = D₁ / D₂</code>.</li>
+                  <li><strong>House Wiring Diagram:</strong> Single-phase 230 V AC Phase (<code>L</code>) and Neutral (<code>N</code>) parallel distribution with MCB/fuse, SPST switches strictly on the live Phase line, lamps, fans, and earthing.</li>
+                  <li><strong>Basic Building Drawing (Floor Plan):</strong> Dimensioned architectural plan showing outer/partition walls, door swing arcs, window symbols, room dimensions (Living, Bedroom, Kitchen), and North orientation arrow.</li>
+                  <li><strong>Fridge Door Alarm Circuit:</strong> Tested in Tinkercad using a 9 V DC battery, door-actuated limit/reed switch (closes when door opens), current-limiting resistor, and buzzer/LED alert.</li>
+                </ol>
+              `
+            }
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         2. DATA: PRACTICE BANK (NHCE 25CAD15/25 COURSE MANUAL)
+         --------------------------------------------------------------------- */
+      const PRACTICE_PROBLEMS = [
+        {
+          id: "p1",
+          module: "m1",
+          code: "Ch. 1 · Probs. 1–3",
+          priority: "Core Pattern",
+          title: "Points in All Four Quadrants & On Reference Planes",
+          statement: "Draw the projections of points: A (30 mm above HP, 40 mm in front of VP), B (25 mm above HP, 35 mm behind VP), C (30 mm below HP, 25 mm behind VP), D (20 mm below HP, 45 mm in front of VP), E (on HP, 30 mm in front of VP), and F (35 mm above HP, on VP).",
+          check: "I–IV Q Rules Verified",
+          simJump: { sim: "point", dHP: 30, dVP: 40 },
+          steps: [
+            "Draw horizontal reference line XY (0.15 mm) and label VP above XY, HP below XY.",
+            "Draw vertical 0.05 mm projector lines spaced 25–30 mm apart using Line.",
+            "Plot Point dots (0.50 mm): a' (+30 above), a (+40 below) for I Q; b' (+25 above), b (+35 above) for II Q; c' (30 below), c (25 above) for III Q; d' (20 below), d (45 below) for IV Q; e' on XY, e (30 below); f' (35 above), f on XY.",
+            "Dimension offsets with SmartDimension and label a', a, b', b, etc. using Text."
+          ]
+        },
+        {
+          id: "p2",
+          module: "m1",
+          code: "Ch. 1 · Prob. 9",
+          priority: "High Priority",
+          title: "Point in III Quadrant with RPP Shortest Distance",
+          statement: "A point G is 25 mm below HP and lies in the III Quadrant. Its shortest distance from the intersection of XY and X₁Y₁ is 45 mm. Draw its front, top, and right profile views and determine its distance from VP.",
+          check: "d_VP = 37.79 mm behind VP",
+          simJump: { sim: "point", dHP: -25, dVP: -37.8 },
+          steps: [
+            "Draw XY horizontally and X₁Y₁ vertically (0.15 mm) intersecting at O.",
+            "Mark g' at 25 mm below XY (since III Q has FV below XY) and draw a horizontal 0.05 mm ray rightward.",
+            "Use Arc by Center from O with radius R = 45 mm to cut the horizontal ray from g' in the III-Q profile region (bottom-left of O or RPP reflection) to locate g''.",
+            "Project vertically from g'' to the 45° miter line, then horizontally to intersect the vertical projector from g' to locate g (37.79 mm above XY, behind VP)."
+          ]
+        },
+        {
+          id: "p3",
+          module: "m1",
+          code: "Ch. 1 · Prob. 34",
+          priority: "High Priority",
+          title: "Point in I Quadrant — Shortest Distance from XY",
+          statement: "Point A is 20 mm above HP and in the I Quadrant. Its shortest distance from the XY line is 40 mm. Draw its projections and find its distance in front of VP.",
+          check: "d_VP = 34.64 mm in front of VP",
+          simJump: { sim: "point", dHP: 20, dVP: 34.6 },
+          steps: [
+            "Draw XY and X₁Y₁ (0.15 mm) intersecting at O, plus a 45° miter line through O.",
+            "Locate a' at 20 mm above XY and project horizontally to the profile plane.",
+            "Swing an arc (Arc by Center) of radius 40 mm from O to cut the horizontal ray from a' in the I-Q profile zone (top-right of O) to get a''.",
+            "Drop a vertical ray from a'' to the 45° miter line and reflect horizontally to get a below XY; SmartDimension measures 34.64 mm."
+          ]
+        },
+        {
+          id: "p4",
+          module: "m1",
+          code: "Ch. 3 · Prob. 2",
+          priority: "High Priority",
+          title: "Equilateral Triangular Lamina — Edge on HP, True VP Inclination",
+          statement: "An equilateral triangular lamina of 25 mm side rests on one of its edges on HP such that the surface is inclined at 45° to HP, and the median passing through the resting edge is inclined at 40° to VP. Draw its projections.",
+          check: "PDF Check: β = 71°",
+          simJump: { sim: "plane", shape: "triangle", restOn: "edge", theta: 45, phi: 40, appears: false },
+          steps: [
+            "Stage 1: Draw equilateral triangle abc (25 mm) in TV with resting edge ab vertical (⊥ XY); project up to FV line a'(b')-c' on XY.",
+            "Stage 2: Copy Stage 1 FV and Rotate by θ = 45° above XY about a'(b'). Project down (0.05 mm) to get foreshortened TV.",
+            "Stage 3 (True β): Measure true median length L and Stage-2 foreshortened median L₂. Draw a 40° VP line, mark L to draw the green horizontal locus, and swing an arc of radius L₂ to cut the locus (β ≈ 71°).",
+            "Move & Rotate Stage 2 TV so the median aligns along β, then project up to intersect Stage 2 FV rays for Final FV."
+          ]
+        },
+        {
+          id: "p5",
+          module: "m1",
+          code: "Ch. 3 · Prob. 9",
+          priority: "High Priority",
+          title: "Square Lamina on Corner — True Inclination (β Locus)",
+          statement: "A 30 mm square lamina rests on one of its corners on HP with its surface inclined at 30° to HP. The diagonal passing through the resting corner is inclined at 45° to VP. Draw its projections.",
+          check: "PDF Check: β = 55°",
+          simJump: { sim: "plane", shape: "square", restOn: "corner", theta: 30, phi: 45, appears: false },
+          steps: [
+            "Stage 1: Draw 30 mm square abcd rotated 45° so diagonal ac is horizontal and corner a is on the left; project FV line on XY.",
+            "Stage 2: Rotate Stage 1 FV by θ = 30° about a'. Project down to obtain foreshortened rhombus TV (diagonal length L₂ = L·cos 30°).",
+            "Stage 3: Since the diagonal 'is inclined at 45° to VP', construct the green locus line at L·sin 45° and swing an arc of radius L₂ to find β ≈ 55°.",
+            "Rotate Stage 2 TV to align diagonal ac at β = 55° and project upward to get Final FV."
+          ]
+        },
+        {
+          id: "p6",
+          module: "m1",
+          code: "Ch. 3 · Prob. 10",
+          priority: "Core Pattern",
+          title: "Square Lamina on Corner — Appears Inclined (No β)",
+          statement: "A 40 mm square lamina rests on a corner on HP with its surface inclined at 30° to HP, and the diagonal through the resting corner appears to be inclined at 45° to VP. Draw its projections.",
+          check: "No β · Direct 45° Rotation",
+          simJump: { sim: "plane", shape: "square", restOn: "corner", theta: 30, phi: 45, appears: true },
+          steps: [
+            "Stage 1 & Stage 2: Same corner-on-left orientation (40 mm square) and 30° HP tilt in FV.",
+            "Stage 3 (Exam Trap): Because the diagonal 'appears to be inclined at 45°', DO NOT draw a locus line or arc!",
+            "Move (Copy On) and Rotate Stage 2 TV directly so its foreshortened diagonal makes 45° with XY, then project up for Final FV."
+          ]
+        },
+        {
+          id: "p7",
+          module: "m1",
+          code: "Ch. 3 · Prob. 23",
+          priority: "Core Pattern",
+          title: "Pentagonal Lamina — Corner on HP, Bisector Inclined to VP",
+          statement: "A pentagonal lamina of 25 mm sides rests on a corner on HP. Its surface is inclined at 30° to HP, and the perpendicular bisector from the resting corner is inclined at 45° to VP. Draw its projections.",
+          check: "Locus Method (β)",
+          simJump: { sim: "plane", shape: "pentagon", restOn: "corner", theta: 30, phi: 45, appears: false },
+          steps: [
+            "Stage 1: Use Polygon by Center (5 sides, 25 mm edge) with corner a on the left and opposite edge cd vertical; project FV onto XY.",
+            "Stage 2: Rotate FV by 30° to XY and project down to obtain foreshortened pentagon TV.",
+            "Stage 3: Construct the 45° locus line using true bisector length and swing an arc of Stage-2 foreshortened bisector length to find β; rotate TV and project Final FV."
+          ]
+        },
+        {
+          id: "p8",
+          module: "m1",
+          code: "Ch. 3 · Prob. 41 & 42",
+          priority: "High Priority",
+          title: "Hexagonal Lamina on Corner — True (β=44°) vs. Appears (30°)",
+          statement: "A regular hexagonal lamina of 25 mm sides rests on a corner on HP with its surface at 45° to HP, and the diagonal through the resting corner is inclined at 30° to VP (Prob. 41) / appears inclined at 30° to VP (Prob. 42).",
+          check: "Prob. 41: β = 44° | Prob. 42: Direct 30°",
+          simJump: { sim: "plane", shape: "hexagon", restOn: "corner", theta: 45, phi: 30, appears: false },
+          steps: [
+            "Stage 1: Draw 25 mm regular hexagon with corner a on left and diagonal ad horizontal.",
+            "Stage 2: Tilt FV at θ = 45° to XY and project down to get foreshortened TV.",
+            "Stage 3: For Prob. 41, construct the 30° locus and swing Stage-2 diagonal radius to obtain β = 44°. For Prob. 42, rotate Stage-2 TV directly at 30° without locus."
+          ]
+        },
+        {
+          id: "p9",
+          module: "m1",
+          code: "Ch. 3 · Prob. 46",
+          priority: "Core Pattern",
+          title: "Circular Lamina (12-Division Ellipse)",
+          statement: "A circular lamina of 50 mm diameter rests on HP such that its surface is inclined at 45° to HP, and the top view of the diameter through the resting point is inclined at 60° to VP. Draw its projections.",
+          check: "Ellipse · Direct 60° (No β)",
+          simJump: { sim: "plane", shape: "circle", restOn: "corner", theta: 45, phi: 60, appears: true },
+          steps: [
+            "Stage 1: Draw Ø50 mm circle (Circle by Center) in TV, divide into 12 equal sectors (30° each, labels 1–12), and project FV line onto XY.",
+            "Stage 2: Tilt FV at 45° to XY and drop projectors from all 12 points to obtain the foreshortened ellipse in TV using Curve.",
+            "Stage 3: Since 'top view of the diameter' is given, rotate the Stage-2 ellipse directly at 60° to XY and project up to trace the Final FV ellipse."
+          ]
+        },
+        {
+          id: "p10",
+          module: "m2",
+          code: "Mod. 2 · Prob. 4",
+          priority: "Core Pattern",
+          title: "Square Prism — Base Edge on HP, Axis Inclined to HP & VP",
+          statement: "A square prism of 35 mm base sides and 60 mm axis rests on one of its base edges on HP. Its axis is inclined at 45° to HP and 30° to VP. Draw its projections.",
+          check: "β Locus + [ ] Hidden Edges",
+          simJump: { sim: "solid", solidType: "prism", sides: 4, restOn: "edge", theta: 45, phi: 30, appears: false },
+          steps: [
+            "Stage 1: Draw 35 mm square base in TV with resting edge c-d vertical (⊥ XY); project 60 mm high prism in FV with chain axis.",
+            "Stage 2: Tilt Stage 1 FV so the base makes 45° with XY (axis 45° to HP). Project down; apply top-view visibility (top face 1-2-3-4 visible, obscured bottom edge [c-d] dashed 0.35 mm).",
+            "Stage 3: Construct β locus for axis 30° to VP using true axis (60 mm) and Stage-2 axis length. Rotate TV by β, project up to Final FV, and mark invisible rear vertical/base edges dashed with [ ] labels."
+          ]
+        },
+        {
+          id: "p11",
+          module: "m2",
+          code: "Mod. 2 · Prob. 6",
+          priority: "High Priority",
+          title: "Pentagonal Prism — Base Edge on HP (β = 41°)",
+          statement: "A pentagonal prism of 25 mm base sides and 60 mm axis rests on an edge of its base on HP such that its axis is inclined at 40° to HP and 30° to VP. Draw its projections.",
+          check: "PDF Check: β = 41°",
+          simJump: { sim: "solid", solidType: "prism", sides: 5, restOn: "edge", theta: 40, phi: 30, appears: false },
+          steps: [
+            "Stage 1: Draw 25 mm pentagon in TV with resting base edge vertical on the right; project 60 mm prism in FV.",
+            "Stage 2: Rotate FV so base tilts 50° to XY (axis = 40° to HP). Project down and mark hidden resting edge dashed.",
+            "Stage 3: Using true axis 60 mm and Stage-2 axis length (60·cos 40°), construct the 30° locus to obtain β = 41°. Rotate TV by 41° and project Final FV with visibility check."
+          ]
+        },
+        {
+          id: "p12",
+          module: "m2",
+          code: "Mod. 2 · Prob. 12",
+          priority: "High Priority",
+          title: "Hexagonal Prism — Base Corner on HP (β = 41°)",
+          statement: "A hexagonal prism of 25 mm base sides and 50 mm axis rests on a corner of its base on HP with its axis inclined at 40° to HP and 30° to VP. Draw its projections.",
+          check: "PDF Check: β = 41°",
+          simJump: { sim: "solid", solidType: "prism", sides: 6, restOn: "corner", theta: 40, phi: 30, appears: false },
+          steps: [
+            "Stage 1: Draw 25 mm hexagon in TV with resting corner on extreme right (adjacent edges equally inclined); project 50 mm height in FV.",
+            "Stage 2: Tilt base at 50° to XY (axis 40° to HP) about the resting corner; project down and mark obscured base edges dashed.",
+            "Stage 3: Find β = 41° via 30° VP locus; rotate TV by 41° and project Final FV with outer contour solid (0.50 mm) and obscured edges dashed."
+          ]
+        },
+        {
+          id: "p13",
+          module: "m2",
+          code: "Mod. 2 · Prob. 28",
+          priority: "High Priority",
+          title: "Freely Suspended Square Pyramid (CG Vertical Rule)",
+          statement: "A square pyramid of 35 mm base sides and 60 mm axis is freely suspended from one of the corners of its base. If the top view of the axis appears to be inclined at 45° to VP, draw its projections.",
+          check: "CG at h/4 = 15 mm · Vertical",
+          steps: [
+            "Stage 1: Draw 35 mm square in TV with suspension corner a on the left (diagonal a-c horizontal). Project 60 mm pyramid in FV and mark CG G on the axis at h/4 = 15 mm above base.",
+            "Stage 2: Join suspension corner a' to G in FV. Rotate the entire Stage 1 FV so line a'–G becomes strictly vertical (⊥ XY), with a' at the top and apex o' tilted.",
+            "Project down from Stage 2 FV to get TV. In Stage 3, rotate Stage 2 TV directly at 45° (since 'appears to be inclined') and project Final FV."
+          ]
+        },
+        {
+          id: "p14",
+          module: "m2",
+          code: "Mod. 2 · Prob. 32",
+          priority: "High Priority",
+          title: "Square Pyramid Resting on Slant Edge on HP (β = 50°)",
+          statement: "A square pyramid of 35 mm base sides and 60 mm axis rests on one of its slant edges on HP. The axis is inclined at 45° to VP. Draw its projections.",
+          check: "PDF Check: β = 50°",
+          steps: [
+            "Stage 1: Draw 35 mm square in TV with diagonal a-c horizontal so slant edge o'c' appears in true length in FV.",
+            "Stage 2: Rotate Stage 1 FV clockwise until slant edge o'c' lies flat on XY. Project down to get Stage 2 TV (hidden edges dashed).",
+            "Stage 3: Construct the 45° VP locus using true axis 60 mm and Stage-2 axis length to get β = 50°. Rotate TV by 50° and project Final FV."
+          ]
+        },
+        {
+          id: "p15",
+          module: "m2",
+          code: "Mod. 2 · Prob. 34",
+          priority: "High Priority",
+          title: "Square Pyramid Resting on Slant Triangular Face (β = 47°)",
+          statement: "A square pyramid of 35 mm base sides and 60 mm axis rests on one of its slant triangular faces on HP. The axis is inclined at 45° to VP. Draw its projections.",
+          check: "PDF Check: β = 47°",
+          steps: [
+            "Stage 1: Draw 35 mm square in TV with base edge c-d vertical on the right so slant triangular face ocd appears as a single line o'c'(d') in FV.",
+            "Stage 2: Rotate Stage 1 FV until face line o'c'(d') lies flat on XY. Project down to obtain Stage 2 TV (resting face [ocd] hidden beneath body).",
+            "Stage 3: Construct 45° VP locus using true axis 60 mm and Stage-2 axis length to obtain β = 47°; rotate TV and project Final FV."
+          ]
+        },
+        {
+          id: "p16",
+          module: "m2",
+          code: "Mod. 2 · Probs. 43 & 44",
+          priority: "High Priority",
+          title: "Cube (Edge on HP) & Tetrahedron (Edge 50° HP, β = 51°)",
+          statement: "Prob. 43: A 40 mm cube rests on a base edge on HP at 30° to VP with lateral face at 50° to HP. Prob. 44: A 55 mm tetrahedron rests on a base corner on HP with an edge through that corner at 50° to HP and 30° to VP.",
+          check: "Prob. 44: β = 51°",
+          steps: [
+            "Cube (Prob. 43): Draw 40×40 mm cube in Stage 1 with edge vertical; tilt lateral face 50° to XY in Stage 2; rotate TV directly by 30° in Stage 3 (resting edge lies on XY at 30° to VP).",
+            "Tetrahedron (Prob. 44): Draw 55 mm equilateral triangle in TV with corner on left; calculate true height h = 55√(2/3) = 44.91 mm for Stage 1 FV.",
+            "Tilt Stage 1 FV so the slant edge makes 50° with XY, project Stage 2 TV, find β = 51° via 30° locus, and project Final FV."
+          ]
+        },
+        {
+          id: "p17",
+          module: "m2",
+          code: "Mod. 2 · Prob. 45",
+          priority: "High Priority",
+          title: "Cone Resting on Generator on HP (β = 33°)",
+          statement: "A cone of 50 mm base diameter and 60 mm axis rests on one of its generators on HP. If the axis is inclined at 30° to VP, draw its projections.",
+          check: "PDF Check: β = 33°",
+          steps: [
+            "Stage 1: Draw Ø50 mm circle in TV divided into 12 equal parts (1–12); project 60 mm triangle in FV with 12 generators.",
+            "Stage 2: Rotate Stage 1 FV until the rightmost extreme generator o'7' lies flat on XY. Project down to draw the elliptical base + tangent generators in TV.",
+            "Stage 3: Construct 30° VP locus with true axis 60 mm and Stage-2 axis length to find β = 33°. Rotate TV by 33° and project Final FV."
+          ]
+        },
+        {
+          id: "p18",
+          module: "m3",
+          code: "Mod. 3 · Manual pp. 35–46",
+          priority: "Core Pattern",
+          title: "Pictorial-to-Orthographic Conversion (Stepped Block + Slot & Bore)",
+          statement: "Convert a given 3D pictorial machine bracket (75×50×50 mm stepped block with a central 24 mm through-slot and Ø12 mm vertical bore) into First-Angle Front View, Top View, and Left Side View.",
+          check: "FV + TV + LSV (45° Miter)",
+          steps: [
+            "Draw XY horizontally and X₁Y₁ vertically (0.15 mm) with a 45° miter line in the bottom-right quadrant.",
+            "Construct Front View above XY (75 mm width × 50 mm height); mark step height and hidden dashed lines for the slot and Ø12 mm bore + chain centerline.",
+            "Drop vertical 0.05 mm projectors below XY to draw Top View (75×50 mm) showing the slot width and Ø12 mm circle.",
+            "Reflect TV depth lines off the 45° miter line upward to meet horizontal FV rays to construct LSV right of X₁Y₁; dimension all views with SmartDimension."
+          ]
+        },
+        {
+          id: "p19",
+          module: "m4",
+          code: "Mod. 4 · Combinations",
+          priority: "High Priority",
+          title: "Isometric Projection of Two-Solid Combination (Prism/Cylinder + Cone/Sphere)",
+          statement: "A sphere of Ø50 mm rests centrally on top of a square prism of 50 mm base side and 40 mm height (or a cylinder Ø60×50 mm topped by a coaxial cone Ø40×50 mm). Draw the Isometric Projection.",
+          check: "0.816× Scale · Sphere True R = 25 mm",
+          steps: [
+            "Construct an Isometric Scale (45° True Length line + 30° Isometric Length line) to convert dimensions by 0.8165×.",
+            "Draw the bottom square prism / cylinder using isometric lengths along 30°/30°/90° axes (use Four-Center Method for cylinder ellipses).",
+            "Locate the center of the top face via diagonals. For Cone: draw isometric base ellipse and raise apex by isometric height.",
+            "For Sphere: step up along the vertical axis by ISOMETRIC radius (0.816 × 25 = 20.4 mm) to find center C, then draw the sphere outline with TRUE radius R = 25 mm!"
+          ]
+        },
+        {
+          id: "p20",
+          module: "m5",
+          code: "Mod. 5 · Manual pp. 55–57",
+          priority: "CIE Only",
+          title: "Multi-Disciplinary Prototyping (SketchUp + Tinkercad + Energy 2D + 3D Print)",
+          statement: "Model a slider-crank / pulley housing in Google SketchUp, export STL for 3D printing, simulate a fridge door alarm circuit in Tinkercad, and evaluate enclosure heat flow in Energy 2D.",
+          check: "CIE Practical Deliverable",
+          steps: [
+            "Google SketchUp: Draft base outline (Rectangle/Circle), extrude using Push/Pull, group moving links as separate Components.",
+            "3D Printing Prep: Verify closed manifold geometry, export .STL, configure 0.2 mm layer height and 20% infill in slicer.",
+            "Tinkercad Circuits: Wire 9 V battery → limit/reed switch (NC/door-open active) → 220 Ω resistor → piezo buzzer & LED; test Open/Closed door states.",
+            "Energy 2D: Place heat source and enclosure walls with material thermal conductivity, run transient simulation to verify safe temperature."
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         3. DATA: RANDOMIZED QUIZ BANK (24 QUESTIONS — NHCE 25CAD15/25)
+         --------------------------------------------------------------------- */
+      const QUIZ_BANK = [
+        {
+          tag: "Module 1 · BIS",
+          q: "In Solid Edge 2010 / NHCE manual drafting standards, what line thickness is specified for dark visible outlines?",
+          opts: ["0.50 mm", "0.05 mm", "0.15 mm", "0.25 mm"],
+          ans: 0,
+          exp: "Visible outlines use 0.50 mm thick continuous lines, whereas XY/construction lines use 0.15 mm and projection rays use 0.05 mm."
+        },
+        {
+          tag: "Module 1 · BIS",
+          q: "What is the standard length-to-width ratio of a BIS SP 46 closed filled dimension arrowhead?",
+          opts: ["3 : 1", "1 : 1", "5 : 1", "2 : 3"],
+          ans: 0,
+          exp: "BIS specifies neat closed arrowheads with a length-to-width proportion of 3:1."
+        },
+        {
+          tag: "Module 1 · BIS",
+          q: "Which Solid Edge 2010 command creates a duplicate of Stage 1 Front View before rotating it for Stage 2?",
+          opts: ["Move (with Copy enabled)", "Trim", "Fillet", "Mirror (without Copy)"],
+          ans: 0,
+          exp: "Using Move with Copy turned ON preserves Stage 1 while placing an exact copy for Stage 2 rotation."
+        },
+        {
+          tag: "Module 1 · Points",
+          q: "In First-Angle Projection, where do the Front View (a') and Top View (a) lie for a point in the I Quadrant?",
+          opts: [
+            "a' above XY and a below XY",
+            "Both a' and a above XY",
+            "a' below XY and a above XY",
+            "Both a' and a below XY"
+          ],
+          ans: 0,
+          exp: "Rotating HP 90° clockwise puts HP below XY, so in I Quadrant FV (a') is above XY and TV (a) is below XY."
+        },
+        {
+          tag: "Module 1 · Points",
+          q: "If both Front View (b') and Top View (b) of a point lie ABOVE the XY line, which quadrant is the point in?",
+          opts: ["II Quadrant", "I Quadrant", "III Quadrant", "IV Quadrant"],
+          ans: 0,
+          exp: "Above HP puts FV above XY, and Behind VP rotates 90° CW above XY — so both views lie above XY in II Quadrant."
+        },
+        {
+          tag: "Module 1 · Points",
+          q: "If a point C lies 30 mm below HP and 25 mm behind VP (III Quadrant), where are its projections?",
+          opts: [
+            "c' is 30 mm below XY and c is 25 mm above XY",
+            "c' is 30 mm above XY and c is 25 mm below XY",
+            "Both c' and c are below XY",
+            "Both c' and c are above XY"
+          ],
+          ans: 0,
+          exp: "In III Quadrant, Below HP places FV (c') below XY and Behind VP places TV (c) above XY."
+        },
+        {
+          tag: "Module 1 · Points",
+          q: "A point E lies ON HP and 35 mm in front of VP. Where does its Front View (e') lie?",
+          opts: ["Directly on the XY line", "35 mm above XY", "35 mm below XY", "On the 45° miter line"],
+          ans: 0,
+          exp: "Any point lying on HP has zero height above/below HP, so its Front View always lies on XY."
+        },
+        {
+          tag: "Module 1 · RPP",
+          q: "A point A is 20 mm above HP and its shortest distance from XY is 40 mm. What is its distance from VP?",
+          opts: ["√(40² − 20²) = 34.64 mm", "40 − 20 = 20.00 mm", "√(40² + 20²) = 44.72 mm", "40 × cos 45° = 28.28 mm"],
+          ans: 0,
+          exp: "Shortest distance R = √(d_HP² + d_VP²), so d_VP = √(40² − 20²) = √1200 ≈ 34.64 mm."
+        },
+        {
+          tag: "Module 1 · RPP",
+          q: "What angle miter line is drawn from XY ∩ X₁Y₁ to project Top View depth into the Profile (Side) View?",
+          opts: ["45°", "30°", "60°", "90°"],
+          ans: 0,
+          exp: "A 45° miter line reflects horizontal and vertical distances 1:1 between Top View and Side View."
+        },
+        {
+          tag: "Module 1 · Planes",
+          q: "When a lamina rests on one of its BASE EDGES on HP, how must that resting edge be oriented in Stage 1 Top View?",
+          opts: [
+            "Perpendicular to VP (vertical on left/right)",
+            "Parallel to XY at the bottom",
+            "Inclined at 45° to XY",
+            "Rotated by θ directly in Stage 1"
+          ],
+          ans: 0,
+          exp: "Keeping the resting edge ⊥ to VP ensures it projects as a point on XY in Stage 1 FV so Stage 2 tilts cleanly about it."
+        },
+        {
+          tag: "Module 1 · Planes",
+          q: "A square lamina's diagonal 'appears to be inclined at 45° to VP'. How should Stage 3 Top View be oriented?",
+          opts: [
+            "Rotate Stage 2 TV directly at 45° — NO locus construction",
+            "Construct a green locus line and solve for apparent angle β",
+            "Rotate by 90° − 45° in Stage 2 FV",
+            "Multiply diagonal by 0.816 before rotating"
+          ],
+          ans: 0,
+          exp: "'Appears to be inclined' means the given angle is already the apparent angle in Top View, so no locus/β construction is needed."
+        },
+        {
+          tag: "Module 1 · Planes",
+          q: "When a lamina's surface is inclined at θ = 30° to HP and its diagonal IS inclined at φ = 45° to VP, why is β > 45°?",
+          opts: [
+            "Because the diagonal foreshortened in Stage 2 (L₂ = L cos 30°), requiring a steeper angle β to reach the true VP offset",
+            "Because Isometric Scale multiplies the angle by 1.22",
+            "Because HP rotates 45° instead of 90°",
+            "Because the Front View is drawn below XY"
+          ],
+          ans: 0,
+          exp: "sin β = sin φ / cos θ; since cos θ < 1, sin β > sin φ and β is larger than true inclination φ (here β ≈ 55°)."
+        },
+        {
+          tag: "Module 2 · Solids",
+          q: "For a freely suspended square pyramid of axis height h, where is its Center of Gravity (G) located along the axis?",
+          opts: ["h/4 from the base", "h/2 from the base", "h/3 from the base", "At the apex o"],
+          ans: 0,
+          exp: "For pyramids and cones, CG lies at h/4 from the base (h/2 for prisms and cylinders)."
+        },
+        {
+          tag: "Module 2 · Solids",
+          q: "In Stage 2 FV of a freely suspended solid, what line must be made strictly vertical (⊥ to XY)?",
+          opts: [
+            "The line joining the suspension corner and Center of Gravity G",
+            "The base edge",
+            "The slant edge opposite the corner",
+            "The XY reference line"
+          ],
+          ans: 0,
+          exp: "Under gravity, the CG hangs directly beneath the point of suspension, making the line corner–G vertical."
+        },
+        {
+          tag: "Module 2 · Solids",
+          q: "What do square brackets [ ] around a vertex label like [a] or [b'] signify in solid projections?",
+          opts: [
+            "The vertex/corner is hidden (obscured by solid faces) in that view",
+            "The vertex lies on the XY line",
+            "The vertex is the Center of Gravity",
+            "The vertex uses 0.816× isometric scaling"
+          ],
+          ans: 0,
+          exp: "Square brackets [ ] identify invisible/obscured vertices connected to dashed hidden edges (0.35 mm)."
+        },
+        {
+          tag: "Module 2 · Solids",
+          q: "What is the true vertical height h of a regular tetrahedron of edge length a?",
+          opts: ["a · √(2/3)", "a · √3 / 2", "a / √2", "a · √2"],
+          ans: 0,
+          exp: "A regular tetrahedron has 4 equilateral triangle faces of side a and perpendicular height h = a√(2/3)."
+        },
+        {
+          tag: "Module 3 · Ortho",
+          q: "In First-Angle Orthographic Projection of a machine part, where is the Top View (TV) placed relative to Front View (FV)?",
+          opts: [
+            "Directly below FV (below XY)",
+            "Directly above FV (above XY)",
+            "To the right of X₁Y₁",
+            "To the left of FV"
+          ],
+          ans: 0,
+          exp: "First-Angle Projection places FV above XY, TV directly below FV (below XY), and LSV to the right of FV."
+        },
+        {
+          tag: "Module 4 · Iso",
+          q: "What is the exact Isometric Scale factor used to convert True Length to Isometric Length?",
+          opts: ["cos 45° / cos 30° ≈ 0.8165", "sin 30° / cos 45° ≈ 0.7071", "tan 30° ≈ 0.5774", "1 / cos 30° ≈ 1.1547"],
+          ans: 0,
+          exp: "Isometric Length = True Length × (cos 45° / cos 30°) = √(2/3) ≈ 0.8165."
+        },
+        {
+          tag: "Module 4 · Iso",
+          q: "What is the key difference between an 'Isometric Projection' and an 'Isometric View (Drawing)'?",
+          opts: [
+            "Isometric Projection uses 0.816× Isometric Scale; Isometric View uses 1.0× True Lengths",
+            "Isometric Projection uses 45° axes; Isometric View uses 30° axes",
+            "Isometric View omits vertical Z edges",
+            "There is no difference"
+          ],
+          ans: 0,
+          exp: "Isometric Projection applies the 0.8165 foreshortening factor, whereas Isometric View plots true dimensions directly on 30°/30°/90° axes."
+        },
+        {
+          tag: "Module 4 · Iso",
+          q: "When drawing the Isometric Projection of a sphere of true radius R resting on a prism, how are its center and outline drawn?",
+          opts: [
+            "Center offset uses isometric radius (0.816×R), outline circle uses TRUE radius R",
+            "Both center offset and outline circle use 0.816×R",
+            "Both center offset and outline circle use TRUE radius R",
+            "Outline is drawn as a Four-Center ellipse"
+          ],
+          ans: 0,
+          exp: "A sphere always projects as a circle of true radius R, while the vertical distance to its center along the Z-axis is foreshortened by 0.816×R."
+        },
+        {
+          tag: "Module 4 · Iso",
+          q: "Which construction method is used in CAED to draw circular features (cylinders, cones, holes) in isometric planes?",
+          opts: ["Four-Center Method", "45° Miter Line Method", "Change of Position Method", "Bisection Ray Method"],
+          ans: 0,
+          exp: "The Four-Center Method constructs an accurate 4-arc isometric ellipse inside an isometric rhombus."
+        },
+        {
+          tag: "Module 5 · CIE",
+          q: "In Module 5 (CIE Only), which tool is used specifically for 2D thermal heat-transfer (conduction/convection) simulation?",
+          opts: ["Energy 2D", "Tinkercad", "Google SketchUp", "Solid Edge Draft"],
+          ans: 0,
+          exp: "Energy 2D simulates conduction, convection, and radiation heat transfer in 2D models."
+        },
+        {
+          tag: "Module 5 · CIE",
+          q: "Which Module 5 tool combines browser-based CSG 3D modeling with live electronic circuit simulation (e.g., fridge door alarm)?",
+          opts: ["Tinkercad", "Energy 2D", "Google SketchUp", "BIS SP 46"],
+          ans: 0,
+          exp: "Tinkercad supports both 3D solid modeling (STL export) and interactive circuit simulation with switches, batteries, and buzzers."
+        },
+        {
+          tag: "Module 5 · CIE",
+          q: "In a standard 3D printing workflow from Google SketchUp or CAD, which watertight mesh format is exported to a slicer?",
+          opts: [".STL", ".PDF", ".DWG only", ".CSV"],
+          ans: 0,
+          exp: "Watertight 3D CAD solids are exported as .STL (stereolithography) files for slicing into G-code."
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         4. STATE & STORAGE
+         --------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        practiced: "nhce_caed_practiced_v1",
+        quizBest: "nhce_caed_quiz_best_v1"
+      };
+
+      const state = {
+        activeTab: "notes",
+        openModules: new Set(["m1"]),
+        activeSim: "point",
+        simPoint: { dHP: 30, dVP: 40, showRPP: true, showRays: true, showArc: true },
+        simPlane: { shape: "square", restOn: "corner", theta: 30, phi: 45, appears: false, stage: 3, showRays: true, showLocus: true },
+        simSolid: { solidType: "prism", sides: 4, restOn: "edge", theta: 45, phi: 30, appears: false, showHidden: true, showRays: true },
+        practiceFilter: "all",
+        openSteps: new Set(),
+        practiced: new Set(loadJson(STORAGE_KEYS.practiced, [])),
+        quizBest: Number(localStorage.getItem(STORAGE_KEYS.quizBest) || 0),
+        quizCount: 10,
+        quizQuestions: [],
+        quizAnswered: 0,
+        quizCorrect: 0
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function savePracticed() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.practiced, JSON.stringify([...state.practiced]));
+        } catch (_) {}
+      }
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ---------------------------------------------------------------------
+         5. TAB SWITCHING
+         --------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll(".caed-tab-btn");
+      const tabPanels = {
+        notes: document.getElementById("tab-notes"),
+        sims: document.getElementById("tab-sims"),
+        practice: document.getElementById("tab-practice"),
+        quiz: document.getElementById("tab-quiz")
+      };
+
+      function switchTab(tabName) {
+        if (!tabPanels[tabName]) return;
+        state.activeTab = tabName;
+        tabBtns.forEach((btn) => {
+          const isAct = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-selected", String(isAct));
+        });
+        Object.keys(tabPanels).forEach((k) => {
+          tabPanels[k].classList.toggle("view-hidden", k !== tabName);
+        });
+        if (tabName === "sims") {
+          requestAnimationFrame(drawActiveSim);
+        }
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.dataset.jumpTab);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+        switchTab("notes");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ---------------------------------------------------------------------
+         6. TAB 1 — MODULE NOTES ACCORDIONS
+         --------------------------------------------------------------------- */
+      const accMount = document.getElementById("modulesAccordionMount");
+
+      function renderAccordions() {
+        accMount.innerHTML = MODULES_NOTES.map((mod) => {
+          const isOpen = state.openModules.has(mod.id);
+          const badgesHtml = mod.badges.map((b) => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`).join("");
+          const blocksHtml = mod.blocks.map((blk) => `
+            <div class="note-block">
+              <h3>${escHtml(blk.heading)}</h3>
+              <div class="note-body">${blk.html}</div>
+            </div>
+          `).join("");
+
+          return `
+            <article class="accordion-card ${isOpen ? "open" : ""}" id="acc-${mod.id}">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" data-acc-toggle="${mod.id}">
+                <div class="acc-head-left">
+                  <div class="acc-badges">${badgesHtml}</div>
+                  <h2 class="acc-title">${escHtml(mod.title)}</h2>
+                  <p class="acc-sub">${escHtml(mod.subtitle)}</p>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="accordion-body">${blocksHtml}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      accMount.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-acc-toggle]");
+        if (!trigger) return;
+        const id = trigger.dataset.accToggle;
+        if (state.openModules.has(id)) state.openModules.delete(id);
+        else state.openModules.add(id);
+        const card = document.getElementById("acc-" + id);
+        if (card) {
+          const nowOpen = state.openModules.has(id);
+          card.classList.toggle("open", nowOpen);
+          trigger.setAttribute("aria-expanded", String(nowOpen));
+        }
+      });
+
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        MODULES_NOTES.forEach((m) => state.openModules.add(m.id));
+        renderAccordions();
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        state.openModules.clear();
+        renderAccordions();
+      });
+
+      document.querySelectorAll("[data-open-mod]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modId = btn.dataset.openMod;
+          state.openModules.add(modId);
+          renderAccordions();
+          const el = document.getElementById("acc-" + modId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         7. TAB 2 — INTERACTIVE HTML5 CANVAS SIMULATIONS
+         --------------------------------------------------------------------- */
+      const canvas = document.getElementById("caedCanvas");
+      const simTitleEl = document.getElementById("simPanelTitle");
+      const simMethodBadge = document.getElementById("simMethodBadge");
+      const simControlsMount = document.getElementById("simControlsMount");
+      const simReadoutMount = document.getElementById("simReadoutMount");
+      const simSwitchBtns = document.querySelectorAll(".sim-switch-btn");
+
+      const DEG = Math.PI / 180;
+      const RAD = 180 / Math.PI;
+      const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      const C = {
+        bg: "#080E1B",
+        grid: "#121E34",
+        gridMajor: "#1A2B48",
+        visible: "#F8FAFC",
+        hidden: "#FBBF24",
+        ray: "#38BDF8",
+        locus: "#34D399",
+        ref: "#CBD5E1",
+        muted: "#94A3B8",
+        rose: "#FB7185",
+        axis: "#818CF8"
+      };
+
+      function setupCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width || 720));
+        const h = Math.max(260, Math.round(rect.height || 360));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawGrid(ctx, w, h, step) {
+        ctx.save();
+        ctx.lineWidth = 0.6;
+        for (let x = 0; x < w; x += step) {
+          ctx.strokeStyle = x % (step * 4) === 0 ? C.gridMajor : C.grid;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.strokeStyle = y % (step * 4) === 0 ? C.gridMajor : C.grid;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function lineVis(ctx, x1, y1, x2, y2) {
+        ctx.save();
+        ctx.strokeStyle = C.visible; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function lineHid(ctx, x1, y1, x2, y2) {
+        ctx.save();
+        ctx.strokeStyle = C.hidden; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function lineRay(ctx, x1, y1, x2, y2) {
+        ctx.save();
+        ctx.strokeStyle = C.ray; ctx.globalAlpha = 0.72; ctx.lineWidth = 0.95;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function lineLoc(ctx, x1, y1, x2, y2, dashed) {
+        ctx.save();
+        ctx.strokeStyle = C.locus; ctx.lineWidth = 1.45;
+        if (dashed) ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function lineAxis(ctx, x1, y1, x2, y2) {
+        ctx.save();
+        ctx.strokeStyle = C.axis; ctx.lineWidth = 1.15; ctx.setLineDash([10, 4, 2, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawXY(ctx, x1, x2, y, showVPHP) {
+        ctx.save();
+        ctx.strokeStyle = C.ref; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+        ctx.fillStyle = C.ref; ctx.font = "700 12px " + MONO; ctx.textBaseline = "middle";
+        ctx.textAlign = "right"; ctx.fillText("X", x1 - 6, y);
+        ctx.textAlign = "left"; ctx.fillText("Y", x2 + 6, y);
+        if (showVPHP) {
+          ctx.fillStyle = C.muted; ctx.font = "700 11px " + MONO;
+          ctx.fillText("VP", x1 + 4, y - 12);
+          ctx.fillText("HP", x1 + 4, y + 12);
+        }
+        ctx.restore();
+      }
+
+      function drawDot(ctx, x, y, color, r) {
+        ctx.save();
+        ctx.fillStyle = color || C.visible;
+        ctx.beginPath(); ctx.arc(x, y, r || 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawText(ctx, text, x, y, color, align) {
+        ctx.save();
+        ctx.fillStyle = color || C.visible;
+        ctx.font = "700 11px " + MONO;
+        ctx.textAlign = align || "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+
+      function drawAngleArc(ctx, cx, cy, r, aStart, aEnd, color, label) {
+        ctx.save();
+        ctx.strokeStyle = color || C.locus; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, r, aStart, aEnd, false); ctx.stroke();
+        if (label) {
+          const mid = (aStart + aEnd) / 2;
+          ctx.fillStyle = color || C.locus;
+          ctx.font = "700 11px " + MONO;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(label, cx + Math.cos(mid) * (r + 14), cy + Math.sin(mid) * (r + 14));
+        }
+        ctx.restore();
+      }
+
+      /* --- Sim Controls Builders --- */
+      function renderSimUI() {
+        simSwitchBtns.forEach((b) => b.classList.toggle("active", b.dataset.sim === state.activeSim));
+
+        if (state.activeSim === "point") {
+          const p = state.simPoint;
+          simTitleEl.textContent = "a) Projection of a Point in All 4 Quadrants (+ RPP Miter)";
+          simMethodBadge.textContent = "First-Angle · HP 90° CW";
+          simControlsMount.innerHTML = `
+            <div class="sim-ctrl" style="grid-column: 1 / -1;">
+              <div class="sim-ctrl-label"><span>Quick Quadrant / Special Presets</span></div>
+              <div class="sim-btn-group">
+                <button type="button" class="sim-chip-btn" data-pt-preset="35,45">I Q (+35, +45)</button>
+                <button type="button" class="sim-chip-btn" data-pt-preset="35,-40">II Q (+35, -40)</button>
+                <button type="button" class="sim-chip-btn" data-pt-preset="-25,-38">III Q (-25, -38)</button>
+                <button type="button" class="sim-chip-btn" data-pt-preset="-30,45">IV Q (-30, +45)</button>
+                <button type="button" class="sim-chip-btn" data-pt-preset="0,40">On HP (0, +40)</button>
+                <button type="button" class="sim-chip-btn" data-pt-preset="40,0">On VP (+40, 0)</button>
+              </div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>HP Offset (+Above / −Below)</span><span class="sim-ctrl-val" id="valDHP">${p.dHP} mm</span></div>
+              <input type="range" id="rngDHP" min="-60" max="60" step="1" value="${p.dHP}" />
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>VP Offset (+Front / −Behind)</span><span class="sim-ctrl-val" id="valDVP">${p.dVP} mm</span></div>
+              <input type="range" id="rngDVP" min="-60" max="60" step="1" value="${p.dVP}" />
+            </div>
+            <div class="sim-toggles-row">
+              <button type="button" class="toggle-pill ${p.showRPP ? "active" : ""}" id="tglRPP">Side View (RPP + 45° Miter)</button>
+              <button type="button" class="toggle-pill ${p.showRays ? "active" : ""}" id="tglPtRays">Projector Rays (0.05 mm)</button>
+              <button type="button" class="toggle-pill ${p.showArc ? "active" : ""}" id="tglPtArc">Shortest Distance Arc</button>
+            </div>
+          `;
+
+          simControlsMount.querySelectorAll("[data-pt-preset]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const [h, v] = btn.dataset.ptPreset.split(",").map(Number);
+              p.dHP = h; p.dVP = v;
+              renderSimUI();
+              drawActiveSim();
+            });
+          });
+          document.getElementById("rngDHP").addEventListener("input", (e) => {
+            p.dHP = Number(e.target.value);
+            document.getElementById("valDHP").textContent = p.dHP + " mm";
+            drawActiveSim();
+          });
+          document.getElementById("rngDVP").addEventListener("input", (e) => {
+            p.dVP = Number(e.target.value);
+            document.getElementById("valDVP").textContent = p.dVP + " mm";
+            drawActiveSim();
+          });
+          document.getElementById("tglRPP").addEventListener("click", () => { p.showRPP = !p.showRPP; renderSimUI(); drawActiveSim(); });
+          document.getElementById("tglPtRays").addEventListener("click", () => { p.showRays = !p.showRays; renderSimUI(); drawActiveSim(); });
+          document.getElementById("tglPtArc").addEventListener("click", () => { p.showArc = !p.showArc; renderSimUI(); drawActiveSim(); });
+        } else if (state.activeSim === "plane") {
+          const pl = state.simPlane;
+          simTitleEl.textContent = "b) Projection of a Plane Surface (3-Stage Lamina Tilt)";
+          simMethodBadge.textContent = pl.appears ? "Appears Inclined (No Locus)" : "True Inclination (β Locus)";
+          simControlsMount.innerHTML = `
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Plane Shape</span></div>
+              <div class="sim-btn-group">
+                ${["triangle", "square", "pentagon", "hexagon", "circle"].map((sh) =>
+                  `<button type="button" class="sim-chip-btn ${pl.shape === sh ? "active" : ""}" data-pl-shape="${sh}">${sh.charAt(0).toUpperCase() + sh.slice(1)}</button>`
+                ).join("")}
+              </div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Resting Condition</span></div>
+              <div class="sim-btn-group">
+                <button type="button" class="sim-chip-btn ${pl.restOn === "edge" ? "active" : ""}" data-pl-rest="edge">Base Edge on HP</button>
+                <button type="button" class="sim-chip-btn ${pl.restOn === "corner" ? "active" : ""}" data-pl-rest="corner">Corner on HP</button>
+              </div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Surface Tilt to HP (θ)</span><span class="sim-ctrl-val" id="valPlTheta">${pl.theta}°</span></div>
+              <input type="range" id="rngPlTheta" min="0" max="75" step="1" value="${pl.theta}" />
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Edge/Diag Angle to VP (φ)</span><span class="sim-ctrl-val" id="valPlPhi">${pl.phi}°</span></div>
+              <input type="range" id="rngPlPhi" min="0" max="75" step="1" value="${pl.phi}" />
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>VP Condition Mode</span></div>
+              <div class="sim-btn-group">
+                <button type="button" class="sim-chip-btn ${!pl.appears ? "active" : ""}" data-pl-app="false">True φ (β Locus)</button>
+                <button type="button" class="sim-chip-btn ${pl.appears ? "active" : ""}" data-pl-app="true">Appears φ (Direct)</button>
+              </div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Visible Stages</span></div>
+              <div class="sim-btn-group">
+                ${[1, 2, 3].map((st) =>
+                  `<button type="button" class="sim-chip-btn ${pl.stage === st ? "active" : ""}" data-pl-stage="${st}">${st === 3 ? "All 3 Stages" : "Up to Stage " + st}</button>`
+                ).join("")}
+              </div>
+            </div>
+            <div class="sim-toggles-row">
+              <button type="button" class="toggle-pill ${pl.showRays ? "active" : ""}" id="tglPlRays">Projectors (0.05 mm)</button>
+              <button type="button" class="toggle-pill ${pl.showLocus ? "active" : ""}" id="tglPlLocus">Green Locus &amp; Arc</button>
+            </div>
+          `;
+
+          simControlsMount.querySelectorAll("[data-pl-shape]").forEach((b) => b.addEventListener("click", () => {
+            pl.shape = b.dataset.plShape; renderSimUI(); drawActiveSim();
+          }));
+          simControlsMount.querySelectorAll("[data-pl-rest]").forEach((b) => b.addEventListener("click", () => {
+            pl.restOn = b.dataset.plRest; renderSimUI(); drawActiveSim();
+          }));
+          simControlsMount.querySelectorAll("[data-pl-app]").forEach((b) => b.addEventListener("click", () => {
+            pl.appears = b.dataset.plApp === "true"; renderSimUI(); drawActiveSim();
+          }));
+          simControlsMount.querySelectorAll("[data-pl-stage]").forEach((b) => b.addEventListener("click", () => {
+            pl.stage = Number(b.dataset.plStage); renderSimUI(); drawActiveSim();
+          }));
+          document.getElementById("rngPlTheta").addEventListener("input", (e) => {
+            pl.theta = Number(e.target.value);
+            document.getElementById("valPlTheta").textContent = pl.theta + "°";
+            drawActiveSim();
+          });
+          document.getElementById("rngPlPhi").addEventListener("input", (e) => {
+            pl.phi = Number(e.target.value);
+            document.getElementById("valPlPhi").textContent = pl.phi + "°";
+            drawActiveSim();
+          });
+          document.getElementById("tglPlRays").addEventListener("click", () => { pl.showRays = !pl.showRays; renderSimUI(); drawActiveSim(); });
+          document.getElementById("tglPlLocus").addEventListener("click", () => { pl.showLocus = !pl.showLocus; renderSimUI(); drawActiveSim(); });
+        } else {
+          const s = state.simSolid;
+          simTitleEl.textContent = "c) Projection of a Solid Axis Tilt (Edge vs. Corner & β)";
+          simMethodBadge.textContent = s.appears ? "Appears Inclined (Direct)" : "True Axis Angle (β Locus)";
+          const solidVal = s.solidType + "-" + s.sides;
+          simControlsMount.innerHTML = `
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Solid Type</span></div>
+              <select id="selSolidType">
+                <option value="prism-4" ${solidVal === "prism-4" ? "selected" : ""}>Square Prism</option>
+                <option value="prism-5" ${solidVal === "prism-5" ? "selected" : ""}>Pentagonal Prism</option>
+                <option value="prism-6" ${solidVal === "prism-6" ? "selected" : ""}>Hexagonal Prism</option>
+                <option value="pyramid-4" ${solidVal === "pyramid-4" ? "selected" : ""}>Square Pyramid</option>
+                <option value="pyramid-5" ${solidVal === "pyramid-5" ? "selected" : ""}>Pentagonal Pyramid</option>
+                <option value="pyramid-6" ${solidVal === "pyramid-6" ? "selected" : ""}>Hexagonal Pyramid</option>
+                <option value="cube-4" ${solidVal === "cube-4" ? "selected" : ""}>Cube</option>
+                <option value="tetrahedron-3" ${solidVal === "tetrahedron-3" ? "selected" : ""}>Tetrahedron</option>
+                <option value="cone-12" ${solidVal === "cone-12" ? "selected" : ""}>Right Circular Cone</option>
+              </select>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Resting Condition on HP</span></div>
+              <div class="sim-btn-group">
+                <button type="button" class="sim-chip-btn ${s.restOn === "edge" ? "active" : ""}" data-sol-rest="edge">Base Edge</button>
+                <button type="button" class="sim-chip-btn ${s.restOn === "corner" ? "active" : ""}" data-sol-rest="corner">Base Corner</button>
+              </div>
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Axis Tilt to HP (θ)</span><span class="sim-ctrl-val" id="valSolTheta">${s.theta}°</span></div>
+              <input type="range" id="rngSolTheta" min="15" max="75" step="1" value="${s.theta}" />
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>Axis Angle to VP (φ)</span><span class="sim-ctrl-val" id="valSolPhi">${s.phi}°</span></div>
+              <input type="range" id="rngSolPhi" min="0" max="65" step="1" value="${s.phi}" />
+            </div>
+            <div class="sim-ctrl">
+              <div class="sim-ctrl-label"><span>VP Inclination Mode</span></div>
+              <div class="sim-btn-group">
+                <button type="button" class="sim-chip-btn ${!s.appears ? "active" : ""}" data-sol-app="false">True φ (β Locus)</button>
+                <button type="button" class="sim-chip-btn ${s.appears ? "active" : ""}" data-sol-app="true">Appears φ (Direct)</button>
+              </div>
+            </div>
+            <div class="sim-toggles-row">
+              <button type="button" class="toggle-pill ${s.showHidden ? "active" : ""}" id="tglSolHid">Hidden Edges [ ] (Dashed)</button>
+              <button type="button" class="toggle-pill ${s.showRays ? "active" : ""}" id="tglSolRays">Projector Rays (0.05 mm)</button>
+            </div>
+          `;
+
+          document.getElementById("selSolidType").addEventListener("change", (e) => {
+            const [t, n] = e.target.value.split("-");
+            s.solidType = t; s.sides = Number(n);
+            renderSimUI(); drawActiveSim();
+          });
+          simControlsMount.querySelectorAll("[data-sol-rest]").forEach((b) => b.addEventListener("click", () => {
+            s.restOn = b.dataset.solRest; renderSimUI(); drawActiveSim();
+          }));
+          simControlsMount.querySelectorAll("[data-sol-app]").forEach((b) => b.addEventListener("click", () => {
+            s.appears = b.dataset.solApp === "true"; renderSimUI(); drawActiveSim();
+          }));
+          document.getElementById("rngSolTheta").addEventListener("input", (e) => {
+            s.theta = Number(e.target.value);
+            document.getElementById("valSolTheta").textContent = s.theta + "°";
+            drawActiveSim();
+          });
+          document.getElementById("rngSolPhi").addEventListener("input", (e) => {
+            s.phi = Number(e.target.value);
+            document.getElementById("valSolPhi").textContent = s.phi + "°";
+            drawActiveSim();
+          });
+          document.getElementById("tglSolHid").addEventListener("click", () => { s.showHidden = !s.showHidden; renderSimUI(); drawActiveSim(); });
+          document.getElementById("tglSolRays").addEventListener("click", () => { s.showRays = !s.showRays; renderSimUI(); drawActiveSim(); });
+        }
+      }
+
+      simSwitchBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          state.activeSim = b.dataset.sim;
+          renderSimUI();
+          drawActiveSim();
+        });
+      });
+
+      function setReadouts(items) {
+        simReadoutMount.innerHTML = items.map((it) => `
+          <div class="readout-box">
+            <div class="readout-k">${escHtml(it.k)}</div>
+            <div class="readout-v">${escHtml(it.v)}</div>
+          </div>
+        `).join("");
+      }
+
+      /* --- Sim A: Point in All 4 Quadrants + RPP 45° Miter --- */
+      function drawPointSim(ctx, w, h) {
+        const p = state.simPoint;
+        const xyY = h * 0.5;
+        const scale = Math.min(w, h) / 170;
+        const x1x = p.showRPP ? w * 0.54 : w * 0.72;
+        const ptX = p.showRPP ? w * 0.28 : w * 0.50;
+
+        drawXY(ctx, 28, w - 28, xyY, true);
+
+        const yFV = xyY - p.dHP * scale;
+        const yTV = xyY + p.dVP * scale;
+        const shortest = Math.hypot(p.dHP, p.dVP);
+
+        let quad = "Special Position";
+        if (p.dHP > 0 && p.dVP > 0) quad = "I Quadrant";
+        else if (p.dHP > 0 && p.dVP < 0) quad = "II Quadrant";
+        else if (p.dHP < 0 && p.dVP < 0) quad = "III Quadrant";
+        else if (p.dHP < 0 && p.dVP > 0) quad = "IV Quadrant";
+        else if (p.dHP === 0 && p.dVP === 0) quad = "On XY (HP ∩ VP)";
+        else if (p.dHP === 0) quad = "On HP";
+        else if (p.dVP === 0) quad = "On VP";
+
+        drawText(ctx, quad.toUpperCase(), ptX, 20, C.ray, "center");
+
+        if (p.showRays) {
+          lineRay(ctx, ptX, Math.min(xyY, yFV, yTV), ptX, Math.max(xyY, yFV, yTV));
+        }
+
+        if (p.showRPP) {
+          // X1Y1 vertical line
+          ctx.save();
+          ctx.strokeStyle = C.ref; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(x1x, 28); ctx.lineTo(x1x, h - 28); ctx.stroke();
+          ctx.restore();
+          drawText(ctx, "X₁", x1x, 17, C.ref, "center");
+          drawText(ctx, "Y₁", x1x, h - 17, C.ref, "center");
+          drawText(ctx, "O", x1x - 9, xyY - 11, C.muted, "right");
+
+          // Continuous 45° Miter line through O (top-left to bottom-right maps ALL 4 quadrants!)
+          const mSpan = Math.min(h * 0.42, w - x1x - 24, 120);
+          lineLoc(ctx, x1x - mSpan, xyY - mSpan, x1x + mSpan, xyY + mSpan, false);
+          drawText(ctx, "45° Miter", x1x + mSpan * 0.65 + 10, xyY + mSpan * 0.65 - 10, C.locus, "left");
+
+          const rppX = x1x + p.dVP * scale;
+          const rppY = yFV;
+
+          if (p.showRays) {
+            lineRay(ctx, ptX, yFV, rppX, rppY);
+            lineRay(ctx, ptX, yTV, rppX, yTV);
+            lineRay(ctx, rppX, yTV, rppX, rppY);
+          }
+
+          if (p.showArc && shortest > 0) {
+            ctx.save();
+            ctx.strokeStyle = C.locus; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.arc(x1x, xyY, shortest * scale, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+            lineLoc(ctx, x1x, xyY, rppX, rppY, false);
+          }
+
+          drawDot(ctx, rppX, rppY, C.hidden, 4.8);
+          drawText(ctx, "p'' (Side)", rppX + (p.dVP >= 0 ? 10 : -10), rppY - 10, C.hidden, p.dVP >= 0 ? "left" : "right");
+        }
+
+        drawDot(ctx, ptX, yFV, C.visible, 4.8);
+        drawDot(ctx, ptX, yTV, C.locus, 4.8);
+
+        const sameSpot = Math.abs(yFV - yTV) < 6;
+        drawText(ctx, "p' (FV)", ptX - 10, yFV + (sameSpot ? -8 : 0), C.visible, "right");
+        drawText(ctx, "p (TV)", ptX - 10, yTV + (sameSpot ? 8 : 0), C.locus, "right");
+
+        setReadouts([
+          { k: "Quadrant", v: quad },
+          { k: "FV (p') vs XY", v: p.dHP === 0 ? "On XY" : Math.abs(p.dHP) + " mm " + (p.dHP > 0 ? "Above" : "Below") },
+          { k: "TV (p) vs XY", v: p.dVP === 0 ? "On XY" : Math.abs(p.dVP) + " mm " + (p.dVP > 0 ? "Below" : "Above") },
+          { k: "Shortest Dist √(h²+v²)", v: shortest.toFixed(2) + " mm" }
+        ]);
+      }
+
+      /* --- Sim B: Plane Surface (3-Stage Projection) --- */
+      function buildLaminaPts(shape, restOn, scale) {
+        const s = 34 * scale;
+        let pts = [], labels = [];
+        if (shape === "triangle") {
+          const h = s * Math.sqrt(3) / 2;
+          if (restOn === "edge") {
+            pts = [{ x: 0, y: -s / 2 }, { x: 0, y: s / 2 }, { x: h, y: 0 }];
+          } else {
+            pts = [{ x: 0, y: 0 }, { x: h, y: -s / 2 }, { x: h, y: s / 2 }];
+          }
+          labels = ["a", "b", "c"];
+        } else if (shape === "square") {
+          if (restOn === "corner") {
+            const r = s / Math.SQRT2;
+            pts = [{ x: 0, y: 0 }, { x: r, y: -r }, { x: 2 * r, y: 0 }, { x: r, y: r }];
+          } else {
+            pts = [{ x: 0, y: -s / 2 }, { x: 0, y: s / 2 }, { x: s, y: s / 2 }, { x: s, y: -s / 2 }];
+          }
+          labels = ["a", "b", "c", "d"];
+        } else if (shape === "pentagon") {
+          const R = s / (2 * Math.sin(36 * DEG));
+          const rotOff = restOn === "corner" ? Math.PI : Math.PI + Math.PI / 5;
+          const raw = [];
+          for (let i = 0; i < 5; i++) {
+            const ang = rotOff + (i * 2 * Math.PI) / 5;
+            raw.push({ x: Math.cos(ang) * R, y: Math.sin(ang) * R });
+          }
+          const minX = Math.min(...raw.map((p) => p.x));
+          pts = raw.map((p) => ({ x: p.x - minX, y: p.y }));
+          labels = ["a", "b", "c", "d", "e"];
+        } else if (shape === "hexagon") {
+          const Rh = s * 0.85;
+          const rotOff = restOn === "corner" ? Math.PI : Math.PI + Math.PI / 6;
+          const raw = [];
+          for (let j = 0; j < 6; j++) {
+            const ah = rotOff + (j * Math.PI) / 3;
+            raw.push({ x: Math.cos(ah) * Rh, y: Math.sin(ah) * Rh });
+          }
+          const minX = Math.min(...raw.map((p) => p.x));
+          pts = raw.map((p) => ({ x: p.x - minX, y: p.y }));
+          labels = ["a", "b", "c", "d", "e", "f"];
+        } else {
+          const Rc = s * 0.82;
+          for (let k = 0; k < 12; k++) {
+            const ac = Math.PI + (k * Math.PI) / 6;
+            pts.push({ x: Rc + Math.cos(ac) * Rc, y: Math.sin(ac) * Rc });
+            labels.push(String(k + 1));
+          }
+        }
+        return { pts, labels };
+      }
+
+      function drawPlaneSim(ctx, w, h) {
+        const pl = state.simPlane;
+        const xyY = h * 0.46;
+        drawXY(ctx, 26, w - 26, xyY, true);
+
+        const scale = Math.min(w, h) / 215;
+        const { pts, labels } = buildLaminaPts(pl.shape, pl.restOn, scale);
+        const maxX = Math.max(...pts.map((p) => p.x));
+        const maxY = Math.max(...pts.map((p) => Math.abs(p.y)));
+
+        const theta = pl.theta * DEG;
+        const phi = pl.phi * DEG;
+        const s1X = Math.max(44, w * 0.08);
+        const tvOff = maxY + 26;
+
+        const s1TV = pts.map((p) => ({ x: s1X + p.x, y: xyY + tvOff + p.y }));
+        const s1FV = pts.map((p) => ({ x: s1X + p.x, y: xyY }));
+
+        drawText(ctx, "STAGE 1", s1X + maxX / 2, 16, C.muted, "center");
+        for (let i = 0; i < pts.length; i++) {
+          const n = (i + 1) % pts.length;
+          lineVis(ctx, s1TV[i].x, s1TV[i].y, s1TV[n].x, s1TV[n].y);
+          if (pl.showRays) lineRay(ctx, s1TV[i].x, s1TV[i].y, s1FV[i].x, s1FV[i].y);
+          drawDot(ctx, s1TV[i].x, s1TV[i].y, C.visible, 2.4);
+        }
+        lineVis(ctx, s1X, xyY, s1X + maxX, xyY);
+
+        let betaDegTxt = "—";
+        const cosT = Math.max(0.08, Math.cos(theta));
+        const L2 = maxX * cosT;
+
+        if (pl.stage >= 2) {
+          const s2X = s1X + maxX + Math.max(40, w * 0.09);
+          const s2FV = pts.map((p) => ({ x: s2X + p.x * Math.cos(theta), y: xyY - p.x * Math.sin(theta) }));
+          const s2TV = pts.map((p, idx) => ({ x: s2FV[idx].x, y: s1TV[idx].y }));
+
+          drawText(ctx, "STAGE 2", s2X + L2 / 2, 16, C.muted, "center");
+          drawAngleArc(ctx, s2X, xyY, 24, -theta, 0, C.locus, "θ=" + pl.theta + "°");
+          lineVis(ctx, s2X, xyY, s2X + L2, xyY - maxX * Math.sin(theta));
+          for (let j = 0; j < pts.length; j++) {
+            const nj = (j + 1) % pts.length;
+            lineVis(ctx, s2TV[j].x, s2TV[j].y, s2TV[nj].x, s2TV[nj].y);
+            if (pl.showRays) {
+              lineRay(ctx, s2FV[j].x, s2FV[j].y, s2TV[j].x, s2TV[j].y);
+              lineRay(ctx, s1TV[j].x, s1TV[j].y, s2TV[j].x, s2TV[j].y);
+            }
+          }
+
+          if (pl.stage >= 3) {
+            const sinBeta = Math.sin(phi) / cosT;
+            const impossible = !pl.appears && sinBeta > 0.999;
+            const betaRad = pl.appears ? phi : (impossible ? Math.PI / 2 - 0.03 : Math.asin(sinBeta));
+            betaDegTxt = impossible ? "Impossible (θ+φ>90°)" : (betaRad * RAD).toFixed(1) + "°";
+
+            const s3X = s2X + L2 + Math.max(54, w * 0.12);
+            const s3Y = xyY + tvOff - maxY * 0.15;
+
+            if (pl.showLocus) {
+              if (!pl.appears) {
+                lineLoc(ctx, s3X, s3Y, s3X + Math.cos(phi) * (maxX + 16), s3Y + Math.sin(phi) * (maxX + 16), false);
+                drawAngleArc(ctx, s3X, s3Y, 20, 0, phi, C.locus, "φ=" + pl.phi + "°");
+                const locY = s3Y + maxX * Math.sin(phi);
+                lineLoc(ctx, s3X - 14, locY, s3X + maxX * 1.1, locY, true);
+                drawText(ctx, "Locus", s3X + maxX * 0.78, locY + 11, C.locus, "left");
+                ctx.save();
+                ctx.strokeStyle = C.locus; ctx.lineWidth = 1.25; ctx.setLineDash([4, 3]);
+                ctx.beginPath(); ctx.arc(s3X, s3Y, L2, phi - 0.15, betaRad + 0.15); ctx.stroke();
+                ctx.restore();
+              } else {
+                lineLoc(ctx, s3X, s3Y, s3X + Math.cos(betaRad) * (L2 + 22), s3Y + Math.sin(betaRad) * (L2 + 22), true);
+                drawAngleArc(ctx, s3X, s3Y, 24, 0, betaRad, C.locus, "φ=" + pl.phi + "°");
+              }
+            }
+
+            const s3TV = pts.map((p) => {
+              const px = p.x * cosT;
+              const py = p.y;
+              return {
+                x: s3X + px * Math.cos(betaRad) - py * Math.sin(betaRad),
+                y: s3Y + px * Math.sin(betaRad) + py * Math.cos(betaRad)
+              };
+            });
+            const s3FV = pts.map((p, idx) => ({ x: s3TV[idx].x, y: s2FV[idx].y }));
+
+            drawText(ctx, "STAGE 3 (FINAL)", s3X + 22, 16, C.rose, "center");
+            for (let k = 0; k < pts.length; k++) {
+              const nk = (k + 1) % pts.length;
+              lineVis(ctx, s3TV[k].x, s3TV[k].y, s3TV[nk].x, s3TV[nk].y);
+              lineVis(ctx, s3FV[k].x, s3FV[k].y, s3FV[nk].x, s3FV[nk].y);
+              if (pl.showRays) {
+                lineRay(ctx, s3TV[k].x, s3TV[k].y, s3FV[k].x, s3FV[k].y);
+                lineRay(ctx, s2FV[k].x, s2FV[k].y, s3FV[k].x, s3FV[k].y);
+              }
+              if (pl.shape !== "circle" || k % 3 === 0) {
+                drawDot(ctx, s3FV[k].x, s3FV[k].y, C.visible, 2.4);
+                drawText(ctx, labels[k] + "'", s3FV[k].x + 7, s3FV[k].y - 7, C.visible, "left");
+              }
+            }
+          }
+        }
+
+        setReadouts([
+          { k: "Shape / Rest", v: pl.shape.toUpperCase() + " (" + pl.restOn + ")" },
+          { k: "HP Tilt (θ)", v: pl.theta + "° (cos θ = " + cosT.toFixed(2) + ")" },
+          { k: "VP Angle (φ)", v: pl.phi + "°" },
+          { k: "Apparent β", v: pl.appears ? pl.phi + "° (Direct)" : betaDegTxt }
+        ]);
+      }
+
+      /* --- Sim C: Solid Axis Tilt (3-Stage 3D Mesh Engine) --- */
+      function buildSolid(solidType, sides, restOn, scale) {
+        const b = 30 * scale;
+        const h = solidType === "cube" ? b : (solidType === "tetrahedron" ? b * Math.sqrt(2 / 3) : 52 * scale);
+        const cornerStyle = restOn === "corner";
+        const sideLen = solidType === "cone" ? (b * Math.PI) / sides : b;
+        const R = sideLen / (2 * Math.sin(Math.PI / sides));
+        const startAng = cornerStyle ? Math.PI : Math.PI + Math.PI / sides;
+        const raw = [];
+        for (let i = 0; i < sides; i++) {
+          const a = startAng + (i * 2 * Math.PI) / sides;
+          raw.push({ x: Math.cos(a) * R, y: Math.sin(a) * R });
+        }
+        const minX = Math.min(...raw.map((p) => p.x));
+        const base = raw.map((p) => ({ x: p.x - minX, y: p.y }));
+        const cx = base.reduce((acc, p) => acc + p.x, 0) / sides;
+        const cy = base.reduce((acc, p) => acc + p.y, 0) / sides;
+
+        const verts = [];
+        const faces = [];
+        const lbls = ["a", "b", "c", "d", "e", "f"];
+
+        if (solidType === "prism" || solidType === "cube") {
+          base.forEach((p, i) => verts.push({ x: p.x, y: p.y, z: 0, label: lbls[i] || String(i + 1) }));
+          base.forEach((p, i) => verts.push({ x: p.x, y: p.y, z: h, label: String(i + 1) }));
+          const bot = [], top = [];
+          for (let i = 0; i < sides; i++) {
+            bot.push(sides - 1 - i);
+            top.push(sides + i);
+            const next = (i + 1) % sides;
+            faces.push([i, next, sides + next, sides + i]);
+          }
+          faces.push(bot, top);
+        } else {
+          base.forEach((p, i) => verts.push({ x: p.x, y: p.y, z: 0, label: solidType === "cone" ? String(i + 1) : (lbls[i] || String(i + 1)) }));
+          verts.push({ x: cx, y: cy, z: h, label: "o" });
+          const bot = [];
+          for (let j = 0; j < sides; j++) {
+            bot.push(sides - 1 - j);
+            faces.push([j, (j + 1) % sides, sides]);
+          }
+          faces.push(bot);
+        }
+        return { verts, faces, axisStart: { x: cx, y: cy, z: 0 }, axisEnd: { x: cx, y: cy, z: h } };
+      }
+
+      function rotY(p, rad, px, pz) {
+        const dx = p.x - px, dz = p.z - pz;
+        return { x: px + dx * Math.cos(rad) + dz * Math.sin(rad), y: p.y, z: pz - dx * Math.sin(rad) + dz * Math.cos(rad), label: p.label };
+      }
+
+      function rotZ(p, rad, cx, cy) {
+        const dx = p.x - cx, dy = p.y - cy;
+        return { x: cx + dx * Math.cos(rad) - dy * Math.sin(rad), y: cy + dx * Math.sin(rad) + dy * Math.cos(rad), z: p.z, label: p.label };
+      }
+
+      function computeVis(verts, faces, viewDir) {
+        const edgeVis = {};
+        faces.forEach((f) => {
+          const a = verts[f[0]], b = verts[f[1]], c = verts[f[2]];
+          const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+          const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+          const nx = uy * vz - uz * vy;
+          const ny = uz * vx - ux * vz;
+          const nz = ux * vy - uy * vx;
+          const vis = nx * viewDir.x + ny * viewDir.y + nz * viewDir.z > 1e-4;
+          for (let i = 0; i < f.length; i++) {
+            const u = f[i], v = f[(i + 1) % f.length];
+            const k = Math.min(u, v) + "-" + Math.max(u, v);
+            if (edgeVis[k] === undefined) edgeVis[k] = false;
+            if (vis) edgeVis[k] = true;
+          }
+        });
+        const vertVis = verts.map(() => false);
+        Object.keys(edgeVis).forEach((k) => {
+          if (edgeVis[k]) {
+            const [u, v] = k.split("-").map(Number);
+            vertVis[u] = true; vertVis[v] = true;
+          }
+        });
+        return { edgeVis, vertVis };
+      }
+
+      function drawSolidSim(ctx, w, h) {
+        const s = state.simSolid;
+        const xyY = h * 0.48;
+        drawXY(ctx, 26, w - 26, xyY, true);
+
+        const scale = Math.min(w, h) / 245;
+        const mesh = buildSolid(s.solidType, s.sides, s.restOn, scale);
+        const maxX = Math.max(...mesh.verts.map((v) => v.x));
+        const maxY = Math.max(...mesh.verts.map((v) => Math.abs(v.y)));
+
+        const s1X = Math.max(38, w * 0.06);
+        const tvOff = maxY + 30;
+
+        // Stage 1
+        drawText(ctx, "STAGE 1", s1X + maxX / 2, 16, C.muted, "center");
+        const v1TV = computeVis(mesh.verts, mesh.faces, { x: 0, y: 0, z: 1 });
+        const v1FV = computeVis(mesh.verts, mesh.faces, { x: 0, y: 1, z: 0 });
+        Object.keys(v1TV.edgeVis).forEach((k) => {
+          const [i, j] = k.split("-").map(Number);
+          const a = mesh.verts[i], b = mesh.verts[j];
+          lineVis(ctx, s1X + a.x, xyY + tvOff + a.y, s1X + b.x, xyY + tvOff + b.y);
+          if (v1FV.edgeVis[k] || !s.showHidden) lineVis(ctx, s1X + a.x, xyY - a.z, s1X + b.x, xyY - b.z);
+          else lineHid(ctx, s1X + a.x, xyY - a.z, s1X + b.x, xyY - b.z);
+        });
+        lineAxis(ctx, s1X + mesh.axisStart.x, xyY - mesh.axisStart.z, s1X + mesh.axisEnd.x, xyY - mesh.axisEnd.z);
+        if (s.showRays) {
+          mesh.verts.forEach((v) => lineRay(ctx, s1X + v.x, xyY + tvOff + v.y, s1X + v.x, xyY - v.z));
+        }
+
+        // Stage 2: Tilt axis by theta => base tilts by (90 - theta)
+        const tiltRad = (90 - s.theta) * DEG;
+        let verts2 = mesh.verts.map((v) => rotY(v, tiltRad, maxX, 0));
+        const minZ2 = Math.min(...verts2.map((v) => v.z));
+        verts2 = verts2.map((v) => ({ ...v, z: v.z - minZ2 }));
+        const minX2 = Math.min(...verts2.map((v) => v.x));
+        verts2 = verts2.map((v) => ({ ...v, x: v.x - minX2 }));
+
+        let ax2A = rotY(mesh.axisStart, tiltRad, maxX, 0);
+        let ax2B = rotY(mesh.axisEnd, tiltRad, maxX, 0);
+        ax2A = { x: ax2A.x - minX2, y: ax2A.y, z: ax2A.z - minZ2 };
+        ax2B = { x: ax2B.x - minX2, y: ax2B.y, z: ax2B.z - minZ2 };
+
+        const s2X = s1X + maxX + Math.max(36, w * 0.06);
+        const maxX2 = Math.max(...verts2.map((v) => v.x));
+        drawText(ctx, "STAGE 2 (θ=" + s.theta + "°)", s2X + maxX2 / 2, 16, C.muted, "center");
+
+        const v2TV = computeVis(verts2, mesh.faces, { x: 0, y: 0, z: 1 });
+        const v2FV = computeVis(verts2, mesh.faces, { x: 0, y: 1, z: 0 });
+        Object.keys(v2TV.edgeVis).forEach((k) => {
+          const [i, j] = k.split("-").map(Number);
+          const a = verts2[i], b = verts2[j];
+          if (v2TV.edgeVis[k] || !s.showHidden) lineVis(ctx, s2X + a.x, xyY + tvOff + a.y, s2X + b.x, xyY + tvOff + b.y);
+          else lineHid(ctx, s2X + a.x, xyY + tvOff + a.y, s2X + b.x, xyY + tvOff + b.y);
+
+          if (v2FV.edgeVis[k] || !s.showHidden) lineVis(ctx, s2X + a.x, xyY - a.z, s2X + b.x, xyY - b.z);
+          else lineHid(ctx, s2X + a.x, xyY - a.z, s2X + b.x, xyY - b.z);
+        });
+        lineAxis(ctx, s2X + ax2A.x, xyY - ax2A.z, s2X + ax2B.x, xyY - ax2B.z);
+
+        if (s.showRays) {
+          verts2.forEach((v, idx) => {
+            lineRay(ctx, s2X + v.x, xyY + tvOff + v.y, s2X + v.x, xyY - v.z);
+            lineRay(ctx, s1X + mesh.verts[idx].x, xyY + tvOff + mesh.verts[idx].y, s2X + v.x, xyY + tvOff + v.y);
+          });
+        }
+
+        if (s.solidType !== "cone" && s.showHidden) {
+          verts2.forEach((v, idx) => {
+            if (!v2TV.vertVis[idx]) drawText(ctx, "[" + v.label + "]", s2X + v.x, xyY + tvOff + v.y + 11, C.hidden, "center");
+          });
+        }
+
+        // Stage 3: True Beta Locus vs Direct
+        const axisTrue = Math.hypot(mesh.axisEnd.x - mesh.axisStart.x, mesh.axisEnd.z - mesh.axisStart.z);
+        const axis2 = Math.abs(ax2B.x - ax2A.x);
+        const phi = s.phi * DEG;
+        const ratio = (!s.appears && axis2 > 1) ? (axisTrue * Math.sin(phi)) / axis2 : 0;
+        const impossible = !s.appears && ratio > 0.999;
+        const betaRad = s.appears ? phi : (impossible ? Math.PI / 2 - 0.03 : Math.asin(ratio));
+
+        const s3X = s2X + maxX2 + Math.max(52, w * 0.11);
+        const s3Y = xyY + tvOff;
+
+        if (!s.appears) {
+          lineLoc(ctx, s3X, s3Y, s3X + Math.cos(phi) * (axisTrue + 18), s3Y + Math.sin(phi) * (axisTrue + 18), false);
+          drawAngleArc(ctx, s3X, s3Y, 18, 0, phi, C.locus, "φ=" + s.phi + "°");
+          const locY = s3Y + axisTrue * Math.sin(phi);
+          lineLoc(ctx, s3X - 12, locY, s3X + axisTrue * 1.1, locY, true);
+        } else {
+          lineLoc(ctx, s3X, s3Y, s3X + Math.cos(betaRad) * (axis2 + 18), s3Y + Math.sin(betaRad) * (axis2 + 18), true);
+          drawAngleArc(ctx, s3X, s3Y, 22, 0, betaRad, C.locus, "φ=" + s.phi + "°");
+        }
+
+        const verts3 = verts2.map((v) => rotZ(v, betaRad, ax2A.x, ax2A.y));
+        const ax3A = rotZ(ax2A, betaRad, ax2A.x, ax2A.y);
+        const ax3B = rotZ(ax2B, betaRad, ax2A.x, ax2A.y);
+        const shX = s3X - ax3A.x;
+        const shY = s3Y - ax3A.y;
+
+        drawText(ctx, "STAGE 3 (FINAL)", s3X + 20, 16, C.rose, "center");
+        const v3FV = computeVis(verts3, mesh.faces, { x: 0, y: 1, z: 0 });
+        const v3TV = computeVis(verts3, mesh.faces, { x: 0, y: 0, z: 1 });
+
+        Object.keys(v3FV.edgeVis).forEach((k) => {
+          const [i, j] = k.split("-").map(Number);
+          const a = verts3[i], b = verts3[j];
+          if (v3TV.edgeVis[k] || !s.showHidden) lineVis(ctx, a.x + shX, a.y + shY, b.x + shX, b.y + shY);
+          else lineHid(ctx, a.x + shX, a.y + shY, b.x + shX, b.y + shY);
+
+          if (v3FV.edgeVis[k] || !s.showHidden) lineVis(ctx, a.x + shX, xyY - a.z, b.x + shX, xyY - b.z);
+          else lineHid(ctx, a.x + shX, xyY - a.z, b.x + shX, xyY - b.z);
+        });
+
+        lineAxis(ctx, ax3A.x + shX, xyY - ax3A.z, ax3B.x + shX, xyY - ax3B.z);
+        lineAxis(ctx, ax3A.x + shX, ax3A.y + shY, ax3B.x + shX, ax3B.y + shY);
+
+        if (s.showRays) {
+          verts3.forEach((v, idx) => {
+            lineRay(ctx, v.x + shX, v.y + shY, v.x + shX, xyY - v.z);
+            lineRay(ctx, s2X + verts2[idx].x, xyY - verts2[idx].z, v.x + shX, xyY - v.z);
+          });
+        }
+
+        if (s.solidType !== "cone" && s.showHidden) {
+          verts3.forEach((v, idx) => {
+            if (!v3FV.vertVis[idx]) drawText(ctx, "[" + v.label + "']", v.x + shX + 6, xyY - v.z - 6, C.hidden, "left");
+          });
+        }
+
+        setReadouts([
+          { k: "Base Tilt (90°−θ)", v: (90 - s.theta) + "° to XY" },
+          { k: "Axis Foreshortened", v: Math.round(Math.cos(s.theta * DEG) * 100) + "% of True Length" },
+          { k: "Apparent β", v: s.appears ? s.phi + "° (Direct)" : (impossible ? "Invalid (θ+φ>90°)" : (betaRad * RAD).toFixed(1) + "°") },
+          { k: "Hidden Notation", v: s.showHidden ? "Dashed Amber + [ ]" : "Hidden Off" }
+        ]);
+      }
+
+      function drawActiveSim() {
+        if (state.activeTab !== "sims") return;
+        const { ctx, w, h } = setupCanvas();
+        ctx.fillStyle = C.bg;
+        ctx.fillRect(0, 0, w, h);
+        drawGrid(ctx, w, h, 18);
+
+        if (state.activeSim === "point") drawPointSim(ctx, w, h);
+        else if (state.activeSim === "plane") drawPlaneSim(ctx, w, h);
+        else drawSolidSim(ctx, w, h);
+      }
+
+      /* ---------------------------------------------------------------------
+         8. TAB 3 — PRACTICE BANK & PRIORITY TRACKER
+         --------------------------------------------------------------------- */
+      const practiceListMount = document.getElementById("practiceListMount");
+      const practiceFilterBar = document.getElementById("practiceFilterBar");
+
+      function updatePracticeStats() {
+        const total = PRACTICE_PROBLEMS.length;
+        const highCount = PRACTICE_PROBLEMS.filter((p) => p.priority === "High Priority").length;
+        document.getElementById("statTotalProbs").textContent = String(total);
+        document.getElementById("statHighProbs").textContent = String(highCount);
+        document.getElementById("statPracticedProbs").textContent = `${state.practiced.size} / ${total}`;
+      }
+
+      function renderPracticeBank() {
+        updatePracticeStats();
+        const filtered = state.practiceFilter === "all"
+          ? PRACTICE_PROBLEMS
+          : PRACTICE_PROBLEMS.filter((p) => p.module === state.practiceFilter);
+
+        practiceListMount.innerHTML = filtered.map((prob) => {
+          const isDone = state.practiced.has(prob.id);
+          const stepsOpen = state.openSteps.has(prob.id);
+          const prioCls = prob.priority === "High Priority" ? "amber" : (prob.priority === "CIE Only" ? "rose" : "blue");
+
+          return `
+            <article class="prob-card ${isDone ? "practiced" : ""}">
+              <div class="prob-head">
+                <div class="prob-badges">
+                  <span class="badge blue">${escHtml(prob.module.toUpperCase())}</span>
+                  <span class="badge">${escHtml(prob.code)}</span>
+                  <span class="badge ${prioCls}">${escHtml(prob.priority)}</span>
+                  <span class="badge emerald">${escHtml(prob.check)}</span>
+                </div>
+              </div>
+              <h3 class="prob-title">${escHtml(prob.title)}</h3>
+              <p class="prob-statement">${escHtml(prob.statement)}</p>
+              <div class="prob-actions">
+                <button type="button" class="action-btn" data-toggle-steps="${prob.id}">
+                  ${stepsOpen ? "▾ Hide Construction Steps" : "▸ Show Construction Steps"}
+                </button>
+                <button type="button" class="action-btn ${isDone ? "done" : ""}" data-toggle-practiced="${prob.id}">
+                  ${isDone ? "✓ Practiced" : "Mark Practiced"}
+                </button>
+                ${prob.simJump ? `<button type="button" class="action-btn" data-jump-sim="${prob.id}">Open in Sim →</button>` : ""}
+              </div>
+              <div class="steps-box ${stepsOpen ? "open" : ""}" id="steps-${prob.id}">
+                <strong>Solid Edge 2010 Procedure &amp; Drafting Steps:</strong>
+                <ol>${prob.steps.map((s) => `<li>${escHtml(s)}</li>`).join("")}</ol>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      practiceFilterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        state.practiceFilter = btn.dataset.filter;
+        practiceFilterBar.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderPracticeBank();
+      });
+
+      practiceListMount.addEventListener("click", (e) => {
+        const stepsBtn = e.target.closest("[data-toggle-steps]");
+        if (stepsBtn) {
+          const id = stepsBtn.dataset.toggleSteps;
+          if (state.openSteps.has(id)) state.openSteps.delete(id);
+          else state.openSteps.add(id);
+          renderPracticeBank();
+          return;
+        }
+        const doneBtn = e.target.closest("[data-toggle-practiced]");
+        if (doneBtn) {
+          const id = doneBtn.dataset.togglePracticed;
+          if (state.practiced.has(id)) state.practiced.delete(id);
+          else state.practiced.add(id);
+          savePracticed();
+          renderPracticeBank();
+          return;
+        }
+        const simBtn = e.target.closest("[data-jump-sim]");
+        if (simBtn) {
+          const prob = PRACTICE_PROBLEMS.find((p) => p.id === simBtn.dataset.jumpSim);
+          if (prob && prob.simJump) {
+            const j = prob.simJump;
+            state.activeSim = j.sim;
+            if (j.sim === "point") {
+              state.simPoint.dHP = j.dHP;
+              state.simPoint.dVP = j.dVP;
+              state.simPoint.showRPP = true;
+            } else if (j.sim === "plane") {
+              state.simPlane.shape = j.shape;
+              state.simPlane.restOn = j.restOn;
+              state.simPlane.theta = j.theta;
+              state.simPlane.phi = j.phi;
+              state.simPlane.appears = j.appears;
+              state.simPlane.stage = 3;
+            } else if (j.sim === "solid") {
+              state.simSolid.solidType = j.solidType;
+              state.simSolid.sides = j.sides;
+              state.simSolid.restOn = j.restOn;
+              state.simSolid.theta = j.theta;
+              state.simSolid.phi = j.phi;
+              state.simSolid.appears = j.appears;
+            }
+            renderSimUI();
+            switchTab("sims");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------------------
+         9. TAB 4 — RANDOMIZED QUIZ
+         --------------------------------------------------------------------- */
+      const quizMount = document.getElementById("quizMount");
+      const quizScoreText = document.getElementById("quizScoreText");
+      const quizBestText = document.getElementById("quizBestText");
+      const quizCountSelect = document.getElementById("quizCountSelect");
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateQuizScoreUI() {
+        const total = state.quizQuestions.length;
+        const pct = total > 0 ? Math.round((state.quizCorrect / total) * 100) : 0;
+        quizScoreText.textContent = `Score: ${state.quizCorrect} / ${total} (${state.quizAnswered} answered)`;
+        if (state.quizAnswered === total && total > 0 && pct > state.quizBest) {
+          state.quizBest = pct;
+          try { localStorage.setItem(STORAGE_KEYS.quizBest, String(pct)); } catch (_) {}
+        }
+        quizBestText.textContent = `Best: ${state.quizBest}%`;
+      }
+
+      function buildQuiz() {
+        const count = Math.min(Number(quizCountSelect.value) || 10, QUIZ_BANK.length);
+        const picked = shuffleArray(QUIZ_BANK).slice(0, count).map((item) => {
+          const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+          const shuffledOpts = shuffleArray(indexedOpts);
+          return {
+            tag: item.tag,
+            q: item.q,
+            opts: shuffledOpts,
+            exp: item.exp,
+            answered: false
+          };
+        });
+        state.quizQuestions = picked;
+        state.quizAnswered = 0;
+        state.quizCorrect = 0;
+        updateQuizScoreUI();
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const letters = ["A", "B", "C", "D"];
+        quizMount.innerHTML = state.quizQuestions.map((item, qIdx) => `
+          <div class="quiz-q-card" data-q-idx="${qIdx}">
+            <div class="quiz-q-meta">
+              <span class="badge blue">Q${qIdx + 1}</span>
+              <span class="badge">${escHtml(item.tag)}</span>
+            </div>
+            <p class="quiz-q-title">${escHtml(item.q)}</p>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => `
+                <button type="button" class="quiz-opt-btn" data-q="${qIdx}" data-o="${oIdx}">
+                  <strong>${letters[oIdx]}.</strong>
+                  <span>${escHtml(opt.text)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback" id="qfb-${qIdx}"></div>
+          </div>
+        `).join("");
+      }
+
+      quizMount.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quiz-opt-btn");
+        if (!btn) return;
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        const item = state.quizQuestions[qIdx];
+        if (!item || item.answered) return;
+
+        item.answered = true;
+        state.quizAnswered += 1;
+        const chosen = item.opts[oIdx];
+        const card = quizMount.querySelector(`[data-q-idx="${qIdx}"]`);
+        const allBtns = card.querySelectorAll(".quiz-opt-btn");
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (item.opts[idx].isCorrect) b.classList.add("correct");
+          else if (idx === oIdx) b.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("qfb-" + qIdx);
+        if (chosen.isCorrect) {
+          state.quizCorrect += 1;
+          fb.className = "quiz-feedback visible ok";
+          fb.textContent = "✓ Correct — " + item.exp;
+        } else {
+          fb.className = "quiz-feedback visible bad";
+          fb.textContent = "✕ Incorrect — " + item.exp;
+        }
+        updateQuizScoreUI();
+      });
+
+      document.getElementById("shuffleQuizBtn").addEventListener("click", buildQuiz);
+      quizCountSelect.addEventListener("change", buildQuiz);
+
+      window.addEventListener("resize", () => {
+        if (state.activeTab === "sims") requestAnimationFrame(drawActiveSim);
+      });
+
+      /* ---------------------------------------------------------------------
+         10. BOOT
+         --------------------------------------------------------------------- */
+      renderAccordions();
+      renderSimUI();
+      renderPracticeBank();
+      buildQuiz();
+    })();
+  </script>
+</body>
+</html>
