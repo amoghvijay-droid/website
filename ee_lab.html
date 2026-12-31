@@ -71,6 +71,9 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
+      width: 100%;
     }
 
     body {
@@ -82,6 +85,14 @@
       font-size: 16px;
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
     }
 
     button, input, select {
@@ -108,6 +119,10 @@
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.9em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+      max-width: 100%;
     }
 
     .sr-only {
@@ -132,11 +147,17 @@
       color: var(--text-primary);
       border-bottom: 1px solid var(--bg-elevated);
       box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     .subject-nav {
       border-bottom: 1px solid var(--border-subtle);
       background-color: rgba(11, 17, 32, 0.72);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     .subject-nav-inner {
@@ -262,7 +283,8 @@
 
     .search-wrap {
       flex: 1 1 200px;
-      min-width: 170px;
+      min-width: 0;
+      max-width: 100%;
       position: relative;
       display: flex;
       align-items: center;
@@ -606,6 +628,9 @@
       padding: 2px 9px;
       font-size: 0.74rem;
       font-weight: 800;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     .flair-tag.high-yield {
@@ -666,6 +691,9 @@
       padding: 2px 8px;
       border-radius: var(--radius-sm);
       color: var(--text-primary);
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     .empty-feed-box {
@@ -741,7 +769,9 @@
 
     .subnav-prevnext {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+      max-width: 100%;
     }
 
     .detail-layout {
@@ -965,7 +995,9 @@
     /* Tables */
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 12px 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -975,7 +1007,6 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
-      min-width: 440px;
     }
 
     table.nhce-table th {
@@ -1001,9 +1032,11 @@
     /* Formula Cards with One-Click Copy */
     .formulas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
       gap: 10px;
       margin: 14px 0;
+      width: 100%;
+      max-width: 100%;
     }
 
     .formula-card {
@@ -1015,6 +1048,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+      white-space: normal;
     }
 
     .formula-card-top {
@@ -1064,12 +1102,19 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 7px 10px;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
     }
 
     .formula-units {
       font-size: 0.79rem;
       color: var(--text-muted);
+      overflow-wrap: break-word;
+      white-space: normal;
     }
 
     /* =========================================================================
@@ -1077,13 +1122,15 @@
        ========================================================================= */
     .sim-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
       gap: 10px;
       margin-bottom: 12px;
       padding: 12px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 100%;
     }
 
     .sim-ctrl {
@@ -1149,23 +1196,29 @@
 
     .canvas-frame {
       width: 100%;
+      max-width: 100%;
       background-color: var(--bg-page);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
     }
 
     canvas.sim-canvas {
       display: block;
       width: 100%;
-      height: 300px;
+      max-width: 100%;
+      height: auto;
     }
 
     .sim-readout {
       margin-top: 10px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .readout-box {
@@ -1554,6 +1607,139 @@
     .shell-placeholder strong {
       color: var(--burgundy);
     }
+
+    /* Mobile Wrapping, Containment & Narrow-Viewport Polish */
+    .topbar, .subject-nav, .topbar-inner, .app-container,
+    #feedView, #detailView, .sub-hero, .module-group, .feed-list,
+    .post-card, .section-card, .section-body, .theory-content,
+    .note-callout, .pyq-item, .pyq-trigger, .pyq-q-wrap, .pyq-answer,
+    .quiz-q-card, .quiz-q-title, .quiz-options, .quiz-feedback,
+    .sidebar-card, .sidebar-body, .detail-sidebar {
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .theory-content, .pyq-answer, .quiz-q-card, .quiz-opt-btn, .formula-card, .note-callout {
+      width: 100%;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .quiz-opt-btn > span {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --topbar-h: 112px;
+      }
+      .subject-nav-inner {
+        padding: 5px 10px;
+      }
+      .topbar-inner {
+        padding: 7px 10px;
+        gap: 7px;
+      }
+      .brand-btn {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .brand-name {
+        font-size: 0.98rem;
+      }
+      .section-header h2 {
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+        font-size: 0.95rem;
+      }
+      .search-wrap {
+        flex: 1 1 100%;
+        order: 3;
+      }
+      .feed-jump-btn {
+        margin-left: auto;
+        padding: 5px 11px;
+        font-size: 0.8rem;
+        min-height: 34px;
+      }
+      .app-container {
+        padding: 10px 8px 36px;
+      }
+      .sub-banner {
+        padding: 13px 12px;
+      }
+      .sub-banner h1 {
+        font-size: 1.12rem;
+      }
+      .progress-strip {
+        padding: 11px 12px;
+      }
+      .post-upvote-col {
+        width: 44px;
+        padding: 8px 3px;
+      }
+      .post-card-main {
+        padding: 10px 11px;
+      }
+      .detail-subnav {
+        padding: 8px 0;
+        gap: 6px;
+      }
+      .subnav-btn {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        min-height: 34px;
+      }
+      .section-header {
+        padding: 10px 11px;
+        gap: 8px;
+      }
+      .section-body {
+        padding: 11px 10px;
+      }
+      .topic-hero-head h1 {
+        font-size: 1.14rem;
+      }
+      .theory-content.exam-mode {
+        padding-left: 10px;
+      }
+      .formula-card {
+        padding: 9px 10px;
+      }
+      .formula-expr {
+        padding: 6px 8px;
+        font-size: 0.88rem;
+      }
+      .sim-controls {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .pyq-trigger, .pyq-answer {
+        padding: 10px 11px;
+      }
+      .quiz-q-card {
+        padding: 10px;
+      }
+      .quiz-opt-btn {
+        padding: 8px 10px;
+        font-size: 0.86rem;
+      }
+      .sidebar-body {
+        padding: 11px 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1812,7 +1998,7 @@
             <div class="exam-banner">EXAM ANSWER MODE ACTIVE — Structured for full 7M / 10M NHCE evaluation with labeled components & bullet points.</div>
 
             <h3>1. Renewable vs Non-Renewable Energy Sources</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead>
                   <tr><th>Basis</th><th>Renewable (Non-Conventional)</th><th>Non-Renewable (Conventional)</th></tr>
@@ -1848,7 +2034,7 @@
             </ol>
             <h4>Classifications & Indian Examples:</h4>
             <p>Classified by head (High/Medium/Low) or operation (Conventional dam storage, Run-of-river without large storage, Pumped-storage for peak loads). Notable Indian plants: <em>Bhakra Nangal, Tehri, Koyna, Hirakud, Sharavathi (Karnataka), Sardar Sarovar.</em></p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Advantages of Hydel Plant</th><th>Disadvantages of Hydel Plant</th></tr></thead>
                 <tbody>
@@ -1873,7 +2059,7 @@
               <li><strong>Heat Exchanger, Steam Turbine, Condenser & Alternator:</strong> Primary coolant heats secondary water into steam → drives turbine + alternator → exhaust steam condensed and pumped back.</li>
             </ul>
             <div class="note-callout"><strong>Indian Nuclear Stations:</strong> Tarapur (Maharashtra), Rawatbhata (Rajasthan), Kalpakkam & Kudankulam (Tamil Nadu), Narora (UP), Kakrapar (Gujarat), Kaiga (Karnataka).</div>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Advantages of Nuclear Plant</th><th>Disadvantages of Nuclear Plant</th></tr></thead>
                 <tbody>
@@ -2023,7 +2209,7 @@
             </ul>
             <h4>Types of PV Systems:</h4>
             <p><strong>1) Standalone (Off-grid):</strong> Uses batteries for autonomous supply in remote areas. <strong>2) Grid-Connected:</strong> Feeds excess AC directly into utility grid via bi-directional net-metering inverter without mandatory large batteries.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Advantages of Solar PV</th><th>Disadvantages of Solar PV</th></tr></thead>
                 <tbody>
@@ -2047,7 +2233,7 @@
               <li><strong>Yaw Drive Mechanism:</strong> Active motor + wind vane rotates entire nacelle horizontally so rotor always faces wind direction.</li>
               <li><strong>Tower & Concrete Foundation:</strong> Elevates rotor into stronger, less turbulent wind streams (typical operating wind speed: <strong>14–90 km/h</strong>).</li>
             </ol>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Advantages of Wind Power</th><th>Disadvantages of Wind Power</th></tr></thead>
                 <tbody>
@@ -2175,7 +2361,7 @@
             <p>Large generating stations (hydel, thermal, nuclear) are located away from cities. Electric power is generated at medium voltage (<strong>11 kV – 25 kV</strong>), stepped up to extra-high voltage (<strong>220 kV / 400 kV / 765 kV</strong>) to cut current <em>I</em> and <strong>I²R losses</strong>, transmitted over long distances, and stepped down in stages to <strong>415 V (3-phase) / 230 V (1-phase)</strong> at consumer premises.</p>
 
             <h3>2. Five Functional Stages & Voltage Levels Table</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead>
                   <tr><th>Stage</th><th>Typical Voltage Levels (India)</th><th>Equipment & Role</th></tr>
@@ -2217,7 +2403,7 @@
                   <li><strong>Secondary Distribution:</strong> Distribution transformers (11 kV / 415 V Delta–Star) give 415 V (3-φ) and 230 V (1-φ, line-to-neutral) via distributors and service mains.</li>
                 </ul>
                 <h4>2. Tabulated Standard Voltage Levels</h4>
-                <div class="table-wrap"><table class="nhce-table">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;"><table class="nhce-table">
                   <thead><tr><th>Stage</th><th>Voltage Level</th><th>Wiring System</th></tr></thead>
                   <tbody>
                     <tr><td>Generation</td><td>11 kV – 25 kV (up to 33 kV)</td><td>3-Phase 3-Wire</td></tr>
@@ -2323,7 +2509,7 @@
             </ol>
 
             <h3>2. Comparison: Series vs Parallel Circuits</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Parameter</th><th>Series Circuit</th><th>Parallel Circuit</th></tr></thead>
                 <tbody>
@@ -2380,7 +2566,7 @@
               tags: ["2024-25 · 5M", "24ESC132"],
               question: "Discuss the differences between series and parallel circuits.",
               answerHtml: `
-                <div class="table-wrap"><table class="nhce-table">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;"><table class="nhce-table">
                   <thead><tr><th>Feature</th><th>Series Circuit</th><th>Parallel Circuit</th></tr></thead>
                   <tbody>
                     <tr><td>Connection</td><td>End-to-end (single current path)</td><td>Across same two nodes (multiple paths)</td></tr>
@@ -3023,7 +3209,7 @@
             <div class="exam-banner">EXAM ANSWER MODE ACTIVE — Full Star & Delta phasor proofs (cos 30° steps), 1-φ vs 3-φ table, and 3-phase power formulas.</div>
 
             <h3>1. Comparison: Single-Phase vs Three-Phase AC</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Feature</th><th>Single-Phase AC</th><th>Three-Phase AC</th></tr></thead>
                 <tbody>
@@ -3256,7 +3442,7 @@
               tags: ["2025-26 · 5M", "25ESC132"],
               question: "Summarize the different types of measuring instruments.",
               answerHtml: `
-                <div class="table-wrap"><table class="nhce-table">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;"><table class="nhce-table">
                   <thead><tr><th>Classification Criterion</th><th>Categories & Examples</th></tr></thead>
                   <tbody>
                     <tr><td><strong>1. Fundamental Mode</strong></td><td><strong>Absolute</strong> (Tangent Galvanometer — uses physical constants) vs <strong>Secondary</strong> (Voltmeter, Ammeter — calibrated scale).</td></tr>
@@ -3354,7 +3540,7 @@
             <h4>Torque & Scale:</h4>
             <p><code>T_d = ½ I² (dL/dθ)</code>. With spring control <code>T_c = K θ</code>, <code>θ ∝ I²</code> ⇒ <strong>Non-uniform scale</strong> (crowded at lower end, spread out at upper end).</p>
 
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Parameter</th><th>PMMC Instrument</th><th>Moving Iron (MI) Instrument</th></tr></thead>
                 <tbody>
@@ -3684,7 +3870,7 @@
             <h3>2. Two-Way Control of Lamp (Staircase / Bedroom Wiring)</h3>
             <p>Allows turning one lamp ON or OFF independently from <strong>two separate locations</strong> (e.g., bottom and top of stairs) using two SPDT (two-way) switches <strong>S₁</strong> and <strong>S₂</strong>.</p>
             <div class="note-callout"><strong>Connection Diagram:</strong> Live (Phase) → Switch S₁ Common (C₁). Terminals <code>1</code> and <code>2</code> of S₁ connect via two <em>strapper wires</em> to terminals <code>1</code> and <code>2</code> of S₂. Switch S₂ Common (C₂) → Lamp → Neutral (N).</div>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Position of S₁</th><th>Position of S₂</th><th>Lamp Status (Straight Strappers 1–1, 2–2)</th></tr></thead>
                 <tbody>
@@ -3708,7 +3894,7 @@
               </li>
               <li><strong>Switch S₃ (2-way):</strong> Terminals C, D (or 1, 2) receive F, H from S₂; Common goes to Lamp → Neutral.</li>
             </ul>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>S₁</th><th>S₂ (Intermediate)</th><th>S₃</th><th>Circuit Path</th><th>Lamp State</th></tr></thead>
                 <tbody>
@@ -3733,7 +3919,7 @@
                 <div class="note-callout"><strong>Live (L)</strong> → S₁ Common (2-Way Switch: throws 1, 2) ──► <strong>Intermediate Switch S₂ (4-terminal E, F, G, H)</strong> ──► S₃ Common (2-Way Switch: throws 1, 2) → <strong>Lamp</strong> → <strong>Neutral (N)</strong>.<br/><em>S₂ Mode 0 (Straight):</em> E–F & G–H. &nbsp;|&nbsp; <em>S₂ Mode 1 (Cross):</em> E–H & G–F.</div>
                 <h4>2. Explanation & 8-Row Truth Table</h4>
                 <p>Two outer SPDT switches (S₁, S₃) and one central 4-terminal Intermediate switch (S₂) allow toggling the lamp from any of the three locations. Flipping S₂ swaps strapper routing between straight and cross connections.</p>
-                <div class="table-wrap"><table class="nhce-table">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;"><table class="nhce-table">
                   <thead><tr><th>S₁</th><th>S₂ (Mode)</th><th>S₃</th><th>Lamp Status</th></tr></thead>
                   <tbody>
                     <tr><td>A</td><td>Straight</td><td>C</td><td><strong>ON</strong></td></tr>
@@ -3852,7 +4038,7 @@
             </ul>
 
             <h3>4. Types of DC Generators (Comparison)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Type</th><th>Field Winding Connection</th><th>Current & Voltage Equations</th></tr></thead>
                 <tbody>
@@ -3903,7 +4089,7 @@
               tags: ["2025-26 · 10M", "25ESC132"],
               question: "Explain the difference between shunt, series, and compound wound DC generators.",
               answerHtml: `
-                <div class="table-wrap"><table class="nhce-table">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;"><table class="nhce-table">
                   <thead><tr><th>Feature</th><th>DC Shunt Generator</th><th>DC Series Generator</th><th>DC Compound Generator</th></tr></thead>
                   <tbody>
                     <tr><td><strong>Field Connection</strong></td><td>Parallel with armature</td><td>In series with armature & load</td><td>Has BOTH Shunt & Series coils (Long or Short shunt)</td></tr>
@@ -4033,7 +4219,7 @@
             <p>Since <code>Z, P, A</code> are fixed constants: <code>T_a ∝ Φ × I_a</code> (Shunt motor: <code>T_a ∝ I_a</code>; Series motor: <code>T_a ∝ I_a²</code>).</p>
 
             <h3>4. Types & Applications of DC Motors</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>DC Motor Type</th><th>Torque/Speed Nature</th><th>Applications (PDF)</th></tr></thead>
                 <tbody>
@@ -4155,7 +4341,7 @@
             </ul>
 
             <h3>3. Types by Core Construction (Core vs Shell)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Feature</th><th>Core-Type Transformer</th><th>Shell-Type Transformer</th></tr></thead>
                 <tbody>
@@ -4625,7 +4811,7 @@
               <li><strong>Thermal Trip (Bimetallic Strip — for Overloads):</strong> Sustained moderate overcurrent heats a bonded two-metal bimetallic strip; unequal thermal expansion bends it to unlatch the spring trip mechanism after a time delay.</li>
               <li><strong>Magnetic Trip (Solenoid Plunger — for Short Circuits):</strong> Sudden huge fault current energizes a solenoid coil instantaneously, pulling its iron plunger to trip contacts within <strong>milliseconds</strong>, extinguishing the arc inside arc-chute plates.</li>
             </ul>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Parameter</th><th>Electric Fuse (Kit-Kat / HRC)</th><th>MCB (Miniature Circuit Breaker)</th></tr></thead>
                 <tbody>
@@ -4776,7 +4962,7 @@
               <li><strong>Watering & Conductor:</strong> 12.7 mm GI pipe carries copper/GI earth strip bolted cleanly to plate; separate 19 mm GI pipe + CI funnel feeds water down to keep soil moist.</li>
             </ul>
 
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Parameter</th><th>Pipe Earthing</th><th>Plate Earthing</th></tr></thead>
                 <tbody>
@@ -5603,10 +5789,12 @@
 
       function sizeCanvasHiDPI(canvas, targetHeight = 300) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : 0;
         const rect = canvas.getBoundingClientRect();
-        const w = Math.max(300, Math.round(rect.width));
+        const measured = Math.round(rect.width) || parentW || 300;
+        const w = Math.max(240, measured);
         const h = targetHeight;
-        canvas.style.height = h + "px";
+        canvas.style.aspectRatio = `${w} / ${h}`;
         if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
           canvas.width = w * dpr;
           canvas.height = h * dpr;
@@ -6344,7 +6532,7 @@
           const lampOn = !tripped && (s1 === s2);
 
           const yTop = 85, yBot = 165, yMid = 125;
-          const xLive = 36, xMcb = 110, xS1 = Math.max(190, w * 0.34), xS2 = Math.max(290, w * 0.58), xLamp = Math.min(w - 60, w * 0.84);
+          const xLive = 24, xMcb = Math.round(w * 0.21), xS1 = Math.round(w * 0.43), xS2 = Math.round(w * 0.65), xLamp = Math.round(w * 0.87);
 
           // Live feed & MCB
           ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 3;
@@ -6443,22 +6631,25 @@
             { label: "Air Conditioner (1.5kW)", val: kwhAc, color: "#F59E0B" }
           ];
           const maxVal = Math.max(50, kwhFans, kwhLeds, kwhAc);
-          const barLeft = 175, maxBarW = Math.max(90, w - 255);
+          const narrow = w < 440;
+          const barLeft = narrow ? 18 : 175;
+          const maxBarW = Math.max(90, w - barLeft - 78);
 
-          ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 13px sans-serif";
-          ctx.fillText("30-Day Monthly Energy Consumption Breakdown (kWh / Units)", 18, 30);
+          ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 12px sans-serif";
+          ctx.fillText("30-Day Monthly Energy Breakdown (kWh)", 16, 28);
 
           bars.forEach((b, idx) => {
-            const y = 66 + idx * 58;
-            ctx.fillStyle = "#CBD5E1"; ctx.font = "bold 12px sans-serif";
-            ctx.fillText(b.label, 18, y + 18);
+            const y = 58 + idx * 62;
+            ctx.fillStyle = "#CBD5E1"; ctx.font = "bold 11px sans-serif";
+            ctx.fillText(b.label, 16, narrow ? y + 10 : y + 18);
+            const by = narrow ? y + 16 : y;
             ctx.fillStyle = "#1E293B";
-            ctx.fillRect(barLeft, y, maxBarW, 26);
+            ctx.fillRect(barLeft, by, maxBarW, 22);
             const bw = (b.val / maxVal) * maxBarW;
             ctx.fillStyle = b.color;
-            ctx.fillRect(barLeft, y, bw, 26);
-            ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 12px monospace";
-            ctx.fillText(`${b.val.toFixed(1)} kWh`, barLeft + bw + 8, y + 18);
+            ctx.fillRect(barLeft, by, bw, 22);
+            ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 11px monospace";
+            ctx.fillText(`${b.val.toFixed(1)} kWh`, barLeft + bw + 6, by + 15);
           });
 
           renderReadout([
@@ -6658,26 +6849,29 @@
           const safe = !faultActive || (rEarth <= 5 && iBodyMa < 30);
 
           // Appliance box
-          const bx = w * 0.28, by = 60, bw = 135, bh = 100;
+          const bx = Math.round(w * 0.08), by = 60, bw = Math.min(130, Math.round(w * 0.36)), bh = 100;
           ctx.fillStyle = faultActive ? "#2B141D" : "#161F33";
           ctx.strokeStyle = faultActive ? "#EF4444" : "#38BDF8"; ctx.lineWidth = 2.5;
           ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
-          ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 12px sans-serif";
-          ctx.fillText("Metal Appliance", bx + 16, by + 26);
-          ctx.fillText(faultActive ? `Chassis: ${vTouch.toFixed(0)} V` : "Chassis: 0 V", bx + 18, by + 50);
+          ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 11px sans-serif";
+          ctx.fillText("Metal Appliance", bx + 10, by + 26);
+          ctx.fillText(faultActive ? `Chassis: ${vTouch.toFixed(0)} V` : "Chassis: 0 V", bx + 10, by + 50);
 
           // Earth pit wire down
           ctx.strokeStyle = "#10B981"; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(bx + 35, by + bh); ctx.lineTo(bx + 35, 222); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx + bw * 0.3, by + bh); ctx.lineTo(bx + bw * 0.3, 222); ctx.stroke();
           ctx.fillStyle = "#10B981"; ctx.font = "bold 11px monospace";
-          ctx.fillText(`Earth Pit (${rEarth} Ω): ${iEarthA.toFixed(1)} A`, bx - 25, 240);
+          ctx.fillText(`Earth (${rEarth}Ω): ${iEarthA.toFixed(1)}A`, bx, 240);
 
           // Human touch path
+          const hx = Math.round(w * 0.72);
           ctx.strokeStyle = iBodyMa >= 30 ? "#EF4444" : "#94A3B8"; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(bx + bw, by + 50); ctx.lineTo(w * 0.72, by + 50); ctx.lineTo(w * 0.72, 222); ctx.stroke();
-          ctx.fillStyle = iBodyMa >= 30 ? "#EF4444" : "#F1F5F9"; ctx.font = "bold 12px monospace";
-          ctx.fillText(`Human Body (${rBody} Ω)`, w * 0.72 - 55, by + 34);
-          ctx.fillText(`I_body = ${iBodyMa.toFixed(1)} mA`, w * 0.72 - 48, 240);
+          ctx.beginPath(); ctx.moveTo(bx + bw, by + 50); ctx.lineTo(hx, by + 50); ctx.lineTo(hx, 222); ctx.stroke();
+          ctx.fillStyle = iBodyMa >= 30 ? "#EF4444" : "#F1F5F9"; ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(`Body (${rBody}Ω)`, hx, by + 34);
+          ctx.fillText(`I = ${iBodyMa.toFixed(1)} mA`, hx, 240);
+          ctx.textAlign = "left";
 
           ctx.fillStyle = safe ? "#10B981" : "#EF4444"; ctx.font = "bold 13px sans-serif";
           ctx.fillText(safe ? "SAFE (< 5 Ω Pit & < 30 mA Touch)" : "SHOCK HAZARD! Lower R_earth < 5 Ω!", 20, 32);

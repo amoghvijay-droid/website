@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25EDM18 — Environment and Disaster Management · NHCE</title>
+  <meta name="description" content="New Horizon College of Engineering (NHCE) 25EDM18 Environment and Disaster Management (1 Credit, 50 CIE / 50 SEE, 2 Exam Hours): Modules 1–5 study notes, 25EDM18/24EDM18 PYQ MCQ quiz, and quick reference tables." />
+  <style>
+    /* =========================================================================
+       1. THEME & COLOR CUSTOM PROPERTIES (NoteSim Dark-Slate Palette)
+       ========================================================================= */
+    :root {
+      --bg-page: #0B1120;
+      --bg-nav: #0F172A;
+      --bg-card: #161F33;
+      --bg-elevated: #1E293B;
+      --border-subtle: #2A364F;
+      --text-primary: #F1F5F9;
+      --text-muted: #94A3B8;
+
+      --accent-blue: #3B82F6;
+      --accent-blue-hover: #2563EB;
+      --accent-blue-tint: rgba(59, 130, 246, 0.15);
+
+      --accent-emerald: #10B981;
+      --accent-emerald-tint: rgba(16, 185, 129, 0.15);
+
+      --accent-amber: #F59E0B;
+      --accent-amber-tint: rgba(245, 158, 11, 0.15);
+
+      --danger-bg: #1F131A;
+      --danger-border: #4C1D24;
+      --danger-accent: #EF4444;
+      --danger-rose: #F43F5E;
+      --danger-tint: rgba(239, 68, 68, 0.15);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.35);
+      --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.55);
+    }
+
+    /* =========================================================================
+       2. BASE & ZERO-OVERFLOW MOBILE RESET
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-blue);
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .note-body code, .quiz-q-title code, .quiz-opt-btn code, .quiz-feedback code, .table-wrap code {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #93C5FD;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      word-break: break-word;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER & COLLAPSIBLE NAVIGATION
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-nav);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .back-home-link {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-home-link:hover {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-emerald) 0%, #059669 100%);
+      color: #042016;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+    }
+
+    .brand-titles {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .course-badge {
+      background-color: var(--accent-blue-tint);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+    }
+
+    .marks-badge {
+      background-color: var(--accent-amber-tint);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .collapsible-nav {
+      border-top: 1px solid var(--border-subtle);
+      background-color: rgba(11, 17, 32, 0.78);
+      width: 100%;
+    }
+
+    .collapsible-nav-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .nav-pill-link {
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill-link:hover {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+      color: #93C5FD;
+    }
+
+    .nav-pill-link.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 780px) {
+      .nav-toggle-btn {
+        display: inline-flex;
+      }
+      .collapsible-nav {
+        display: none;
+      }
+      .collapsible-nav.open {
+        display: block;
+      }
+      .collapsible-nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER & HERO BANNER
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 12px 52px;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .app-container {
+        padding: 18px 16px 56px;
+      }
+    }
+
+    .dash-hero {
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .dash-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #161F33 60%, #1E293B 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dash-banner h1 {
+      margin: 0 0 5px;
+      font-size: 1.24rem;
+      line-height: 1.28;
+      color: var(--text-primary);
+    }
+
+    .dash-banner p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .dash-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .stat-chip {
+      background-color: var(--accent-blue-tint);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD;
+      padding: 5px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stat-chip.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #FBBF24;
+    }
+
+    .stat-chip.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #34D399;
+    }
+
+    /* =========================================================================
+       5. PRIMARY SECTION TABS (WRAP CLEANLY ON 360px–430px)
+       ========================================================================= */
+    .main-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .main-tab-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1 1 auto;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 720px) {
+      .main-tab-btn {
+        flex: 0 0 auto;
+      }
+    }
+
+    .main-tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      background-color: var(--accent-blue-tint);
+    }
+
+    .main-tab-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       6. MODULE NOTES (COLLAPSIBLE MODULE TABS + ACCORDIONS)
+       ========================================================================= */
+    .notes-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      max-width: 100%;
+    }
+
+    .notes-toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mod-tabs-toggle-btn {
+      display: none;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .mod-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .mod-tabs-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .mod-pills-row.collapsible-mods {
+        display: none;
+      }
+      .mod-pills-row.collapsible-mods.open {
+        display: flex;
+      }
+    }
+
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .action-btn {
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 100%;
+    }
+
+    .accordion-card {
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-elevated);
+      border: none;
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: #253349;
+    }
+
+    .acc-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .acc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.blue {
+      background-color: var(--accent-blue-tint);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #60A5FA;
+    }
+
+    .badge.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .badge.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #FBBF24;
+    }
+
+    .badge.rose {
+      background-color: var(--danger-tint);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #FCA5A5;
+    }
+
+    .acc-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.32;
+    }
+
+    .acc-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .acc-chevron {
+      font-size: 1rem;
+      color: #60A5FA;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-card.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 15px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 100%;
+    }
+
+    .accordion-card.open .accordion-body {
+      display: block;
+    }
+
+    .note-block {
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .note-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-block h3 {
+      margin: 0 0 9px;
+      font-size: 1rem;
+      color: #60A5FA;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 4px;
+    }
+
+    .note-body p {
+      margin: 0 0 9px;
+      font-size: 0.94rem;
+    }
+
+    .note-body ul, .note-body ol {
+      margin: 0 0 11px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .note-body li {
+      margin-bottom: 5px;
+    }
+
+    .formula-pill {
+      display: block;
+      margin: 9px 0;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .note-callout {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger-rose);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout strong.trap-head {
+      color: var(--danger-rose);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Horizontally Scrollable Tables on Small Screens */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table.nhce-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    table.nhce-table th {
+      background-color: var(--bg-elevated);
+      color: #93C5FD;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.nhce-table td {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.nhce-table tbody tr:nth-child(even) {
+      background-color: rgba(30, 41, 59, 0.5);
+    }
+
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sw-yellow { background: rgba(250, 204, 21, 0.16); color: #FDE047; border-color: rgba(250, 204, 21, 0.45); }
+    .sw-red { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.45); }
+    .sw-white { background: rgba(241, 245, 249, 0.15); color: #F8FAFC; border-color: rgba(241, 245, 249, 0.45); }
+    .sw-blue { background: rgba(59, 130, 246, 0.18); color: #93C5FD; border-color: rgba(59, 130, 246, 0.45); }
+    .sw-black { background: rgba(100, 116, 139, 0.25); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.45); }
+
+    /* =========================================================================
+       7. PYQ MCQ QUIZ
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      max-width: 100%;
+    }
+
+    .quiz-score-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-score {
+      font-weight: 800;
+      color: #60A5FA;
+      font-size: 0.96rem;
+    }
+
+    .quiz-best {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #34D399;
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .quiz-select {
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quiz-retry-btn {
+      min-height: 42px;
+      padding: 7px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .quiz-retry-btn:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .quiz-q-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+
+    .quiz-q-meta {
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.91rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: var(--accent-emerald-tint);
+      border-color: var(--accent-emerald);
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-accent);
+      color: #FCA5A5;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .quiz-feedback.bad {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FCA5A5;
+    }
+
+    /* =========================================================================
+       8. QUICK REFERENCE TABLES SECTION
+       ========================================================================= */
+    .ref-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+
+    .ref-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      color: #60A5FA;
+    }
+
+    .ref-card p.ref-desc {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       9. FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-nav);
+      color: var(--text-muted);
+      padding: 16px 14px;
+      font-size: 0.82rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY HEADER & COLLAPSIBLE NAVIGATION
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a class="back-home-link" href="index.html">← Back to Home</a>
+        <span class="brand-crest" aria-hidden="true">EDM</span>
+        <div class="brand-titles">
+          <span class="course-badge">25EDM18</span>
+          <span class="brand-name">Environment &amp; Disaster Management</span>
+          <span class="marks-badge">50 CIE / 50 SEE · 1 Credit · 2 Hrs</span>
+        </div>
+      </div>
+
+      <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-controls="collapsibleNav">
+        ☰ Menu
+      </button>
+    </div>
+
+    <nav class="collapsible-nav" id="collapsibleNav" aria-label="Course Sections and Subject Hubs">
+      <div class="collapsible-nav-inner">
+        <div class="nav-group">
+          <span class="nav-label">Sections:</span>
+          <button type="button" class="nav-pill-link active" data-jump-section="notes">Module Notes</button>
+          <button type="button" class="nav-pill-link" data-jump-section="quiz">PYQ MCQ Quiz</button>
+          <button type="button" class="nav-pill-link" data-jump-section="tables">Quick Ref Tables</button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">NHCE Hubs:</span>
+          <a class="nav-pill-link" href="index.html">Home</a>
+          <a class="nav-pill-link" href="caed.html">CAED</a>
+          <a class="nav-pill-link" href="ee_lab.html">EEE</a>
+          <a class="nav-pill-link" href="python_lab.html">Python</a>
+          <a class="nav-pill-link" href="ai_lab.html">AI</a>
+          <a class="nav-pill-link" href="eng_lab.html">English</a>
+          <a class="nav-pill-link active" href="edm_lab.html" aria-current="page">EDM</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       MAIN APP CONTAINER
+       ======================================================================= -->
+  <main class="app-container">
+    <!-- Hero Banner -->
+    <section class="dash-hero" aria-label="Course Overview">
+      <div class="dash-banner">
+        <div>
+          <h1>New Horizon College of Engineering — 25EDM18: Environment and Disaster Management</h1>
+          <p>1 Credit · 50 CIE / 50 SEE · 2 Exam Hours · Modules 1–5 Complete Notes, 25EDM18 &amp; 24EDM18 PYQ Quiz, and Quick Reference Tables</p>
+        </div>
+        <div class="dash-stats">
+          <span class="stat-chip">5 Modules</span>
+          <span class="stat-chip emerald">40 PYQ MCQs (25EDM18 &amp; 24EDM18)</span>
+          <span class="stat-chip amber">Noise, BMW &amp; Acts Tables</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary 3 Tabs -->
+    <div class="main-tabs-bar" role="tablist" aria-label="EDM Study Hub Sections">
+      <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="notes">
+        <span class="tab-num">1</span> Module Notes (M1–M5)
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+        <span class="tab-num">2</span> PYQ Practice Quiz (25/24EDM18)
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="tables">
+        <span class="tab-num">3</span> Quick Reference Tables
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 1 — MODULE NOTES (COLLAPSIBLE TABS + ACCORDIONS)
+         ===================================================================== -->
+    <section id="tab-notes" role="tabpanel" aria-label="Module Notes">
+      <div class="notes-toolbar">
+        <div class="notes-toolbar-top">
+          <button type="button" class="mod-tabs-toggle-btn" id="modTabsToggleBtn" aria-expanded="false">
+            ▾ Filter Modules (All)
+          </button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
+            <button type="button" class="action-btn" id="expandAllBtn">Expand All</button>
+            <button type="button" class="action-btn" id="collapseAllBtn">Collapse All</button>
+          </div>
+        </div>
+        <div class="mod-pills-row collapsible-mods" id="modFilterPills">
+          <button type="button" class="pill-btn active" data-mod-view="all">All Modules</button>
+          <button type="button" class="pill-btn" data-mod-view="m1">M1: Ecosystem &amp; Biodiversity</button>
+          <button type="button" class="pill-btn" data-mod-view="m2">M2: Energy &amp; Disasters</button>
+          <button type="button" class="pill-btn" data-mod-view="m3">M3: Pollution &amp; Waste</button>
+          <button type="button" class="pill-btn" data-mod-view="m4">M4: Global Concerns</button>
+          <button type="button" class="pill-btn" data-mod-view="m5">M5: Environmental Acts</button>
+        </div>
+      </div>
+
+      <div id="modulesAccordionMount" class="accordion-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 — INTERACTIVE PYQ MCQ QUIZ
+         ===================================================================== -->
+    <section id="tab-quiz" class="view-hidden" role="tabpanel" aria-label="PYQ Practice Quiz">
+      <div class="quiz-topbar">
+        <div class="quiz-score-group">
+          <span class="quiz-score" id="quizScoreText">Score: 0 / 40 (0 answered)</span>
+          <span class="quiz-best" id="quizBestText">Best: 0%</span>
+        </div>
+        <div class="quiz-controls">
+          <label class="sr-only" for="quizModFilter">Filter quiz module</label>
+          <select id="quizModFilter" class="quiz-select">
+            <option value="all" selected>All Modules (40 PYQ MCQs)</option>
+            <option value="m1">Module 1 Only (8 MCQs)</option>
+            <option value="m2">Module 2 Only (8 MCQs)</option>
+            <option value="m3">Module 3 Only (8 MCQs)</option>
+            <option value="m4">Module 4 Only (8 MCQs)</option>
+            <option value="m5">Module 5 Only (8 MCQs)</option>
+          </select>
+          <button type="button" class="quiz-retry-btn" id="retryQuizBtn">↻ Retry Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizMount"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — QUICK REFERENCE TABLES (HORIZONTALLY SCROLLABLE)
+         ===================================================================== -->
+    <section id="tab-tables" class="view-hidden" role="tabpanel" aria-label="Quick Reference Tables">
+      <article class="ref-card">
+        <h2>1. Noise Pollution (Regulation and Control) Rules, 2000 — Ambient dB(A) Limits</h2>
+        <p class="ref-desc">Day Time: 6:00 AM to 10:00 PM · Night Time: 10:00 PM to 6:00 AM · Silence Zone extends 100 m around hospitals, schools, and courts.</p>
+        <div class="table-wrap">
+          <table class="nhce-table">
+            <thead>
+              <tr><th>Area Code</th><th>Category of Area / Zone</th><th>Day Limit dB(A) Leq</th><th>Night Limit dB(A) Leq</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>(A)</strong></td><td>Industrial Area</td><td><strong>75 dB(A)</strong></td><td><strong>70 dB(A)</strong></td></tr>
+              <tr><td><strong>(B)</strong></td><td>Commercial Area</td><td><strong>65 dB(A)</strong></td><td><strong>55 dB(A)</strong></td></tr>
+              <tr><td><strong>(C)</strong></td><td>Residential Area</td><td><strong>55 dB(A)</strong></td><td><strong>45 dB(A)</strong></td></tr>
+              <tr><td><strong>(D)</strong></td><td>Silence Zone</td><td><strong>50 dB(A)</strong></td><td><strong>40 dB(A)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ref-card">
+        <h2>2. Biomedical Waste (BMW) Color-Coded Segregation &amp; Treatment</h2>
+        <p class="ref-desc">Segregate at point of generation to prevent infection, toxic dioxins, and needle-stick injuries.</p>
+        <div class="table-wrap">
+          <table class="nhce-table">
+            <thead>
+              <tr><th>Color Bin / Bag</th><th>Waste Category (7 Core Types Covered)</th><th>Treatment &amp; Disposal Method</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="swatch-pill sw-yellow">Yellow</span></td>
+                <td>Human/animal anatomical waste, soiled dressings/cotton, expired/discarded medicines, chemical liquid/solid waste, microbiology/biotech lab cultures.</td>
+                <td>Incineration or deep burial (with chemical/autoclave pre-treatment for cultures).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-pill sw-red">Red</span></td>
+                <td>Contaminated recyclable plastics: IV tubing, catheters, syringes (without needles), urine bags, gloves, vacutainers.</td>
+                <td>Autoclaving / Microwaving / Hydroclaving → shredding → authorized recycling.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-pill sw-white">White (Puncture-Proof)</span></td>
+                <td>Waste sharps including needles, scalpels, blades, syringes with fixed needles.</td>
+                <td>Autoclaving or dry heat sterilization → shredding / encapsulation in sharps pit.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-pill sw-blue">Blue</span></td>
+                <td>Broken/discarded glassware, medicine vials, ampoules, metallic body implants.</td>
+                <td>Disinfection (sodium hypochlorite / autoclaving / microwaving) → recycling.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-pill sw-black">Black (General / Cytotoxic)</span></td>
+                <td>Non-infectious general municipal waste (paper, food wrappers) or legacy cytotoxic/incineration ash stream per institutional schedule.</td>
+                <td>Secured landfill / municipal solid waste facility.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="ref-card">
+        <h2>3. Environmental Acts &amp; Global Protocols Timeline</h2>
+        <p class="ref-desc">High-yield statutory years, authorities, and international treaties tested in 25EDM18 &amp; 24EDM18.</p>
+        <div class="table-wrap">
+          <table class="nhce-table">
+            <thead>
+              <tr><th>Year</th><th>Act / Rule / Protocol</th><th>Key Provisions &amp; Exam Fact</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1927</strong></td><td>Indian Forest Act</td><td>Classifies forests into <strong>Reserved</strong>, <strong>Protected</strong>, and <strong>Village Forests</strong>; regulates transit of forest produce.</td></tr>
+              <tr><td><strong>1972</strong></td><td>Wildlife (Protection) Act</td><td>Protects wild animals/plants under Schedules I–IV &amp; VI; 2002 Amendment added Conservation &amp; Community Reserves.</td></tr>
+              <tr><td><strong>1974</strong></td><td>Water (Prevention &amp; Control of Pollution) Act</td><td>Established <strong>CPCB</strong> and <strong>SPCBs</strong>; empowers effluent standards &amp; closure/penalties.</td></tr>
+              <tr><td><strong>1980</strong></td><td>Forest (Conservation) Act</td><td>Restricts de-reservation of forests and non-forest diversion without Central Govt approval.</td></tr>
+              <tr><td><strong>1981</strong></td><td>Air (Prevention &amp; Control of Pollution) Act</td><td>Controls air pollutants via CPCB/SPCB; 1987 amendment brought <strong>noise</strong> under air pollution.</td></tr>
+              <tr><td><strong>1986</strong></td><td>Environment (Protection) Act (EPA)</td><td>Umbrella legislation enacted post-Bhopal (1984); empowers EIA, hazardous waste &amp; coastal/noise rules.</td></tr>
+              <tr><td><strong>1987</strong></td><td>Montreal Protocol</td><td>Global phase-out of Ozone Depleting Substances (CFCs, halons); effective 1989.</td></tr>
+              <tr><td><strong>1991</strong></td><td>Eco Mark Scheme (BIS)</td><td>Eco-labeling of consumer products in India using the <strong>Matka (earthen pot)</strong> logo.</td></tr>
+              <tr><td><strong>1997 / 2005</strong></td><td>Kyoto Protocol</td><td>Legally binding GHG reduction targets for developed (Annex I) nations (adopted 1997, effective 2005).</td></tr>
+              <tr><td><strong>2000</strong></td><td>Noise Pollution Rules</td><td>Ambient dB(A) day/night standards (75/70 down to 50/40) and loudspeaker restrictions (10 PM–6 AM).</td></tr>
+              <tr><td><strong>2015</strong></td><td>Paris Agreement</td><td>Limit global warming well below <code>2°C</code> (pursue <code>1.5°C</code>) via Nationally Determined Contributions (NDCs).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>NHCE · 25EDM18 — Environment and Disaster Management</strong> (1 Credit · 50 CIE / 50 SEE · 2 Exam Hours)
+      </div>
+      <div class="footer-links">
+        <a href="index.html">← Back to Home</a>
+        <a href="caed.html">CAED</a>
+        <a href="ee_lab.html">EEE</a>
+        <a href="python_lab.html">Python</a>
+        <a href="ai_lab.html">AI</a>
+        <a href="eng_lab.html">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       EMBEDDED VANILLA JAVASCRIPT
+       ======================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------------
+         1. MODULE NOTES DATA (MODULES 1–5)
+         --------------------------------------------------------------------- */
+      const MODULES = [
+        {
+          id: "m1",
+          code: "Module 1",
+          title: "Module 1 – Ecosystem and Biodiversity",
+          subtitle: "Tansley (1935), Forest/Desert/Wetland/Marine/River/Lake ecosystems, biodiversity values & threats, case studies, and conservation.",
+          badges: [
+            { text: "Module 1", cls: "blue" },
+            { text: "Ecosystems", cls: "emerald" },
+            { text: "Biodiversity", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "1.1 Ecosystem Definition & Major Ecosystem Types",
+              html: `
+                <p><strong>Definition:</strong> The term <em>Ecosystem</em> was coined by <strong>A.G. Tansley (1935)</strong> as an integrated functional unit formed by the interaction of <strong>biotic</strong> (producers, consumers, decomposers) and <strong>abiotic</strong> (light, temperature, water, soil, minerals) components.</p>
+                <ul>
+                  <li><strong>Forest Ecosystem:</strong> High-biodiversity terrestrial system (Tropical Rain, Temperate, Boreal/Coniferous) acting as major carbon sinks, watershed regulators, and soil stabilizers.</li>
+                  <li><strong>Desert Ecosystem:</strong> Low rainfall (&lt;250 mm/yr) with xerophytic adaptations (deep roots, waxy cuticles). <strong>Hot Deserts</strong> (Thar, Sahara — high daytime heat, extreme diurnal range) vs. <strong>Cold Deserts</strong> (Ladakh, Gobi — freezing winters, snow precipitation).</li>
+                  <li><strong>Wetland Ecosystems:</strong> Transitional ecotones saturated with water ("kidneys of the landscape"):
+                    <ul>
+                      <li><strong>Swamps:</strong> Dominated by woody trees and shrubs (e.g., mangrove swamps).</li>
+                      <li><strong>Marshes:</strong> Dominated by herbaceous/grassy reeds and cattails.</li>
+                      <li><strong>Bogs:</strong> Acidic, peat-accumulating wetlands fed mainly by rainwater (mosses like <em>Sphagnum</em>).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Marine / Oceanic Zones:</strong> <strong>Coastal (Neritic/Intertidal)</strong> shallow nutrient-rich zone; <strong>Euphotic (Photic)</strong> sunlit surface (&lt;200 m, photosynthesis); <strong>Bathyal</strong> twilight zone (200–2000 m); <strong>Abyssal</strong> dark cold deep sea (&gt;2000 m, bioluminescent/chemosynthetic life).</li>
+                  <li><strong>Freshwater — Lentic vs. Lotic:</strong> <strong>Lentic</strong> = standing water (lakes, ponds, reservoirs); <strong>Lotic</strong> = flowing water (rivers, streams, springs).</li>
+                </ul>
+              `
+            },
+            {
+              heading: "1.2 Lake Ecosystems: Zones, Thermal Stratification & Trophic Types",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Lake Feature</th><th>Sub-divisions</th><th>Key Ecological Characteristics</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Horizontal / Depth Zones</strong></td>
+                        <td>Littoral · Limnetic · Profundal · Benthic</td>
+                        <td><strong>Littoral:</strong> shallow shore with rooted plants; <strong>Limnetic:</strong> open sunlit water with plankton; <strong>Profundal:</strong> deep aphotic zone below light compensation; <strong>Benthic:</strong> bottom sediment layer (decomposers).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Thermal Stratification</strong></td>
+                        <td>Epilimnion · Thermocline · Hypolimnion</td>
+                        <td><strong>Epilimnion:</strong> warm, well-mixed surface layer; <strong>Thermocline (Metalimnion):</strong> sharp temperature-drop barrier; <strong>Hypolimnion:</strong> cold, dense, low-oxygen bottom layer.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Trophic Lake Types</strong></td>
+                        <td>Oligotrophic · Eutrophic · Dystrophic</td>
+                        <td><strong>Oligotrophic:</strong> nutrient-poor, clear, high dissolved O₂; <strong>Eutrophic:</strong> nutrient-rich (N/P), algal blooms, low O₂ at bottom; <strong>Dystrophic:</strong> brown/acidic humus-rich water (bog lakes).</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "1.3 Biodiversity: Levels, 6 Values, Threats, Case Studies & Conservation",
+              html: `
+                <ul>
+                  <li><strong>3 Levels of Biodiversity:</strong> (1) <strong>Genetic Diversity</strong> (variation within a species, e.g., rice varieties), (2) <strong>Species Diversity</strong> (variety of species in a region), (3) <strong>Ecosystem Diversity</strong> (variety of habitats/ecological processes).</li>
+                  <li><strong>6 Values of Biodiversity:</strong>
+                    <strong>Consumptive Use</strong> (direct harvest like fuelwood, food), <strong>Productive Use</strong> (marketable products like timber, pharmaceuticals), <strong>Social</strong> (cultural/sacred groves), <strong>Ethical</strong> (intrinsic right of all species to exist), <strong>Aesthetic</strong> (ecotourism, natural beauty), and <strong>Option Value</strong> (future undiscovered medicinal/economic potential).</li>
+                  <li><strong>Major Threats:</strong> Habitat loss &amp; fragmentation, <strong>Exotic/Invasive weeds</strong> (<em>Lantana camara, Eichhornia crassipes, Parthenium</em>), Poaching/illegal trade, and Man-wildlife conflicts.</li>
+                  <li><strong>Endangered vs. Endemic Species:</strong> <strong>Endangered</strong> = facing high risk of extinction (e.g., Tiger, Great Indian Bustard); <strong>Endemic</strong> = restricted exclusively to one geographic region (e.g., Lion-tailed Macaque in Western Ghats).</li>
+                  <li><strong>Case Studies:</strong>
+                    <ul>
+                      <li><strong>Kailadevi Wildlife Sanctuary (Rajasthan):</strong> Community-led forest protection via <em>Kulhadi Bandh Panchayats</em> curbing illegal felling and grazing.</li>
+                      <li><strong>Kokkare Bellur (Mandya, Karnataka):</strong> Village community protecting nesting <strong>Painted Storks</strong> and <strong>Spot-billed Pelicans</strong> on tamarind/banyan trees as sacred cultural heritage.</li>
+                    </ul>
+                  </li>
+                  <li><strong>In-situ vs. Ex-situ Conservation:</strong> <strong>In-situ</strong> = conserving species in natural habitats (National Parks, Wildlife Sanctuaries, Biosphere Reserves); <strong>Ex-situ</strong> = conserving outside natural habitats (Zoos, Botanical Gardens, Seed/Gene Banks, Cryopreservation).</li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m2",
+          code: "Module 2",
+          title: "Module 2 – Advances in Energy Systems & Disaster Management",
+          subtitle: "Renewable/non-conventional energy (Hydrogen SMR, Solar, OTEC, Tidal, Wind) and major disasters including GLOFs & Volcanoes.",
+          badges: [
+            { text: "Module 2", cls: "blue" },
+            { text: "Energy Systems", cls: "emerald" },
+            { text: "Disasters", cls: "rose" }
+          ],
+          blocks: [
+            {
+              heading: "2.1 Energy Classification & Advanced Energy Systems",
+              html: `
+                <p><strong>Conventional vs. Non-Conventional &amp; Renewable vs. Non-Renewable:</strong> Conventional sources (coal, oil, natural gas, large hydro) are historically established and mostly non-renewable; non-conventional sources (solar, wind, tidal, OTEC, hydrogen) are mostly clean and renewable.</p>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Energy System</th><th>Working Principle / Key Tech</th><th>Advantages &amp; Limitations</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Hydrogen Energy (SMR)</strong></td>
+                        <td><strong>Steam Methane Reforming:</strong><br/><code>CH₄ + H₂O → CO + 3H₂</code> (700–1000°C, Ni catalyst)<br/><code>CO + H₂O → CO₂ + H₂</code> (Water-Gas Shift)</td>
+                        <td>High energy density (120 MJ/kg), zero tailpipe CO₂ in fuel cells; <em>Disadv:</em> SMR emits CO₂ (grey H₂), storage/flammability challenges.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Solar Collectors</strong></td>
+                        <td><strong>Flat Plate Collector:</strong> absorber plate + glass cover for low-temp heating (&lt;100°C).<br/><strong>Parabolic Collector:</strong> curved mirror focuses sunlight onto focal tube (high temp 150–400°C+).</td>
+                        <td>Abundant, zero fuel cost; <em>Disadv:</em> intermittent, parabolic systems require solar tracking &amp; direct beam radiation.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>OTEC (Ocean Thermal)</strong></td>
+                        <td>Uses temperature difference (<strong>≥ 20°C</strong>) between warm surface seawater (~25–30°C) and cold deep seawater (~4–7°C at 1000 m) to vaporize NH₃/working fluid in a Rankine turbine.</td>
+                        <td>Continuous 24×7 baseload power; <em>Disadv:</em> very low thermal efficiency (<strong>1–3%</strong>), high capital &amp; piping cost.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Tidal Energy</strong></td>
+                        <td><strong>Tidal Barrage</strong> traps high-tide seawater in a basin; released through <strong>reversible bulb turbines</strong> during ebb/flood tides.</td>
+                        <td>Highly predictable astronomical cycles; <em>Disadv:</em> limited coastal sites, estuarine siltation &amp; ecological disruption.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Wind Energy</strong></td>
+                        <td><strong>HAWT</strong> (Horizontal Axis — 3-blade propeller, high efficiency, needs yaw mechanism) vs. <strong>VAWT</strong> (Vertical Axis — Darrieus/Savonius, omnidirectional, lower tip speed).</td>
+                        <td>Clean, scalable; <em>Disadv:</em> wind intermittency, noise, bird/bat collision risk.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "2.2 Natural & Climate Disasters, Case Studies & Adaptation",
+              html: `
+                <ul>
+                  <li><strong>Floods:</strong> Riverine, flash, and urban floods from intense monsoons, encroachment on floodplains, and clogged drainage; mitigated via levees, flood-zoning, and wetlands.</li>
+                  <li><strong>Earthquakes (Gujarat / Bhuj 2001):</strong> Sudden seismic slip along fault lines (M<sub>w</sub> 7.7 in Kachchh on 26 Jan 2001); mitigated through BIS IS 1893 seismic-resistant building codes and retrofitting.</li>
+                  <li><strong>Cyclones:</strong> Intense low-pressure rotating storms over warm tropical oceans (&gt;26.5°C) causing storm surges and high winds; managed via Doppler radar early warning, cyclone shelters, and coastal shelterbelts.</li>
+                  <li><strong>Landslides:</strong> Downslope mass movement of rock/debris triggered by heavy rain, road cutting, deforestation, and earthquakes; mitigated by retaining walls, slope drainage, and bio-engineering.</li>
+                  <li><strong>Droughts:</strong> Meteorological, hydrological, and agricultural water deficits; countered by drip irrigation, watershed development, and drought-tolerant crops.</li>
+                  <li><strong>Glacial Lake Outburst Floods (GLOFs):</strong> Sudden catastrophic release of meltwater when moraine/ice dams fail due to glacial retreat, avalanches, or earthquakes (major Himalayan hazard, e.g., Sikkim 2023).</li>
+                  <li><strong>Volcanoes &amp; Plate Tectonics:</strong> Occur at divergent boundaries, convergent subduction zones, and hotspots. Three main cones: <strong>Shield</strong> (broad, gentle slope, fluid basaltic lava), <strong>Stratovolcano / Composite</strong> (steep alternating ash &amp; lava layers, explosive), and <strong>Cinder Cone</strong> (small steep cone of pyroclastic cinders).</li>
+                  <li><strong>Sea-Level Rise (SLR):</strong> Driven by thermal expansion + glacier/ice-sheet melt; causes coastal erosion, saltwater intrusion into aquifers, and storm-surge amplification. <strong>Adaptation:</strong> seawalls, mangrove/coral restoration, elevated infrastructure, and managed coastal retreat.</li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m3",
+          code: "Module 3",
+          title: "Module 3 – Environmental Pollution & Waste Management",
+          subtitle: "Water, Air/Auto & Soil pollution case studies, Biomedical waste color-coding, Solid/Hazardous waste, and Sewage sludge treatment.",
+          badges: [
+            { text: "Module 3", cls: "blue" },
+            { text: "Pollution Case Studies", cls: "amber" },
+            { text: "BMW & Sludge", cls: "emerald" }
+          ],
+          blocks: [
+            {
+              heading: "3.1 Water, Air (Automobile) & Soil Pollution + Landmark Case Studies",
+              html: `
+                <ul>
+                  <li><strong>Water Pollution:</strong> Domestic sewage (high BOD/pathogens), industrial effluents, agricultural N/P runoff (eutrophication).
+                    <ul>
+                      <li><strong>Minamata Disease (Japan, 1956):</strong> Bioaccumulation of methylmercury (CH₃Hg⁺) discharged by Chisso chemical factory into seafood → severe neurological damage.</li>
+                      <li><strong>Ganges River / Namami Gange:</strong> Industrial tannery/pulp effluents + untreated municipal sewage; addressed via STPs, ghat cleaning, and riverfront interception.</li>
+                      <li><strong>Citarum River (Indonesia):</strong> Severely polluted by textile dyes, heavy metals, and plastics; undergoing multi-year dredging and effluent enforcement.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Air &amp; Automobile Pollution:</strong> Vehicle exhaust releases <code>CO</code>, <code>NOₓ</code>, unburnt hydrocarbons (<code>HC</code>), <code>SO₂</code>, and Particulate Matter (<code>PM₂.₅ / PM₁₀</code>). Controlled via <strong>3-way catalytic converters</strong>, BS-VI low-sulfur fuels, EVs, ESPs, and baghouse filters.
+                    <ul>
+                      <li><strong>London Great Smog (1952):</strong> Coal smoke (SO₂ + soot) trapped by winter temperature inversion causing ~4,000–12,000 deaths → led to UK Clean Air Act 1956.</li>
+                      <li><strong>Delhi GRAP (Graded Response Action Plan):</strong> Emergency tiered air-quality protocol (Stages I–IV) banning coal/DG sets, construction dust, and older diesel trucks as AQI worsens.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Soil Pollution &amp; Case Studies:</strong> Pesticides, heavy metals, leachate, and nuclear/chemical spills.
+                    <ul>
+                      <li><strong>Love Canal (USA, 1978):</strong> Residential neighborhood built over buried Hooker Chemical toxic waste dump → birth defects &amp; Superfund Act (CERCLA).</li>
+                      <li><strong>Netherlands (Lekkerkerk, 1980):</strong> Housing estate contaminated by buried industrial solvent drums → large-scale soil excavation and remediation policy.</li>
+                      <li><strong>Harrisburg (Three Mile Island, USA, 1979):</strong> Partial nuclear reactor meltdown raising radiation &amp; soil/water safety standards worldwide.</li>
+                    </ul>
+                  </li>
+                </ul>
+              `
+            },
+            {
+              heading: "3.2 Waste Management: Biomedical, Solid, Hazardous & Sludge Treatment",
+              html: `
+                <p><strong>Biomedical Waste (7 Core Types &amp; Segregation):</strong> Infectious, pathological/anatomical, sharps, pharmaceutical, chemical, cytotoxic, and pressurized/radioactive clinical waste — segregated into <strong>Yellow</strong> (anatomical/soiled/chemical → incineration), <strong>Red</strong> (recyclable infected plastics → autoclaving/microwaving + shredding), <strong>White</strong> (sharps → sterilization + sharps pit), <strong>Blue</strong> (glassware/implants → disinfection + recycling), and <strong>Black</strong> (general non-infectious waste).</p>
+                <ul>
+                  <li><strong>Solid Waste Management (MSW):</strong> Source segregation (wet/dry), 3Rs (Reduce, Reuse, Recycle), aerobic composting / biomethanation, waste-to-energy incineration, and engineered sanitary landfills with leachate liners.</li>
+                  <li><strong>Hazardous Waste Characteristics:</strong> Identified by <strong>Toxicity</strong>, <strong>Ignitability</strong>, <strong>Corrosivity</strong>, <strong>Reactivity</strong>, and <strong>Radioactivity</strong>; requires TSDF (Treatment, Storage, and Disposal Facilities) and secure double-lined landfills.</li>
+                  <li><strong>Industrial Sludge vs. Municipal Sewage Sludge Treatment:</strong>
+                    <ul>
+                      <li><strong>Industrial Sludge:</strong> Often contains heavy metals/toxic organics; requires chemical stabilization, dewatering (filter press/centrifuge), and hazardous landfilling or co-processing.</li>
+                      <li><strong>Municipal Sewage Treatment (3 Stages):</strong>
+                        <strong>Primary</strong> (physical: bar screens, grit chamber, primary sedimentation), <strong>Secondary</strong> (biological: activated sludge process / trickling filters removing dissolved BOD), and <strong>Tertiary</strong> (advanced: sand/activated carbon filtration, nutrient removal, chlorination/UV disinfection).</li>
+                    </ul>
+                  </li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m4",
+          code: "Module 4",
+          title: "Module 4 – Global Environmental Concerns",
+          subtitle: "Groundwater MAR, Climate Change, Acid Rain, Ozone Depletion, Fluoride & Radon in water, Tehri Dam R&R, and Toxicology (Bhopal 1984).",
+          badges: [
+            { text: "Module 4", cls: "blue" },
+            { text: "Climate / Acid / Ozone", cls: "emerald" },
+            { text: "Water & Toxicology", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "4.1 Groundwater Depletion, Artificial Recharge & Climate Change",
+              html: `
+                <ul>
+                  <li><strong>Groundwater Depletion &amp; Artificial Recharging:</strong> Over-extraction lowers water tables and causes land subsidence/salinity. Restored via <strong>Rooftop Rainwater Harvesting</strong>, recharge wells/pits, percolation tanks, check dams, and <strong>Managed Aquifer Recharge (MAR)</strong>.</li>
+                  <li><strong>Climate Change &amp; Kyoto Protocol:</strong> Greenhouse gases (<code>CO₂, CH₄, N₂O, CFCs</code>) trap outgoing IR radiation. The <strong>Kyoto Protocol (1997, effective 2005)</strong> set binding emission-reduction targets for developed nations using CDM, Joint Implementation, and Emissions Trading.</li>
+                  <li><strong>7 Global Climate Case Studies:</strong>
+                    <strong>Arctic</strong> (sea-ice albedo feedback &amp; permafrost methane thaw), <strong>Great Barrier Reef</strong> (mass coral bleaching from ocean warming/acidification), <strong>Bangladesh</strong> (delta cyclones, flooding &amp; salinity intrusion), <strong>California</strong> (multi-year megadroughts &amp; wildfires), <strong>Sub-Saharan Africa</strong> (erratic rainfall &amp; desertification), <strong>Maldives</strong> (existential low-lying island submergence), <strong>Amazon Rainforest</strong> (deforestation + drought pushing carbon sink toward tipping point).</li>
+                </ul>
+              `
+            },
+            {
+              heading: "4.2 Acid Rain & Ozone Layer Depletion",
+              html: `
+                <ul>
+                  <li><strong>Acid Rain (pH &lt; 5.6):</strong> Normal rain is slightly acidic (~5.6 due to dissolved CO₂). Burning fossil fuels emits <code>SO₂</code> and <code>NOₓ</code>, which oxidize to sulfuric (<code>H₂SO₄</code>) and nitric (<code>HNO₃</code>) acids:
+                    <code class="formula-pill">SO₂ + ½O₂ + H₂O → H₂SO₄   |   2NO₂ + H₂O → HNO₃ + HNO₂</code>
+                    Limestone/soil <strong>CaCO₃ buffering</strong> neutralizes acid (<code>CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂</code>), though marble monuments ("stone leprosy") corrode. <strong>Case Studies:</strong> <em>Black Triangle</em> (Germany–Poland–Czechia coal belt), <em>Adirondacks</em> (New York acidified lakes), <em>Sudbury</em> (Ontario nickel smelters).</li>
+                  <li><strong>Ozone Depletion:</strong> Stratospheric O₃ absorbs harmful UV-B/UV-C radiation. Created naturally via the <strong>Chapman Cycle</strong> (<code>O₂ + hν → 2O</code>; <code>O + O₂ → O₃</code>). <strong>CFCs</strong> release chlorine radicals (<code>Cl•</code>) in polar stratospheric clouds, catalytically destroying thousands of O₃ molecules:
+                    <code class="formula-pill">Cl• + O₃ → ClO• + O₂   |   ClO• + O → Cl• + O₂</code>
+                    Measured in <strong>Dobson Units (DU)</strong> (ozone hole &lt; 220 DU). Controlled by the <strong>Montreal Protocol (1987)</strong> phasing out CFCs and halons.</li>
+                </ul>
+              `
+            },
+            {
+              heading: "4.3 Fluoride, Radon, Tehri Dam R&R & Environmental Toxicology",
+              html: `
+                <ul>
+                  <li><strong>Fluoride in Drinking Water:</strong> BIS IS 10500 desirable limit is <strong>1.0 ppm (mg/L)</strong> (max permissible 1.5 ppm). Excess causes <strong>Dental Fluorosis</strong> (mottled/stained enamel at &gt;1.5 ppm) and <strong>Skeletal Fluorosis</strong> (stiff joints/deformed bones at &gt;3–10 ppm). Removed via <strong>Nalgonda technique</strong> (alum + lime), activated alumina, or Reverse Osmosis (RO).</li>
+                  <li><strong>Radon in Drinking Water:</strong> Naturally occurring radioactive gas (from uranium decay in granite aquifers); EPA proposed limit <strong>300 pCi/L</strong> (WHO guidance <strong>100 Bq/L</strong>). Increases lung (inhaled during showering) and stomach cancer risk. Removed by <strong>Aeration</strong> and <strong>Granular Activated Carbon (GAC)</strong>.</li>
+                  <li><strong>Resettlement &amp; Rehabilitation (Tehri Dam):</strong> Large hydro/irrigation projects displace local communities; Tehri Dam (Uttarakhand) highlighted challenges of fair compensation, land-for-land rehabilitation, and cultural preservation.</li>
+                  <li><strong>Environmental Toxicology &amp; Bhopal 1984:</strong>
+                    <ul>
+                      <li><strong>Dose-Response &amp; LD₅₀:</strong> Toxicity rises with dose; <strong>Acute</strong> (rapid harm from single high exposure) vs. <strong>Chronic</strong> (long-term cumulative harm from low doses).</li>
+                      <li><strong>Bioaccumulation vs. Biomagnification:</strong> Bioaccumulation = buildup in one organism over time; Biomagnification = increasing concentration up food-chain trophic levels (e.g., DDT, mercury).</li>
+                      <li><strong>Bhopal Gas Tragedy (Dec 2–3, 1984):</strong> Leakage of ~40 tonnes of <strong>Methyl Isocyanate (MIC, CH₃NCO)</strong> at Union Carbide India Ltd. → deadliest industrial chemical disaster, catalyzing India's EPA 1986.</li>
+                    </ul>
+                  </li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m5",
+          code: "Module 5",
+          title: "Module 5 – Environmental Acts & Standards",
+          subtitle: "Indian Forest Act 1927, Forest Conservation Act 1980, Wildlife Act 1972, Water 1974, Air 1981, EPA 1986, Noise Rules 2000 & Eco Mark.",
+          badges: [
+            { text: "Module 5", cls: "blue" },
+            { text: "Indian Acts", cls: "emerald" },
+            { text: "Noise & Eco Mark", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "5.1 Core Indian Environmental & Forest Legislation",
+              html: `
+                <ul>
+                  <li><strong>Indian Forest Act, 1927:</strong> Consolidates laws on forest transit and timber duty; classifies forests into three categories: <strong>Reserved Forests</strong> (strictest protection, activities prohibited unless permitted), <strong>Protected Forests</strong> (limited local rights unless restricted), and <strong>Village Forests</strong> (assigned to village communities).</li>
+                  <li><strong>Forest (Conservation) Act, 1980:</strong> Enacted to check rapid deforestation; prohibits State Governments from de-reserving Reserved Forests or diverting forest land for non-forest purposes without prior Central Government approval.</li>
+                  <li><strong>Wildlife (Protection) Act, 1972:</strong> Provides statutory protection to wild animals, birds, and plants across <strong>Schedules I–IV</strong> (animals, with highest penalties in Schedule I &amp; II) and <strong>Schedule VI</strong> (protected/cultivated rare plants). The <strong>2002 Amendment</strong> strengthened penalties and introduced <strong>Conservation Reserves</strong> and <strong>Community Reserves</strong> alongside National Parks &amp; Sanctuaries.</li>
+                  <li><strong>Water (Prevention &amp; Control of Pollution) Act, 1974:</strong> Created <strong>CPCB</strong> (Central Pollution Control Board) and <strong>SPCBs</strong> (State PCBs) to set effluent standards, inspect plants, grant Consent to Establish/Operate, and impose fines/imprisonment or power/water cutoff.</li>
+                  <li><strong>Air (Prevention &amp; Control of Pollution) Act, 1981:</strong> Empowers CPCB/SPCBs to declare Air Pollution Control Areas, regulate industrial/vehicular emissions, and (via the 1987 Amendment) treat excessive <strong>noise</strong> as an air pollutant.</li>
+                  <li><strong>Environment (Protection) Act (EPA), 1986:</strong> Enacted under Article 253 post-Bhopal Gas Tragedy as an <strong>umbrella Act</strong> empowering the Central Government to coordinate agencies, set national standards, mandate <strong>EIA</strong> (Environmental Impact Assessment), and notify rules for Hazardous Waste, BMW, Coastal Regulation Zone (CRZ), and Noise.</li>
+                </ul>
+              `
+            },
+            {
+              heading: "5.2 Noise Pollution Rules 2000 & Eco Mark Scheme (BIS 1991)",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Zone</th><th>Daytime Limit (6 AM – 10 PM)</th><th>Nighttime Limit (10 PM – 6 AM)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Industrial</strong></td><td>75 dB(A)</td><td>70 dB(A)</td></tr>
+                      <tr><td><strong>Commercial</strong></td><td>65 dB(A)</td><td>55 dB(A)</td></tr>
+                      <tr><td><strong>Residential</strong></td><td>55 dB(A)</td><td>45 dB(A)</td></tr>
+                      <tr><td><strong>Silence Zone</strong> (100 m around hospitals/schools/courts)</td><td>50 dB(A)</td><td>40 dB(A)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>Eco Mark Scheme (1991):</strong> Launched by the Ministry of Environment &amp; Forests and administered by the <strong>Bureau of Indian Standards (BIS)</strong> to label environmentally friendly household/consumer products (soaps, paper, paints, batteries, packaging). Its emblem is an <strong>earthen pot (Matka)</strong> symbolizing renewable earth-friendly production.</p>
+              `
+            }
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         2. 40 PYQ MCQS (25EDM18 & 24EDM18 — 8 PER MODULE)
+         --------------------------------------------------------------------- */
+      const MCQ_BANK = [
+        // Module 1 (8 MCQs)
+        { mod: "m1", q: "Who coined the term 'Ecosystem' in 1935?", opts: ["A.G. Tansley", "Ernst Haeckel", "Charles Elton", "Eugene Odum"], ans: 0, exp: "Arthur George Tansley introduced the term 'Ecosystem' in 1935 to describe biotic-abiotic interaction." },
+        { mod: "m1", q: "When is World Environment Day celebrated globally every year?", opts: ["June 5", "April 22", "September 16", "March 22"], ans: 0, exp: "World Environment Day is observed annually on June 5 (established at the 1972 Stockholm Conference)." },
+        { mod: "m1", q: "In freshwater ecology, 'Lotic' and 'Lentic' ecosystems refer respectively to:", opts: ["Flowing water (rivers) and standing water (lakes/ponds)", "Standing water (lakes) and marine oceans", "Deep benthic mud and sunlit surface", "Acidic bogs and saline estuaries"], ans: 0, exp: "Lotic = flowing water (rivers/streams); Lentic = still/standing water (lakes/ponds)." },
+        { mod: "m1", q: "In a thermally stratified lake, which middle layer exhibits a rapid drop in temperature separating warm epilimnion from cold hypolimnion?", opts: ["Thermocline (Metalimnion)", "Littoral zone", "Benthic zone", "Profundal floor"], ans: 0, exp: "The thermocline/metalimnion acts as a sharp thermal gradient between epilimnion and hypolimnion." },
+        { mod: "m1", q: "A nutrient-rich lake experiencing heavy algal blooms and low bottom dissolved oxygen is classified as:", opts: ["Eutrophic", "Oligotrophic", "Dystrophic", "Abyssal"], ans: 0, exp: "Eutrophic lakes are nutrient-enriched and productive, often suffering oxygen depletion at depth." },
+        { mod: "m1", q: "Which marine oceanic zone receives sufficient sunlight for photosynthesis (down to ~200 m)?", opts: ["Euphotic zone", "Bathyal zone", "Abyssal zone", "Benthic trench"], ans: 0, exp: "The euphotic (photic) zone is the sunlit upper ocean layer supporting phytoplankton photosynthesis." },
+        { mod: "m1", q: "The village of Kokkare Bellur in Karnataka is a famous conservation case study for protecting:", opts: ["Painted Storks and Spot-billed Pelicans", "One-horned Rhinoceros", "Snow Leopards", "Olive Ridley Turtles"], ans: 0, exp: "Villagers in Kokkare Bellur protect nesting Painted Storks and Pelicans on village trees." },
+        { mod: "m1", q: "Conserving endangered species in seed banks, zoos, and botanical gardens outside their natural habitat is called:", opts: ["Ex-situ conservation", "In-situ conservation", "Biosphere zoning", "Ecological succession"], ans: 0, exp: "Ex-situ conservation protects organisms outside their natural habitats (zoos, seed/gene banks)." },
+
+        // Module 2 (8 MCQs)
+        { mod: "m2", q: "What minimum temperature difference between warm surface water and cold deep water is required for OTEC power generation?", opts: ["20°C (with ~1–3% overall thermal efficiency)", "5°C (with ~45% thermal efficiency)", "80°C (with ~60% efficiency)", "2°C (with ~25% efficiency)"], ans: 0, exp: "OTEC requires at least a 20°C differential across ~1000 m depth, yielding 1–3% net thermal efficiency." },
+        { mod: "m2", q: "In Steam Methane Reforming (SMR), methane reacts with steam over a catalyst primarily to produce:", opts: ["Hydrogen (H₂) and Carbon Monoxide / CO₂", "Methanol and Nitrogen", "Liquid Oxygen and Ozone", "Sulfuric Acid"], ans: 0, exp: "SMR reacts CH₄ + H₂O → CO + 3H₂, followed by water-gas shift CO + H₂O → CO₂ + H₂." },
+        { mod: "m2", q: "Which solar collector focuses direct sunlight using curved mirrors to achieve high temperatures for power/steam generation?", opts: ["Parabolic concentrating collector", "Flat plate collector", "Solar pond only", "Passive Trombe wall"], ans: 0, exp: "Parabolic collectors concentrate solar radiation onto a focal line/point, unlike flat plate collectors (<100°C)." },
+        { mod: "m2", q: "Which tidal power setup traps high-tide seawater behind a dam and runs reversible turbines as the tide ebbs?", opts: ["Tidal Barrage", "OTEC closed cycle", "Savonius VAWT", "Geothermal dry steam"], ans: 0, exp: "A tidal barrage stores water at high tide and generates electricity via reversible bulb turbines." },
+        { mod: "m2", q: "How does a Vertical Axis Wind Turbine (VAWT) differ from a Horizontal Axis Wind Turbine (HAWT)?", opts: ["VAWT accepts wind from any direction without a yaw mechanism", "VAWT always requires a 100 m tower yaw motor", "HAWT cannot generate AC power", "VAWT has higher Carnot efficiency than OTEC"], ans: 0, exp: "VAWTs (Savonius/Darrieus) are omnidirectional and need no yaw tracking, though HAWTs have higher efficiency." },
+        { mod: "m2", q: "What does GLOF stand for in Himalayan disaster management?", opts: ["Glacial Lake Outburst Flood", "Global Landslide Observation Forecast", "Geothermal Lava Overflow Flow", "Ground Level Ozone Formation"], ans: 0, exp: "GLOFs occur when moraine or ice dams holding glacial meltwater lakes suddenly breach." },
+        { mod: "m2", q: "The devastating 26 January 2001 earthquake in India (Mw 7.7) struck which region?", opts: ["Bhuj / Kachchh, Gujarat", "Latur, Maharashtra", "Chamoli, Uttarakhand", "Koyna, Maharashtra"], ans: 0, exp: "The 2001 Gujarat (Bhuj) earthquake highlighted the critical need for IS 1893 seismic building codes." },
+        { mod: "m2", q: "Broad, gently sloping volcanoes formed by low-viscosity basaltic lava flows are called:", opts: ["Shield volcanoes", "Cinder cones", "Stratovolcanoes", "Caldera ash domes"], ans: 0, exp: "Shield volcanoes have wide bases and gentle slopes from fluid basaltic lava (e.g., Mauna Loa)." },
+
+        // Module 3 (8 MCQs)
+        { mod: "m3", q: "Minamata Disease (Japan, 1956) was caused by industrial discharge and bioaccumulation of:", opts: ["Methylmercury (Mercury)", "Cadmium", "Arsenic", "Lead tetraethyl"], ans: 0, exp: "Chisso Corporation discharged mercury that converted to toxic methylmercury in seafood." },
+        { mod: "m3", q: "What triggered the deadly London Great Smog of December 1952?", opts: ["Coal-burning SO₂/soot trapped under a winter temperature inversion", "Nuclear reactor leak", "Methyl isocyanate tank rupture", "Volcanic ash cloud"], ans: 0, exp: "Dense coal smoke combined with fog and a stagnant inversion layer, leading to the 1956 Clean Air Act." },
+        { mod: "m3", q: "According to Biomedical Waste (BMW) color-coding rules, soiled bandages, anatomical waste, and lab cultures go into which bag?", opts: ["Yellow", "Red", "White (puncture-proof)", "Blue"], ans: 0, exp: "Yellow bags hold anatomical, soiled infectious, expired medicine, and chemical/microbiology waste for incineration." },
+        { mod: "m3", q: "Contaminated recyclable plastic items (IV tubes, catheters, syringes without needles) belong in which BMW bin?", opts: ["Red", "Yellow", "Black", "White"], ans: 0, exp: "Red bins collect infected recyclable plastics for autoclaving/microwaving and shredding." },
+        { mod: "m3", q: "Waste sharps such as needles, scalpels, and blades must be segregated into:", opts: ["White (translucent puncture-proof container)", "Yellow plastic bag", "Black municipal bin", "Blue cardboard box"], ans: 0, exp: "Puncture-proof white containers prevent needle-stick injuries before autoclaving and sharps-pit disposal." },
+        { mod: "m3", q: "In municipal sewage treatment, biological breakdown of dissolved organic BOD via activated sludge occurs during:", opts: ["Secondary treatment", "Primary screening", "Tertiary chlorination only", "Grit chamber settling"], ans: 0, exp: "Primary is physical settling; Secondary uses aerobic microbes (activated sludge/trickling filters); Tertiary polishes/disinfects." },
+        { mod: "m3", q: "Which set lists the five defining properties of Hazardous Waste?", opts: ["Toxicity, Ignitability, Corrosivity, Reactivity, Radioactivity", "Color, Odor, Turbidity, pH, Hardness", "BOD, COD, TDS, TSS, DO", "Lentic, Lotic, Photic, Bathyal, Abyssal"], ans: 0, exp: "Hazardous wastes exhibit toxicity, ignitability, corrosivity, reactivity, or radioactivity." },
+        { mod: "m3", q: "Which 1978 U.S. toxic chemical dump disaster under a residential neighborhood led to the Superfund cleanup law?", opts: ["Love Canal (Niagara Falls, NY)", "Minamata Bay", "Bhopal", "Chernobyl"], ans: 0, exp: "Buried chemical drums leaked into Love Canal basements and yards, prompting CERCLA (Superfund)." },
+
+        // Module 4 (8 MCQs)
+        { mod: "m4", q: "Rainwater is classified as 'Acid Rain' when its pH drops below:", opts: ["5.6", "7.0", "8.2", "6.8"], ans: 0, exp: "Unpolluted rain has pH ~5.6 from atmospheric CO₂; SO₂ and NOₓ push acid rain below pH 5.6." },
+        { mod: "m4", q: "Which chemical caused the 1984 Bhopal Gas Tragedy at Union Carbide India Ltd.?", opts: ["Methyl Isocyanate (MIC)", "Chlorofluorocarbon-12", "Hydrogen Sulfide", "Methylmercury"], ans: 0, exp: "On Dec 2–3, 1984, ~40 tonnes of Methyl Isocyanate (CH₃NCO) leaked in Bhopal." },
+        { mod: "m4", q: "Which international treaty successfully phased out Ozone Depleting Substances such as CFCs and halons?", opts: ["Montreal Protocol (1987)", "Kyoto Protocol (1997)", "Stockholm Convention on POPs", "Basel Convention"], ans: 0, exp: "The 1987 Montreal Protocol mandated global phase-out of CFCs, protecting the stratospheric ozone layer." },
+        { mod: "m4", q: "What unit measures total column stratospheric ozone thickness (with < 220 DU indicating an ozone hole)?", opts: ["Dobson Unit (DU)", "Decibel dB(A)", "Becquerel (Bq)", "Parts per billion (ppb) only"], ans: 0, exp: "Atmospheric ozone column density is expressed in Dobson Units (DU)." },
+        { mod: "m4", q: "Under BIS IS 10500, what is the desirable limit for Fluoride in drinking water before dental/skeletal fluorosis risk rises?", opts: ["1.0 ppm (max permissible 1.5 ppm)", "10.0 ppm", "50.0 ppm", "0.01 ppm"], ans: 0, exp: "Desirable fluoride is 1.0 mg/L (ppm); >1.5 ppm causes dental fluorosis and higher levels cause skeletal fluorosis." },
+        { mod: "m4", q: "Which two treatment methods effectively remove dissolved Radon gas from drinking water?", opts: ["Aeration and Granular Activated Carbon (GAC)", "Fluoridation and Chlorination", "Limestone buffering only", "Primary grit screening"], ans: 0, exp: "Aeration strips volatile radon gas and GAC adsorbs it from domestic water supplies." },
+        { mod: "m4", q: "Which protocol set legally binding greenhouse gas reduction targets for developed nations (adopted 1997, in force 2005)?", opts: ["Kyoto Protocol", "Montreal Protocol", "Ramsar Convention", "CITES"], ans: 0, exp: "The Kyoto Protocol established binding GHG targets for Annex I countries; Paris Agreement (2015) uses NDCs." },
+        { mod: "m4", q: "What does ISO 14000 series standardize for organizations?", opts: ["Environmental Management Systems (EMS)", "Seismic structural steel grades", "Biomedical sharps packaging", "Phonetic IPA symbols"], ans: 0, exp: "ISO 14000 (notably ISO 14001) provides the international standard for Environmental Management Systems and EIA alignment." },
+
+        // Module 5 (8 MCQs)
+        { mod: "m5", q: "In which year was the Wildlife (Protection) Act enacted in India?", opts: ["1972", "1927", "1986", "1974"], ans: 0, exp: "The Wildlife (Protection) Act was enacted in 1972 (amended in 2002 to add Conservation & Community Reserves)." },
+        { mod: "m5", q: "Which three forest categories are defined under the Indian Forest Act, 1927?", opts: ["Reserved, Protected, and Village Forests", "National, State, and Private Parks", "Euphotic, Bathyal, and Abyssal", "Primary, Secondary, and Tertiary"], ans: 0, exp: "The Indian Forest Act 1927 classifies forests as Reserved, Protected, and Village Forests." },
+        { mod: "m5", q: "Which 1986 Act serves as India's 'umbrella' environmental law enacted after the Bhopal Gas Tragedy?", opts: ["Environment (Protection) Act, 1986", "Water Act, 1974", "Forest Conservation Act, 1980", "Indian Forest Act, 1927"], ans: 0, exp: "EPA 1986 empowers the Central Government to set standards, mandate EIA, and issue hazardous/noise rules." },
+        { mod: "m5", q: "Which Act established the Central Pollution Control Board (CPCB) and State Pollution Control Boards (SPCBs)?", opts: ["Water (Prevention & Control of Pollution) Act, 1974", "Indian Forest Act, 1927", "Wildlife Protection Act, 1972", "Noise Rules, 2000"], ans: 0, exp: "CPCB and SPCBs were first constituted under the Water Act of 1974." },
+        { mod: "m5", q: "Under the Noise Pollution Rules 2000, what are the Day / Night ambient limits for a Silence Zone?", opts: ["50 dB(A) Day / 40 dB(A) Night", "55 dB(A) Day / 45 dB(A) Night", "65 dB(A) Day / 55 dB(A) Night", "75 dB(A) Day / 70 dB(A) Night"], ans: 0, exp: "Silence zones (within 100 m of hospitals, schools, courts) are capped at 50 dB(A) day and 40 dB(A) night." },
+        { mod: "m5", q: "Under the Noise Pollution Rules 2000, what are the Day / Night limits for Residential and Industrial areas respectively?", opts: ["Residential: 55/45 dB(A); Industrial: 75/70 dB(A)", "Residential: 65/55 dB(A); Industrial: 85/80 dB(A)", "Residential: 50/40 dB(A); Industrial: 65/55 dB(A)", "Residential: 75/70 dB(A); Industrial: 55/45 dB(A)"], ans: 0, exp: "Industrial = 75/70, Commercial = 65/55, Residential = 55/45, Silence = 50/40 dB(A)." },
+        { mod: "m5", q: "India's Eco Mark scheme (1991), managed by BIS for eco-friendly consumer products, uses which emblem?", opts: ["Earthen pot (Matka)", "Banyan leaf", "Green lotus", "Blue water drop"], ans: 0, exp: "Eco Mark (BIS, 1991) uses an earthen pot (Matka) symbol representing minimal ecological footprint." },
+        { mod: "m5", q: "What is the primary purpose of the Forest (Conservation) Act, 1980?", opts: ["Restricting de-reservation and non-forest diversion of forest land without Central approval", "Setting ambient noise dB(A) limits", "Regulating biomedical waste incineration", "Defining Schedules I–VI for wild fauna"], ans: 0, exp: "The 1980 Act curbs deforestation by requiring Central Government permission before diverting forest land." }
+      ];
+
+      /* ---------------------------------------------------------------------
+         3. STATE & DOM REFERENCES
+         --------------------------------------------------------------------- */
+      const STORAGE_KEY = "nhce_edm_lab_quiz_best_v1";
+
+      const state = {
+        activeTab: "notes",
+        modFilter: "all",
+        openModules: new Set(["m1"]),
+        quizMod: "all",
+        quizQuestions: [],
+        quizAnswered: 0,
+        quizCorrect: 0,
+        quizBest: Number(localStorage.getItem(STORAGE_KEY) || 0)
+      };
+
+      const navToggleBtn = document.getElementById("navToggleBtn");
+      const collapsibleNav = document.getElementById("collapsibleNav");
+      const modTabsToggleBtn = document.getElementById("modTabsToggleBtn");
+      const modFilterPills = document.getElementById("modFilterPills");
+      const mainTabBtns = document.querySelectorAll(".main-tab-btn");
+      const tabPanels = {
+        notes: document.getElementById("tab-notes"),
+        quiz: document.getElementById("tab-quiz"),
+        tables: document.getElementById("tab-tables")
+      };
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ---------------------------------------------------------------------
+         4. COLLAPSIBLE NAVIGATION & TAB SWITCHING
+         --------------------------------------------------------------------- */
+      navToggleBtn.addEventListener("click", () => {
+        const isOpen = collapsibleNav.classList.toggle("open");
+        navToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      modTabsToggleBtn.addEventListener("click", () => {
+        const isOpen = modFilterPills.classList.toggle("open");
+        modTabsToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      function switchTab(tabName) {
+        if (!tabPanels[tabName]) return;
+        state.activeTab = tabName;
+        mainTabBtns.forEach((b) => {
+          const act = b.dataset.tab === tabName;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-selected", String(act));
+        });
+        document.querySelectorAll("[data-jump-section]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.jumpSection === tabName);
+        });
+        Object.keys(tabPanels).forEach((k) => {
+          tabPanels[k].classList.toggle("view-hidden", k !== tabName);
+        });
+        if (window.innerWidth <= 780) {
+          collapsibleNav.classList.remove("open");
+          navToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      mainTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-section]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.dataset.jumpSection);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         5. MODULE NOTES RENDERER (ACCORDIONS)
+         --------------------------------------------------------------------- */
+      const accMount = document.getElementById("modulesAccordionMount");
+
+      function renderNotes() {
+        const list = state.modFilter === "all"
+          ? MODULES
+          : MODULES.filter((m) => m.id === state.modFilter);
+
+        accMount.innerHTML = list.map((mod) => {
+          const isOpen = state.openModules.has(mod.id) || state.modFilter !== "all";
+          const badgesHtml = mod.badges.map((b) => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`).join("");
+          const blocksHtml = mod.blocks.map((blk) => `
+            <div class="note-block">
+              <h3>${escHtml(blk.heading)}</h3>
+              <div class="note-body">${blk.html}</div>
+            </div>
+          `).join("");
+
+          return `
+            <article class="accordion-card ${isOpen ? "open" : ""}" id="acc-${mod.id}">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" data-acc-id="${mod.id}">
+                <div class="acc-head-left">
+                  <div class="acc-badges">${badgesHtml}</div>
+                  <h2 class="acc-title">${escHtml(mod.title)}</h2>
+                  <p class="acc-sub">${escHtml(mod.subtitle)}</p>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="accordion-body">${blocksHtml}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      accMount.addEventListener("click", (e) => {
+        const trig = e.target.closest("[data-acc-id]");
+        if (!trig) return;
+        const id = trig.dataset.accId;
+        if (state.openModules.has(id)) state.openModules.delete(id);
+        else state.openModules.add(id);
+        const card = document.getElementById("acc-" + id);
+        if (card) {
+          const nowOpen = state.openModules.has(id);
+          card.classList.toggle("open", nowOpen);
+          trig.setAttribute("aria-expanded", String(nowOpen));
+        }
+      });
+
+      modFilterPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mod-view]");
+        if (!btn) return;
+        state.modFilter = btn.dataset.modView;
+        if (state.modFilter !== "all") state.openModules.add(state.modFilter);
+        modFilterPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        modTabsToggleBtn.textContent = "▾ Filter Modules (" + btn.textContent.trim() + ")";
+        modFilterPills.classList.remove("open");
+        modTabsToggleBtn.setAttribute("aria-expanded", "false");
+        renderNotes();
+      });
+
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        MODULES.forEach((m) => state.openModules.add(m.id));
+        renderNotes();
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        state.openModules.clear();
+        renderNotes();
+      });
+
+      /* ---------------------------------------------------------------------
+         6. INTERACTIVE PYQ MCQ QUIZ
+         --------------------------------------------------------------------- */
+      const quizMount = document.getElementById("quizMount");
+      const quizScoreText = document.getElementById("quizScoreText");
+      const quizBestText = document.getElementById("quizBestText");
+      const quizModFilter = document.getElementById("quizModFilter");
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateQuizStats() {
+        const total = state.quizQuestions.length;
+        const pct = total > 0 ? Math.round((state.quizCorrect / total) * 100) : 0;
+        quizScoreText.textContent = `Score: ${state.quizCorrect} / ${total} (${state.quizAnswered} answered)`;
+        if (state.quizAnswered === total && total > 0 && pct > state.quizBest) {
+          state.quizBest = pct;
+          try { localStorage.setItem(STORAGE_KEY, String(pct)); } catch (_) {}
+        }
+        quizBestText.textContent = `Best: ${state.quizBest}%`;
+      }
+
+      function buildQuiz() {
+        const pool = state.quizMod === "all"
+          ? MCQ_BANK
+          : MCQ_BANK.filter((item) => item.mod === state.quizMod);
+
+        state.quizQuestions = shuffle(pool).map((item) => {
+          const opts = shuffle(item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans })));
+          return {
+            mod: item.mod,
+            q: item.q,
+            opts,
+            exp: item.exp,
+            answered: false
+          };
+        });
+        state.quizAnswered = 0;
+        state.quizCorrect = 0;
+        updateQuizStats();
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const letters = ["A", "B", "C", "D"];
+        quizMount.innerHTML = state.quizQuestions.map((item, qIdx) => `
+          <div class="quiz-q-card" data-q-idx="${qIdx}">
+            <div class="quiz-q-meta">
+              <span class="badge blue">Q${qIdx + 1}</span>
+              <span class="badge">${escHtml(item.mod.toUpperCase())}</span>
+            </div>
+            <p class="quiz-q-title">${escHtml(item.q)}</p>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => `
+                <button type="button" class="quiz-opt-btn" data-q="${qIdx}" data-o="${oIdx}">
+                  <strong>${letters[oIdx]}.</strong>
+                  <span>${escHtml(opt.text)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback" id="qfb-${qIdx}"></div>
+          </div>
+        `).join("");
+      }
+
+      quizMount.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quiz-opt-btn");
+        if (!btn) return;
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        const item = state.quizQuestions[qIdx];
+        if (!item || item.answered) return;
+
+        item.answered = true;
+        state.quizAnswered += 1;
+        const chosen = item.opts[oIdx];
+        const card = quizMount.querySelector(`[data-q-idx="${qIdx}"]`);
+        card.querySelectorAll(".quiz-opt-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (item.opts[idx].isCorrect) b.classList.add("correct");
+          else if (idx === oIdx) b.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("qfb-" + qIdx);
+        if (chosen.isCorrect) {
+          state.quizCorrect += 1;
+          fb.className = "quiz-feedback visible ok";
+          fb.textContent = "✓ Correct — " + item.exp;
+        } else {
+          fb.className = "quiz-feedback visible bad";
+          fb.textContent = "✕ Incorrect — " + item.exp;
+        }
+        updateQuizStats();
+      });
+
+      quizModFilter.addEventListener("change", (e) => {
+        state.quizMod = e.target.value;
+        buildQuiz();
+      });
+
+      document.getElementById("retryQuizBtn").addEventListener("click", () => {
+        buildQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ---------------------------------------------------------------------
+         7. BOOT
+         --------------------------------------------------------------------- */
+      renderNotes();
+      buildQuiz();
+    })();
+  </script>
+</body>
+</html>

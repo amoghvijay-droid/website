@@ -52,6 +52,8 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -63,6 +65,12 @@
       font-size: 16px;
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    canvas, svg {
+      max-width: 100%;
     }
 
     button, input, select, textarea {
@@ -89,6 +97,8 @@
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.88em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     pre.code-block {
@@ -936,15 +946,21 @@
       flex-direction: column;
       gap: 18px;
       min-width: 0;
+      max-width: 100%;
     }
 
     .detail-sidebar {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .section-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -976,6 +992,8 @@
     .sec-pill {
       display: inline-flex;
       align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
       padding: 2px 9px;
       border-radius: var(--radius-pill);
       font-size: 0.77rem;
@@ -1006,6 +1024,16 @@
 
     .section-body {
       padding: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .theory-content, .pyq-answer, .pyq-trigger, .pyq-q-wrap {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .topic-hero-head {
@@ -1120,7 +1148,9 @@
 
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 12px 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -1156,7 +1186,7 @@
     /* Key Concept Cards */
     .syntax-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: 10px;
       margin: 12px 0;
     }
@@ -1231,7 +1261,7 @@
        ========================================================================= */
     .sim-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
       gap: 10px;
       margin-bottom: 12px;
       padding: 12px;
@@ -1319,6 +1349,7 @@
 
     .canvas-frame {
       width: 100%;
+      max-width: 100%;
       background-color: var(--bg-page);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -1328,13 +1359,14 @@
     canvas.sim-canvas {
       display: block;
       width: 100%;
+      max-width: 100%;
       height: 300px;
     }
 
     .sim-readout {
       margin-top: 10px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 8px;
     }
 
@@ -1363,7 +1395,15 @@
     /* =========================================================================
        9. SECTION C — RANDOMIZED QUIZ (Question + Option Fisher-Yates Shuffle)
        ========================================================================= */
+    #quizMount {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
     .quiz-topbar {
+      width: 100%;
+      max-width: 100%;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1374,6 +1414,8 @@
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .quiz-score {
@@ -1390,6 +1432,7 @@
 
     .quiz-shuffle-btn {
       min-height: 36px;
+      max-width: 100%;
       padding: 6px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--accent-blue);
@@ -1397,6 +1440,7 @@
       color: #FFFFFF;
       font-size: 0.83rem;
       font-weight: 700;
+      white-space: normal;
     }
 
     .quiz-shuffle-btn:hover {
@@ -1404,27 +1448,42 @@
     }
 
     .quiz-q-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 13px;
       margin-bottom: 12px;
       background-color: var(--bg-elevated);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .quiz-q-title {
+      width: 100%;
+      max-width: 100%;
       font-weight: 700;
       margin: 0 0 10px;
       font-size: 0.94rem;
       color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      white-space: normal;
     }
 
     .quiz-options {
+      width: 100%;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
     .quiz-opt-btn {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       text-align: left;
       min-height: 40px;
       padding: 8px 12px;
@@ -1436,7 +1495,22 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
       transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .quiz-opt-btn > strong {
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-btn > span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      white-space: normal;
     }
 
     .quiz-opt-btn:hover:not(:disabled) {
@@ -1875,6 +1949,133 @@
     .toast.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* =========================================================================
+       12B. MOBILE RESPONSIVE GUARDRAILS (<= 600px, e.g., 375px viewports)
+       ========================================================================= */
+    @media (max-width: 600px) {
+      :root {
+        --topbar-h: 56px;
+      }
+
+      .subject-nav-inner,
+      .topbar-inner {
+        padding-left: 10px;
+        padding-right: 10px;
+        gap: 8px;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .nav-btn {
+        padding: 5px 10px;
+        font-size: 0.79rem;
+        white-space: normal;
+      }
+
+      .app-container {
+        padding: 12px 10px 44px;
+      }
+
+      .dash-banner,
+      .progress-strip,
+      .module-card,
+      .module-hero-card,
+      .search-results-box {
+        padding: 14px 12px;
+      }
+
+      .dash-banner h1,
+      .module-hero-card h1,
+      .topic-hero-head h1 {
+        font-size: 1.15rem;
+      }
+
+      .detail-subnav {
+        position: static;
+        padding: 8px 0;
+        margin-bottom: 12px;
+      }
+
+      .section-header {
+        padding: 10px 12px;
+      }
+
+      .section-body,
+      .sidebar-body {
+        padding: 12px 11px;
+      }
+
+      .topic-num-col {
+        width: 44px;
+        padding: 8px 2px;
+      }
+
+      .topic-row-main {
+        padding: 10px 10px;
+      }
+
+      .topic-actions-col {
+        padding: 0 8px 0 2px;
+      }
+
+      .quiz-topbar,
+      .quiz-q-card {
+        padding: 10px;
+      }
+
+      .quiz-opt-btn {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+      }
+
+      .pyq-trigger,
+      .pyq-answer {
+        padding: 10px 11px;
+      }
+
+      .syntax-grid,
+      .sim-controls,
+      .sim-readout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sim-controls {
+        padding: 10px;
+      }
+
+      table.nhce-table {
+        min-width: 0;
+        font-size: 0.82rem;
+      }
+
+      table.nhce-table th,
+      table.nhce-table td {
+        padding: 6px 8px;
+      }
+
+      .detail-bottom-bar {
+        padding: 12px;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal-header,
+      .modal-body {
+        padding: 12px;
+      }
     }
 
     /* =========================================================================
@@ -6150,7 +6351,7 @@ Output: "The sun moves across the sky from east to west."</pre>
       function sizeCanvasHiDPI(canvas, targetHeight = 300) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = canvas.getBoundingClientRect();
-        const w = Math.max(300, Math.round(rect.width));
+        const w = Math.max(240, Math.round(rect.width));
         const h = targetHeight;
         canvas.style.height = h + "px";
         if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
@@ -6181,14 +6382,15 @@ Output: "The sun moves across the sky from east to west."</pre>
         ctx.lineWidth = 2;
         ctx.fillRect(x - bw / 2, y - bh / 2, bw, bh);
         ctx.strokeRect(x - bw / 2, y - bh / 2, bw, bh);
+        const maxTxt = Math.max(24, bw - 10);
         ctx.fillStyle = "#F1F5F9";
         ctx.font = "bold 11.5px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(title, x, y - (sub ? 4 : -4));
+        ctx.fillText(title, x, y - (sub ? 4 : -4), maxTxt);
         if (sub) {
           ctx.fillStyle = strokeCol || "#94A3B8";
           ctx.font = "10px monospace";
-          ctx.fillText(sub, x, y + 13);
+          ctx.fillText(sub, x, y + 13, maxTxt);
         }
         ctx.textAlign = "left";
       }
@@ -6408,39 +6610,39 @@ Output: "The sun moves across the sky from east to west."</pre>
           drawCanvasGrid(ctx, w, h);
           const p = presets[state.simState.pick];
           const funcCols = ["Reactive\nMachines", "Limited\nMemory", "Theory\nof Mind", "Self-\nAwareness"];
-          const colW = (w - 48) / 4;
+          const colW = (w - 28) / 4;
 
           ctx.fillStyle = "#94A3B8"; ctx.font = "bold 12px sans-serif";
-          ctx.fillText("Functionality Progression (Left = Basic -> Right = Consciousness)", 24, 30);
+          ctx.fillText("Functionality Progression (Basic -> Consciousness)", 14, 30, w - 28);
 
           funcCols.forEach((label, idx) => {
-            const x = 24 + idx * colW;
+            const x = 14 + idx * colW;
             const active = idx === p.func;
             ctx.fillStyle = active ? "rgba(16, 185, 129, 0.2)" : "#161F33";
             ctx.strokeStyle = active ? "#10B981" : "#2A364F";
             ctx.lineWidth = active ? 2.5 : 1.5;
-            ctx.fillRect(x + 4, 48, colW - 8, 125);
-            ctx.strokeRect(x + 4, 48, colW - 8, 125);
+            ctx.fillRect(x + 3, 48, colW - 6, 125);
+            ctx.strokeRect(x + 3, 48, colW - 6, 125);
 
             const lines = label.split("\n");
             ctx.fillStyle = active ? "#34D399" : "#F1F5F9";
-            ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
-            ctx.fillText(lines[0], x + colW / 2, 92);
-            ctx.fillText(lines[1], x + colW / 2, 110);
+            ctx.font = "bold 11.5px sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(lines[0], x + colW / 2, 92, colW - 12);
+            ctx.fillText(lines[1], x + colW / 2, 110, colW - 12);
             ctx.fillStyle = active ? "#FBBF24" : "#64748B";
-            ctx.font = "10px monospace";
-            ctx.fillText(idx <= 1 ? "EXISTS TODAY" : "RESEARCH/FUTURE", x + colW / 2, 152);
+            ctx.font = "9.5px monospace";
+            ctx.fillText(idx <= 1 ? "EXISTS" : "FUTURE", x + colW / 2, 152, colW - 12);
           });
 
           // Capability bar
           const isStrong = p.func >= 2;
           ctx.fillStyle = "#1E293B"; ctx.strokeStyle = "#3B82F6"; ctx.lineWidth = 2;
-          ctx.fillRect(24, 198, w - 48, 66); ctx.strokeRect(24, 198, w - 48, 66);
+          ctx.fillRect(14, 198, w - 28, 66); ctx.strokeRect(14, 198, w - 28, 66);
           ctx.fillStyle = "#60A5FA"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "left";
-          ctx.fillText(`Selected System: ${p.name}`, 38, 222);
+          ctx.fillText(`Selected System: ${p.name}`, 24, 222, w - 48);
           ctx.fillStyle = isStrong ? "#FBBF24" : "#34D399";
-          ctx.font = "12px monospace";
-          ctx.fillText(`Capability: ${p.cap} | Memory: ${p.mem}`, 38, 246);
+          ctx.font = "11.5px monospace";
+          ctx.fillText(`Capability: ${p.cap} | ${p.mem}`, 24, 246, w - 48);
 
           renderReadout([
             { k: "Capability Tier", v: p.cap },
@@ -6801,21 +7003,23 @@ Output: "The sun moves across the sky from east to west."</pre>
               few: { ex: 3, acc: 94, tokens: 128, note: "Few-Shot: 3 examples maximize format consistency & nuance." }
             }[state.simState.shots];
 
+            const bw = Math.min(130, (w - 44) / 4.3);
+            const gap = (w - 28 - bw * 4) / 3;
             for (let i = 0; i < 3; i++) {
               const present = i < info.ex;
-              drawNodeBox(ctx, 90 + i * 150, 74, 130, 52, `Example ${i + 1}`, present ? "In Context" : "Omitted", present ? "#10B981" : "#2A364F", present ? "rgba(16,185,129,0.18)" : "#0F172A");
+              drawNodeBox(ctx, 14 + bw / 2 + i * (bw + gap), 74, bw, 52, `Example ${i + 1}`, present ? "In Context" : "Omitted", present ? "#10B981" : "#2A364F", present ? "rgba(16,185,129,0.18)" : "#0F172A");
             }
-            drawNodeBox(ctx, w - 110, 74, 150, 52, "Target Query", "Predict Label", "#3B82F6", "#161F33");
+            drawNodeBox(ctx, w - 14 - bw / 2, 74, bw, 52, "Target Query", "Predict", "#3B82F6", "#161F33");
 
             // Accuracy Bar
             ctx.fillStyle = "#94A3B8"; ctx.font = "bold 12px sans-serif";
-            ctx.fillText("Format Adherence & Accuracy:", 24, 160);
-            ctx.fillStyle = "#1E293B"; ctx.fillRect(24, 174, w - 48, 28);
-            ctx.fillStyle = "#10B981"; ctx.fillRect(24, 174, ((w - 48) * info.acc) / 100, 28);
+            ctx.fillText("Format Adherence & Accuracy:", 16, 160, w - 32);
+            ctx.fillStyle = "#1E293B"; ctx.fillRect(16, 174, w - 32, 28);
+            ctx.fillStyle = "#10B981"; ctx.fillRect(16, 174, ((w - 32) * info.acc) / 100, 28);
             ctx.fillStyle = "#F1F5F9"; ctx.font = "bold 12px monospace";
-            ctx.fillText(`${info.acc}% Accuracy | ~${info.tokens} Prompt Tokens`, 36, 193);
-            ctx.fillStyle = "#93C5FD"; ctx.font = "12px sans-serif";
-            ctx.fillText(info.note, 24, 240);
+            ctx.fillText(`${info.acc}% Accuracy | ~${info.tokens} Tokens`, 24, 193, w - 48);
+            ctx.fillStyle = "#93C5FD"; ctx.font = "11.5px sans-serif";
+            ctx.fillText(info.note, 16, 240, w - 32);
 
             renderReadout([
               { k: "Demonstrations", v: `${info.ex} examples` },
@@ -7099,20 +7303,21 @@ Output: "The sun moves across the sky from east to west."</pre>
           const st = state.simState.step;
           const trace = fwd ? stepsFwd : stepsBwd;
 
-          const x1 = w * 0.16, x2 = w * 0.48, x3 = w * 0.82;
+          const bw = Math.min(132, Math.floor((w - 40) / 3.25));
+          const x1 = 14 + bw / 2, x2 = w / 2, x3 = w - 14 - bw / 2;
           ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.5;
           ctx.beginPath(); ctx.moveTo(x1, 100); ctx.lineTo(x3, 100); ctx.stroke();
 
-          drawNodeBox(ctx, x1, 100, 120, 62, "User Interface", "Query + Explain", st === 0 || st === 3 ? "#10B981" : "#3B82F6", st === 0 || st === 3 ? "rgba(16,185,129,0.2)" : "#161F33");
-          drawNodeBox(ctx, x2, 100, 136, 62, "Inference Engine", fwd ? "Forward Chain" : "Backward Chain", st === 1 || st === 2 ? "#10B981" : "#3B82F6", st === 1 || st === 2 ? "rgba(16,185,129,0.2)" : "#161F33");
-          drawNodeBox(ctx, x3, 100, 128, 62, "Knowledge Base", "Facts + Rules", st === 2 ? "#F59E0B" : "#3B82F6", st === 2 ? "rgba(245,158,11,0.2)" : "#161F33");
+          drawNodeBox(ctx, x1, 100, bw, 62, "User Interface", "Query+Explain", st === 0 || st === 3 ? "#10B981" : "#3B82F6", st === 0 || st === 3 ? "rgba(16,185,129,0.2)" : "#161F33");
+          drawNodeBox(ctx, x2, 100, bw, 62, "Inference Engine", fwd ? "Forward" : "Backward", st === 1 || st === 2 ? "#10B981" : "#3B82F6", st === 1 || st === 2 ? "rgba(16,185,129,0.2)" : "#161F33");
+          drawNodeBox(ctx, x3, 100, bw, 62, "Knowledge Base", "Facts+Rules", st === 2 ? "#F59E0B" : "#3B82F6", st === 2 ? "rgba(245,158,11,0.2)" : "#161F33");
 
           ctx.fillStyle = "#1E293B"; ctx.strokeStyle = "#10B981"; ctx.lineWidth = 2;
-          ctx.fillRect(24, 175, w - 48, 76); ctx.strokeRect(24, 175, w - 48, 76);
+          ctx.fillRect(14, 175, w - 28, 76); ctx.strokeRect(14, 175, w - 28, 76);
           ctx.fillStyle = "#34D399"; ctx.font = "bold 12px monospace";
-          ctx.fillText(`Step ${st + 1}/4 (${fwd ? "Data -> Goal" : "Goal -> Facts"}):`, 38, 202);
-          ctx.fillStyle = "#F1F5F9"; ctx.font = "13px sans-serif";
-          ctx.fillText(trace[st], 38, 228);
+          ctx.fillText(`Step ${st + 1}/4 (${fwd ? "Data -> Goal" : "Goal -> Facts"}):`, 24, 202, w - 48);
+          ctx.fillStyle = "#F1F5F9"; ctx.font = "12.5px sans-serif";
+          ctx.fillText(trace[st], 24, 228, w - 48);
 
           renderReadout([
             { k: "Mode", v: fwd ? "Forward Chaining (Data-Driven)" : "Backward Chaining (Goal-Driven)" },

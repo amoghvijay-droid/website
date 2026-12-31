@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25ENG16/26 — AI-Powered Communicative English · NHCE</title>
+  <meta name="description" content="New Horizon College of Engineering (NHCE) 25ENG16/26 AI-Powered Communicative English study hub: Modules 1–5 interactive notes, 50-MCQ quiz, and 5/10-mark descriptive question outlines." />
+  <style>
+    /* =========================================================================
+       1. THEME & COLOR CUSTOM PROPERTIES (NoteSim Dark-Slate Palette)
+       ========================================================================= */
+    :root {
+      --bg-page: #0B1120;
+      --bg-nav: #0F172A;
+      --bg-card: #161F33;
+      --bg-elevated: #1E293B;
+      --border-subtle: #2A364F;
+      --text-primary: #F1F5F9;
+      --text-muted: #94A3B8;
+
+      --accent-blue: #3B82F6;
+      --accent-blue-hover: #2563EB;
+      --accent-blue-tint: rgba(59, 130, 246, 0.15);
+
+      --accent-emerald: #10B981;
+      --accent-emerald-tint: rgba(16, 185, 129, 0.15);
+
+      --accent-amber: #F59E0B;
+      --accent-amber-tint: rgba(245, 158, 11, 0.15);
+
+      --danger-bg: #1F131A;
+      --danger-border: #4C1D24;
+      --danger-accent: #EF4444;
+      --danger-rose: #F43F5E;
+      --danger-tint: rgba(239, 68, 68, 0.15);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.35);
+      --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.55);
+    }
+
+    /* =========================================================================
+       2. BASE & MOBILE-FIRST RESET
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent-blue);
+    }
+
+    code, .ipa, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .note-body code, .desc-hint code, .quiz-q-title code, .quiz-opt-btn code, .quiz-feedback code {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #93C5FD;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER & COLLAPSIBLE NAVIGATION
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-nav);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .back-home-link {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-home-link:hover {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+    }
+
+    .brand-titles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .course-badge {
+      background-color: var(--accent-blue-tint);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+    }
+
+    .marks-badge {
+      background-color: var(--accent-amber-tint);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .collapsible-nav {
+      border-top: 1px solid var(--border-subtle);
+      background-color: rgba(11, 17, 32, 0.75);
+    }
+
+    .collapsible-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .nav-pill-link {
+      min-height: 32px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill-link:hover {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+      color: #93C5FD;
+    }
+
+    .nav-pill-link.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle-btn {
+        display: inline-flex;
+      }
+      .collapsible-nav {
+        display: none;
+      }
+      .collapsible-nav.open {
+        display: block;
+      }
+      .collapsible-nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER & HERO BANNER
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 14px 52px;
+      flex: 1;
+    }
+
+    .dash-hero {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .dash-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #161F33 60%, #1E293B 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dash-banner h1 {
+      margin: 0 0 5px;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .dash-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .dash-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background-color: var(--accent-blue-tint);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD;
+      padding: 5px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stat-chip.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #FBBF24;
+    }
+
+    .stat-chip.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #34D399;
+    }
+
+    /* =========================================================================
+       5. PRIMARY SECTION TABS
+       ========================================================================= */
+    .main-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .main-tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .main-tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      background-color: var(--accent-blue-tint);
+    }
+
+    .main-tab-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* =========================================================================
+       6. MODULE NOTES (TABS + COLLAPSIBLE ACCORDIONS)
+       ========================================================================= */
+    .notes-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .mod-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .action-btn {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-tint);
+      color: #93C5FD;
+    }
+
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-elevated);
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-trigger:hover {
+      background-color: #253349;
+    }
+
+    .acc-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .acc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .badge.blue {
+      background-color: var(--accent-blue-tint);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #60A5FA;
+    }
+
+    .badge.emerald {
+      background-color: var(--accent-emerald-tint);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .badge.amber {
+      background-color: var(--accent-amber-tint);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #FBBF24;
+    }
+
+    .badge.rose {
+      background-color: var(--danger-tint);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #FCA5A5;
+    }
+
+    .acc-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .acc-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .acc-chevron {
+      font-size: 1rem;
+      color: #60A5FA;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-card.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .accordion-card.open .accordion-body {
+      display: block;
+    }
+
+    .note-block {
+      margin-bottom: 20px;
+    }
+
+    .note-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-block h3 {
+      margin: 0 0 9px;
+      font-size: 1.02rem;
+      color: #60A5FA;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 4px;
+    }
+
+    .note-body p {
+      margin: 0 0 9px;
+      font-size: 0.94rem;
+    }
+
+    .note-body ul, .note-body ol {
+      margin: 0 0 11px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .note-body li {
+      margin-bottom: 5px;
+    }
+
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .flow-node {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .flow-node.noise {
+      border-color: rgba(239, 68, 68, 0.45);
+      background-color: var(--danger-bg);
+      color: #FCA5A5;
+    }
+
+    .flow-arrow {
+      color: var(--accent-emerald);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .note-callout {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger-rose);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.91rem;
+    }
+
+    .trap-callout strong.trap-head {
+      color: var(--danger-rose);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Horizontally Scrollable Tables on Small Screens */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table.nhce-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 540px;
+    }
+
+    table.nhce-table th {
+      background-color: var(--bg-elevated);
+      color: #93C5FD;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.nhce-table td {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.nhce-table tbody tr:nth-child(even) {
+      background-color: rgba(30, 41, 59, 0.5);
+    }
+
+    .bad-txt { color: #FCA5A5; font-weight: 700; }
+    .good-txt { color: #34D399; font-weight: 700; }
+
+    /* =========================================================================
+       7. INTERACTIVE 50-MCQ PRACTICE QUIZ
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .quiz-score-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-score {
+      font-weight: 800;
+      color: #60A5FA;
+      font-size: 0.96rem;
+    }
+
+    .quiz-best {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #34D399;
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-select {
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quiz-retry-btn {
+      min-height: 40px;
+      padding: 7px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .quiz-retry-btn:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .quiz-q-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-q-meta {
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.91rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--accent-blue-tint);
+      border-color: var(--accent-blue);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: var(--accent-emerald-tint);
+      border-color: var(--accent-emerald);
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-accent);
+      color: #FCA5A5;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background-color: var(--accent-emerald-tint);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .quiz-feedback.bad {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FCA5A5;
+    }
+
+    /* =========================================================================
+       8. SAMPLE DESCRIPTIVE QUESTIONS (5 & 10 MARKS)
+       ========================================================================= */
+    .desc-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 13px 15px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .desc-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .desc-search-input {
+      flex: 1 1 240px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .desc-search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--accent-blue-tint);
+    }
+
+    .desc-filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .desc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .desc-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .desc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .desc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .desc-q {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .desc-hint {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-emerald);
+      font-size: 0.89rem;
+    }
+
+    .desc-hint.open {
+      display: block;
+    }
+
+    .desc-hint ul {
+      margin: 6px 0 0;
+      padding-left: 19px;
+    }
+
+    .desc-hint li {
+      margin-bottom: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       9. FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-nav);
+      color: var(--text-muted);
+      padding: 16px 14px;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY HEADER & COLLAPSIBLE NAVIGATION
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a class="back-home-link" href="index.html">← Back to Home</a>
+        <span class="brand-crest" aria-hidden="true">ENG</span>
+        <div class="brand-titles">
+          <span class="course-badge">25ENG16/26</span>
+          <span class="brand-name">AI-Powered Communicative English</span>
+          <span class="marks-badge">50 CIE / 50 SEE · 1 Credit</span>
+        </div>
+      </div>
+
+      <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-controls="collapsibleNav">
+        ☰ Menu
+      </button>
+    </div>
+
+    <nav class="collapsible-nav" id="collapsibleNav" aria-label="Course Sections and Subject Hubs">
+      <div class="collapsible-nav-inner">
+        <div class="nav-group">
+          <span class="nav-label">Sections:</span>
+          <button type="button" class="nav-pill-link active" data-jump-section="notes">Module Notes</button>
+          <button type="button" class="nav-pill-link" data-jump-section="quiz">50-MCQ Quiz</button>
+          <button type="button" class="nav-pill-link" data-jump-section="descriptive">5 &amp; 10 Mark Qs</button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">NHCE Hubs:</span>
+          <a class="nav-pill-link" href="index.html">Home (CAED Sim)</a>
+          <a class="nav-pill-link" href="caed.html">CAED</a>
+          <a class="nav-pill-link" href="ee_lab.html">EEE</a>
+          <a class="nav-pill-link" href="python_lab.html">Python</a>
+          <a class="nav-pill-link" href="ai_lab.html">AI</a>
+          <a class="nav-pill-link active" href="eng_lab.html" aria-current="page">English</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       MAIN APP CONTAINER
+       ======================================================================= -->
+  <main class="app-container">
+    <!-- Hero Banner -->
+    <section class="dash-hero" aria-label="Course Overview">
+      <div class="dash-banner">
+        <div>
+          <h1>New Horizon College of Engineering — 25ENG16/26: AI-Powered Communicative English</h1>
+          <p>Modules 1 to 5 Complete Study Hub · 50 CIE / 50 SEE (1 Credit) · Phonetics, Grammar, Presentation Skills &amp; Exam Practice</p>
+        </div>
+        <div class="dash-stats">
+          <span class="stat-chip">5 Modules</span>
+          <span class="stat-chip emerald">50 Interactive MCQs</span>
+          <span class="stat-chip amber">20 Descriptive Outlines (5 &amp; 10M)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary 3 Tabs -->
+    <div class="main-tabs-bar" role="tablist" aria-label="Study Hub Sections">
+      <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="notes">
+        <span class="tab-num">1</span> Module Notes (M1–M5)
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+        <span class="tab-num">2</span> 50-MCQ Practice Quiz
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="descriptive">
+        <span class="tab-num">3</span> Descriptive Questions (5 &amp; 10 Marks)
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 1 — INTERACTIVE MODULE NOTES (TABS + ACCORDIONS)
+         ===================================================================== -->
+    <section id="tab-notes" role="tabpanel" aria-label="Interactive Module Notes">
+      <div class="notes-toolbar">
+        <div class="mod-pills-row" id="modFilterPills">
+          <button type="button" class="pill-btn active" data-mod-view="all">All Modules</button>
+          <button type="button" class="pill-btn" data-mod-view="m1">M1: Foundations</button>
+          <button type="button" class="pill-btn" data-mod-view="m2">M2: Phonetics</button>
+          <button type="button" class="pill-btn" data-mod-view="m3">M3: Grammar I</button>
+          <button type="button" class="pill-btn" data-mod-view="m4">M4: Grammar II</button>
+          <button type="button" class="pill-btn" data-mod-view="m5">M5: Presentations</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn" id="expandAllBtn">Expand All</button>
+          <button type="button" class="action-btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="modulesAccordionMount" class="accordion-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 — 50-MCQ PRACTICE QUIZ
+         ===================================================================== -->
+    <section id="tab-quiz" class="view-hidden" role="tabpanel" aria-label="50 MCQ Practice Quiz">
+      <div class="quiz-topbar">
+        <div class="quiz-score-group">
+          <span class="quiz-score" id="quizScoreText">Score: 0 / 50 (0 answered)</span>
+          <span class="quiz-best" id="quizBestText">Best: 0%</span>
+        </div>
+        <div class="quiz-controls">
+          <label class="sr-only" for="quizModFilter">Filter quiz module</label>
+          <select id="quizModFilter" class="quiz-select">
+            <option value="all" selected>All Modules (50 Randomized MCQs)</option>
+            <option value="m1">Module 1 Only (10 MCQs)</option>
+            <option value="m2">Module 2 Only (10 MCQs)</option>
+            <option value="m3">Module 3 Only (10 MCQs)</option>
+            <option value="m4">Module 4 Only (10 MCQs)</option>
+            <option value="m5">Module 5 Only (10 MCQs)</option>
+          </select>
+          <button type="button" class="quiz-retry-btn" id="retryQuizBtn">↻ Retry Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizMount"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — SAMPLE DESCRIPTIVE QUESTIONS (5 & 10 MARKS)
+         ===================================================================== -->
+    <section id="tab-descriptive" class="view-hidden" role="tabpanel" aria-label="Sample Descriptive Questions">
+      <div class="desc-controls-bar">
+        <div class="desc-search-row">
+          <label class="sr-only" for="descSearchInput">Search descriptive questions</label>
+          <input id="descSearchInput" class="desc-search-input" type="search" placeholder="Search questions or keywords (e.g., IPA, SCAMPER, Assertive, SVA, Speech)..." autocomplete="off" />
+          <span class="stat-chip" id="descCountChip">20 Questions Shown</span>
+        </div>
+        <div class="desc-filters-row">
+          <div class="mod-pills-row" id="descModFilter">
+            <button type="button" class="pill-btn active" data-dmod="all">All Modules</button>
+            <button type="button" class="pill-btn" data-dmod="m1">M1</button>
+            <button type="button" class="pill-btn" data-dmod="m2">M2</button>
+            <button type="button" class="pill-btn" data-dmod="m3">M3</button>
+            <button type="button" class="pill-btn" data-dmod="m4">M4</button>
+            <button type="button" class="pill-btn" data-dmod="m5">M5</button>
+          </div>
+          <div class="mod-pills-row" id="descMarksFilter">
+            <button type="button" class="pill-btn active" data-dmarks="all">All Marks</button>
+            <button type="button" class="pill-btn" data-dmarks="5">5 Marks</button>
+            <button type="button" class="pill-btn" data-dmarks="10">10 Marks</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="descListMount" class="desc-list"></div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>NHCE · 25ENG16/26 — AI-Powered Communicative English</strong> (50 CIE / 50 SEE · 1 Credit)
+      </div>
+      <div class="footer-links">
+        <a href="index.html">← Back to Home</a>
+        <a href="caed.html">CAED</a>
+        <a href="ee_lab.html">EEE</a>
+        <a href="python_lab.html">Python</a>
+        <a href="ai_lab.html">AI</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       EMBEDDED VANILLA JAVASCRIPT
+       ======================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------------
+         1. MODULE NOTES DATA (MODULES 1–5)
+         --------------------------------------------------------------------- */
+      const MODULES = [
+        {
+          id: "m1",
+          code: "Module 1",
+          title: "Module 1 – Foundations of Communication",
+          subtitle: "LSRW skills, 7-step communication process (+ Noise), barriers, channels, and 5 communication styles.",
+          badges: [
+            { text: "Module 1", cls: "blue" },
+            { text: "LSRW & Process", cls: "emerald" },
+            { text: "5 Styles", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "1.1 LSRW Skills (Core Language Competencies)",
+              html: `
+                <p>Effective engineering and workplace communication depends on balancing all four <strong>LSRW</strong> skills:</p>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Skill</th><th>Nature</th><th>Key Focus Areas</th><th>AI &amp; Workplace Application</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Listening (L)</strong></td>
+                        <td>Receptive / Input</td>
+                        <td>Active vs. passive listening, empathy, note-taking, avoiding premature judgment.</td>
+                        <td>Client requirement discovery, standups, lecture comprehension.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Speaking (S)</strong></td>
+                        <td>Productive / Output</td>
+                        <td>Clarity, articulation, pitch, fluency, audience adaptation.</td>
+                        <td>Presentations, interviews, AI speech coaching &amp; voice prompts.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Reading (R)</strong></td>
+                        <td>Receptive / Input</td>
+                        <td>Skimming (gist), scanning (specific facts), intensive analytical reading.</td>
+                        <td>Technical specs, SRS docs, research papers, prompt evaluation.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Writing (W)</strong></td>
+                        <td>Productive / Output</td>
+                        <td>Coherence, conciseness, tone, grammar accuracy, structured formatting.</td>
+                        <td>Emails, bug reports, documentation, AI-assisted drafting &amp; editing.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "1.2 The 7-Step Communication Process (+ Noise)",
+              html: `
+                <p>Communication is a two-way cyclical process—not complete until <strong>Feedback</strong> reaches the sender:</p>
+                <div class="flow-strip" aria-label="7-Step Communication Process">
+                  <span class="flow-node">1. Sender</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">2. Encoding</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">3. Message</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">4. Channel</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">5. Receiver</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">6. Decoding</span><span class="flow-arrow">→</span>
+                  <span class="flow-node">7. Feedback</span>
+                  <span class="flow-node noise">⚡ Noise (at any stage)</span>
+                </div>
+                <ol>
+                  <li><strong>Sender:</strong> Originates the idea and defines the communicative intent.</li>
+                  <li><strong>Encoding:</strong> Translates thoughts into symbols (words, gestures, diagrams, or code).</li>
+                  <li><strong>Message:</strong> The actual encoded verbal/non-verbal content transmitted.</li>
+                  <li><strong>Channel:</strong> The medium carrying the message (face-to-face, phone, email, video, Slack).</li>
+                  <li><strong>Receiver:</strong> The target listener/reader who receives the transmitted signal.</li>
+                  <li><strong>Decoding:</strong> Interpreting and assigning meaning to the sender's symbols.</li>
+                  <li><strong>Feedback:</strong> Receiver's verbal/non-verbal response confirming understanding (closes the loop).</li>
+                  <li><strong>Noise:</strong> Any physical, psychological, technical, or semantic interference that distorts the message.</li>
+                </ol>
+              `
+            },
+            {
+              heading: "1.3 Barriers to Communication & Channels",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Barrier Type</th><th>Root Cause &amp; Examples</th><th>Mitigation Strategy</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Physical</strong></td>
+                        <td>Traffic/machinery noise, poor mic/internet, distance, closed doors, bad lighting.</td>
+                        <td>Quiet venues, reliable audio/video channels, visual reinforcement.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Psychological</strong></td>
+                        <td>Stress, anger, prejudice, closed-mindedness, stage fright, low trust.</td>
+                        <td>Emotional regulation, active listening, empathetic framing.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Language / Semantic</strong></td>
+                        <td>Heavy jargon, ambiguous words, poor grammar, unfamiliar acronyms, homophones.</td>
+                        <td>Plain English, define acronyms, verify understanding via paraphrasing.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Cultural</strong></td>
+                        <td>Different norms on eye contact, hierarchy, directness, idioms, or time.</td>
+                        <td>Cultural sensitivity, avoiding slang/idioms, inclusive phrasing.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>5 Communication Channels:</strong></p>
+                <ul>
+                  <li><strong>Verbal (Oral):</strong> Face-to-face meetings, phone/video calls — fast feedback, rich tone.</li>
+                  <li><strong>Non-Verbal:</strong> Posture, eye contact, facial expressions, gestures, proxemics — conveys attitude and emotion.</li>
+                  <li><strong>Written:</strong> Emails, memos, SOPs, documentation — permanent record, ideal for complex data.</li>
+                  <li><strong>Visual:</strong> Charts, infographics, UI mockups, flowcharts — clarifies trends and architecture quickly.</li>
+                  <li><strong>Digital:</strong> Instant messaging, collaborative docs, AI chatbots, video conferencing — asynchronous/global reach.</li>
+                </ul>
+              `
+            },
+            {
+              heading: "1.4 Five Communication Styles (with Scenario Comparisons)",
+              html: `
+                <p>Scenario: <em>A teammate repeatedly misses sprint deadlines, delaying your module integration.</em></p>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Style</th><th>Core Behavior &amp; Tone</th><th>Response to Scenario</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Passive</strong></td>
+                        <td>Avoids conflict, apologetic, suppresses own needs; soft/hesitant tone.</td>
+                        <td><em>"It's okay, I'll stay up all night and finish your part too."</em></td>
+                        <td>Burnout, resentment, missed root cause.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Aggressive</strong></td>
+                        <td>Hostile, blaming, dominates others; loud/accusatory tone.</td>
+                        <td><em>"You're completely irresponsible and ruining our entire project!"</em></td>
+                        <td>Defensiveness, broken trust, toxic team.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Passive-Aggressive</strong></td>
+                        <td>Indirect resistance, sarcasm, gossip, silent treatment.</td>
+                        <td><em>"Oh sure, take your time—some of us actually care about grades."</em></td>
+                        <td>Confusion, lingering tension, unresolved issue.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Assertive (Ideal)</strong></td>
+                        <td>Clear, respectful, confident, uses "I" statements; calm firm tone.</td>
+                        <td><em>"When modules arrive late, integration stalls. Can we sync daily at 5 PM to unblock?"</em></td>
+                        <td>Mutual respect, problem solved, high trust.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Manipulative</strong></td>
+                        <td>Guilt-tripping, hidden agendas, insincere flattery or victimization.</td>
+                        <td><em>"If we fail, everyone will know it's because you didn't help me."</em></td>
+                        <td>Coercion, loss of credibility once spotted.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          id: "m2",
+          code: "Module 2",
+          title: "Module 2 – Phonetics & Pronunciation",
+          subtitle: "44 phonemes (20 vowels, 24 consonants), IPA transcription, stress, rhythm, 4 intonation patterns & MTI reduction.",
+          badges: [
+            { text: "Module 2", cls: "blue" },
+            { text: "44 Phonemes / IPA", cls: "emerald" },
+            { text: "MTI Reduction", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "2.1 The 44 English Phonemes Breakdown",
+              html: `
+                <ul>
+                  <li><strong>20 Vowel Sounds</strong> (voiced, unobstructed airflow):
+                    <ul>
+                      <li><strong>12 Monophthongs (Pure Vowels):</strong> <strong>5 Long Vowels</strong> (<code>/iː/</code>, <code>/ɑː/</code>, <code>/ɔː/</code>, <code>/uː/</code>, <code>/ɜː/</code>) + <strong>7 Short Vowels</strong> (<code>/ɪ/</code>, <code>/e/</code>, <code>/æ/</code>, <code>/ʌ/</code>, <code>/ɒ/</code>, <code>/ʊ/</code>, <code>/ə/</code> schwa).</li>
+                      <li><strong>8 Diphthongs (Glides):</strong> Vowel glides from one position to another within a single syllable (<code>/eɪ/</code>, <code>/aɪ/</code>, <code>/ɔɪ/</code>, <code>/əʊ/</code>, <code>/aʊ/</code>, <code>/ɪə/</code>, <code>/eə/</code>, <code>/ʊə/</code>).</li>
+                    </ul>
+                  </li>
+                  <li><strong>24 Consonant Sounds</strong> (airflow constricted or blocked by articulators):
+                    <ul>
+                      <li><strong>6 Plosives (Stops):</strong> <code>/p, b, t, d, k, g/</code></li>
+                      <li><strong>9 Fricatives:</strong> <code>/f, v, θ, ð, s, z, ʃ, ʒ, h/</code></li>
+                      <li><strong>2 Affricates:</strong> <code>/tʃ, dʒ/</code></li>
+                      <li><strong>3 Nasals:</strong> <code>/m, n, ŋ/</code></li>
+                      <li><strong>4 Approximants / Liquids &amp; Glides:</strong> <code>/l, r, j, w/</code></li>
+                    </ul>
+                  </li>
+                </ul>
+              `
+            },
+            {
+              heading: "2.2 IPA Transcription Reference Table",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Category</th><th>IPA Symbol</th><th>Key Example</th><th>Category</th><th>IPA Symbol</th><th>Key Example</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Long Vowel</td><td class="ipa">/iː/</td><td>s<strong>ee</strong>t <code>/siːt/</code></td><td>Diphthong</td><td class="ipa">/eɪ/</td><td>d<strong>ay</strong> <code>/deɪ/</code></td></tr>
+                      <tr><td>Long Vowel</td><td class="ipa">/ɑː/</td><td>c<strong>ar</strong> <code>/kɑː/</code></td><td>Diphthong</td><td class="ipa">/aɪ/</td><td>t<strong>i</strong>me <code>/taɪm/</code></td></tr>
+                      <tr><td>Long Vowel</td><td class="ipa">/ɔː/</td><td>l<strong>aw</strong> <code>/lɔː/</code></td><td>Diphthong</td><td class="ipa">/ɔɪ/</td><td>b<strong>oy</strong> <code>/bɔɪ/</code></td></tr>
+                      <tr><td>Long Vowel</td><td class="ipa">/uː/</td><td>f<strong>oo</strong>d <code>/fuːd/</code></td><td>Diphthong</td><td class="ipa">/əʊ/</td><td>g<strong>o</strong> <code>/ɡəʊ/</code></td></tr>
+                      <tr><td>Long Vowel</td><td class="ipa">/ɜː/</td><td>b<strong>ir</strong>d <code>/bɜːd/</code></td><td>Diphthong</td><td class="ipa">/aʊ/</td><td>n<strong>ow</strong> <code>/naʊ/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/ɪ/</td><td>s<strong>i</strong>t <code>/sɪt/</code></td><td>Diphthong</td><td class="ipa">/ɪə/</td><td>h<strong>ere</strong> <code>/hɪə/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/e/</td><td>b<strong>e</strong>d <code>/bed/</code></td><td>Diphthong</td><td class="ipa">/eə/</td><td>c<strong>are</strong> <code>/keə/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/æ/</td><td>c<strong>a</strong>t <code>/kæt/</code></td><td>Diphthong</td><td class="ipa">/ʊə/</td><td>t<strong>our</strong> <code>/tʊə/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/ʌ/</td><td>c<strong>u</strong>p <code>/kʌp/</code></td><td>Fricative (Voiceless)</td><td class="ipa">/θ/</td><td><strong>th</strong>ink <code>/θɪŋk/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/ɒ/</td><td>h<strong>o</strong>t <code>/hɒt/</code></td><td>Fricative (Voiced)</td><td class="ipa">/ð/</td><td><strong>th</strong>is <code>/ðɪs/</code></td></tr>
+                      <tr><td>Short Vowel</td><td class="ipa">/ʊ/</td><td>p<strong>u</strong>t <code>/pʊt/</code></td><td>Fricative</td><td class="ipa">/ʃ/ · /ʒ/</td><td><strong>sh</strong>ip · plea<strong>s</strong>ure</td></tr>
+                      <tr><td>Schwa (Unstressed)</td><td class="ipa">/ə/</td><td><strong>a</strong>bout <code>/əˈbaʊt/</code></td><td>Affricate / Nasal</td><td class="ipa">/tʃ/ · /dʒ/ · /ŋ/</td><td><strong>ch</strong>ip · <strong>j</strong>ob · si<strong>ng</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "2.3 Commonly Mispronounced Words",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Word</th><th>Correct IPA</th><th>Common Trap to Avoid</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Pronunciation</strong></td><td class="ipa">/prəˌnʌnsiˈeɪʃən/</td><td>It is <em>-nun-</em> (<code>/nʌn/</code>), NOT <em>-noun-</em>.</td></tr>
+                      <tr><td><strong>Wednesday</strong></td><td class="ipa">/ˈwenzdeɪ/</td><td>Silent <code>d</code> and <code>e</code> (two syllables, not three).</td></tr>
+                      <tr><td><strong>Subtle</strong></td><td class="ipa">/ˈsʌtl/</td><td>Silent <code>b</code>.</td></tr>
+                      <tr><td><strong>Receipt</strong></td><td class="ipa">/rɪˈsiːt/</td><td>Silent <code>p</code>.</td></tr>
+                      <tr><td><strong>Epitome</strong></td><td class="ipa">/ɪˈpɪtəmi/</td><td>4 syllables ending in <code>-mee</code>, NOT <em>epi-tome</em>.</td></tr>
+                      <tr><td><strong>Genre</strong></td><td class="ipa">/ˈʒɒnrə/</td><td>Starts with soft <code>/ʒ/</code> (like <em>measure</em>), not hard <code>/dʒ/</code>.</td></tr>
+                      <tr><td><strong>Colonel</strong></td><td class="ipa">/ˈkɜːnl/</td><td>Pronounced like <em>kernel</em>.</td></tr>
+                      <tr><td><strong>Cache</strong></td><td class="ipa">/kæʃ/</td><td>Pronounced like <em>cash</em>, NOT <em>cash-ay</em>.</td></tr>
+                      <tr><td><strong>Vehicle</strong></td><td class="ipa">/ˈviːɪkl/</td><td>Silent <code>h</code>; stress on first syllable.</td></tr>
+                      <tr><td><strong>Data / Status</strong></td><td class="ipa">/ˈdeɪtə/ · /ˈsteɪtəs/</td><td>Avoid flattening vowel to <code>/dɑːtə/</code> in formal speech.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "2.4 Word Stress, Sentence Stress, Rhythm & 4 Intonation Patterns",
+              html: `
+                <ul>
+                  <li><strong>Word Stress:</strong> Giving one syllable greater loudness, pitch, and length (marked <code>ˈ</code> before the stressed syllable). Many 2-syllable Noun/Verb pairs shift stress: <strong>Noun = 1st syllable</strong> (<code>ˈREcord</code>, <code>ˈPREsent</code>, <code>ˈPROject</code>), <strong>Verb = 2nd syllable</strong> (<code>reˈCORD</code>, <code>preˈSENT</code>, <code>proˈJECT</code>).</li>
+                  <li><strong>Sentence Stress:</strong> <strong>Content words</strong> (nouns, main verbs, adjectives, adverbs, negatives) are stressed; <strong>Function words</strong> (articles, prepositions, auxiliaries, pronouns) are unstressed/reduced (often to schwa <code>/ə/</code>).</li>
+                  <li><strong>Rhythm:</strong> English is <strong>stress-timed</strong> (intervals between stressed syllables stay roughly equal, squeezing unstressed syllables in between), unlike syllable-timed Indian languages.</li>
+                </ul>
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Intonation Pattern</th><th>Pitch Contour</th><th>When Used &amp; Example</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Falling (↘)</strong></td><td>High → Low</td><td>Statements, Wh-questions, commands, exclamations: <em>"Where do you ↘live?"</em></td></tr>
+                      <tr><td><strong>Rising (↗)</strong></td><td>Low → High</td><td>Yes/No questions, polite requests, uncertainty, list items before end: <em>"Are you ↗ready?"</em></td></tr>
+                      <tr><td><strong>Falling-Rising (↘↗)</strong></td><td>High → Low → High</td><td>Doubt, hesitation, polite disagreement, implied contrast: <em>"The UI looks ↘good, ↗but..."</em></td></tr>
+                      <tr><td><strong>Rising-Falling (↗↘)</strong></td><td>Low → High → Low</td><td>Strong surprise, enthusiasm, sarcasm, emphatic certainty: <em>"That's ↗fan↘tastic!"</em></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "2.5 Mother Tongue Influence (MTI) Reduction Methods",
+              html: `
+                <ul>
+                  <li><strong>Minimal Pairs Drilling:</strong> Practice pairs differing by one phoneme: <code>/v/</code> vs <code>/w/</code> (<em>vet/wet</em>), <code>/s/</code> vs <code>/ʃ/</code> (<em>sip/ship</em>), <code>/z/</code> vs <code>/dʒ/</code> (<em>zoo/Jew</em>), <code>/ɪ/</code> vs <code>/iː/</code> (<em>ship/sheep</em>).</li>
+                  <li><strong>IPA Dictionary Check:</strong> Verify pronunciation of unfamiliar technical terms instead of spelling-to-sound guessing.</li>
+                  <li><strong>Shadowing Technique:</strong> Listen to a 10–15 second native/neutral-accent clip and speak simultaneously matching stress, rhythm, and linking.</li>
+                  <li><strong>Aspiration &amp; Dental Control:</strong> Practice soft aspiration on initial <code>/p, t, k/</code> and tongue-between-teeth articulation for <code>/θ, ð/</code> (avoiding dental <code>t/d</code> substitution).</li>
+                  <li><strong>AI Speech Feedback &amp; Recording:</strong> Record self-reading and use AI pronunciation analyzers (e.g., ELSA, Google Pronunciation, Speechace) to flag phoneme drift and syllable-timed pacing.</li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m3",
+          code: "Module 3",
+          title: "Module 3 – Grammar Part I",
+          subtitle: "All 8 Parts of Speech, 10 Subject-Verb Agreement rules + exceptions, and common-errors comparison table.",
+          badges: [
+            { text: "Module 3", cls: "blue" },
+            { text: "8 Parts of Speech", cls: "emerald" },
+            { text: "10 SVA Rules", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "3.1 All 8 Parts of Speech (Types & Examples)",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Part of Speech</th><th>Function</th><th>Key Types &amp; Examples</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>1. Noun</strong></td><td>Names person, place, thing, or idea.</td><td>Proper (<em>Bengaluru</em>), Common (<em>server</em>), Collective (<em>jury</em>), Abstract (<em>latency</em>), Material (<em>copper</em>).</td></tr>
+                      <tr><td><strong>2. Pronoun</strong></td><td>Replaces a noun to avoid repetition.</td><td>Personal (<em>she, they</em>), Reflexive (<em>myself</em>), Relative (<em>who, which, that</em>), Indefinite (<em>everyone</em>), Demonstrative (<em>this</em>).</td></tr>
+                      <tr><td><strong>3. Verb</strong></td><td>Expresses action, state, or occurrence.</td><td>Action/Transitive (<em>compile</em>), Intransitive (<em>sleep</em>), Linking (<em>seem, is</em>), Auxiliary/Modal (<em>have, should</em>).</td></tr>
+                      <tr><td><strong>4. Adjective</strong></td><td>Modifies a noun or pronoun.</td><td>Descriptive (<em>modular</em>), Quantitative (<em>three</em>), Demonstrative (<em>these</em>), Comparative/Superlative (<em>faster, fastest</em>).</td></tr>
+                      <tr><td><strong>5. Adverb</strong></td><td>Modifies a verb, adjective, or another adverb.</td><td>Manner (<em>cleanly</em>), Time (<em>yesterday</em>), Place (<em>here</em>), Frequency (<em>always</em>), Degree (<em>extremely</em>).</td></tr>
+                      <tr><td><strong>6. Preposition</strong></td><td>Shows relation (time, place, direction).</td><td>Simple (<em>in, on, at, by</em>), Compound (<em>into, within</em>), Phrasal (<em>according to, in spite of</em>).</td></tr>
+                      <tr><td><strong>7. Conjunction</strong></td><td>Joins words, phrases, or clauses.</td><td>Coordinating (<em>FANBOYS: for, and, nor, but, or, yet, so</em>), Subordinating (<em>because, although</em>), Correlative (<em>neither...nor</em>).</td></tr>
+                      <tr><td><strong>8. Interjection</strong></td><td>Expresses sudden emotion or reaction.</td><td><em>Wow!</em>, <em>Oops!</em>, <em>Bravo!</em>, <em>Alas!</em></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "3.2 Subject-Verb Agreement: 10 Rules & Exceptions",
+              html: `
+                <ol>
+                  <li><strong>Basic &amp; Compound <code>and</code>:</strong> Singular subject → singular verb (<em>The script runs</em>); two subjects joined by <code>and</code> → plural verb (<em>HTML and CSS work together</em>).</li>
+                  <li><strong>Exception — Single Idea / Same Person:</strong> Nouns joined by <code>and</code> representing one unit or one person take a <strong>singular verb</strong> (<em>Bread and butter <strong>is</strong> served; My friend and mentor <strong>has</strong> arrived</em>).</li>
+                  <li><strong>Proximity Rule (<code>or / nor / either...or / neither...nor / not only...but also</code>):</strong> Verb agrees with the <strong>nearest subject</strong> (<em>Neither the manager nor the engineers <strong>were</strong> informed</em>).</li>
+                  <li><strong>Indefinite Pronouns:</strong> <code>each, every, everyone, everybody, someone, nobody, neither, either</code> always take a <strong>singular verb</strong> (<em>Everyone <strong>is</strong> ready</em>). <strong>Exception (SANAM):</strong> <code>some, any, none, all, most</code> depend on the object of <code>of</code> (<em>All the water <strong>is</strong> gone</em> vs. <em>All the files <strong>are</strong> saved</em>).</li>
+                  <li><strong>Intervening Phrases (<code>along with, as well as, together with, besides, in addition to</code>):</strong> Ignore the parenthetical phrase; verb agrees with the <strong>main first subject</strong> (<em>The lead engineer, along with two interns, <strong>is</strong> presenting</em>).</li>
+                  <li><strong>Collective Nouns:</strong> Singular when acting as <strong>one unit</strong> (<em>The committee <strong>has</strong> decided</em>); plural when members act <strong>individually</strong> (<em>The jury <strong>are</strong> divided in their opinions</em>).</li>
+                  <li><strong>Plural-Form Singular Nouns &amp; Plural-Only Nouns:</strong> Subjects like <em>news, mathematics, physics, politics, measles</em> take <strong>singular verbs</strong>; paired tools/apparel like <em>scissors, trousers, spectacles</em> take <strong>plural verbs</strong> unless preceded by <em>"a pair of"</em>.</li>
+                  <li><strong>Quantities, Time, Money &amp; Distance:</strong> Treated as a <strong>single total unit</strong> → singular verb (<em>Ten kilometers <strong>is</strong> a long walk; ₹50,000 <strong>was</strong> approved</em>).</li>
+                  <li><strong><code>The number of</code> vs. <code>A number of</code>:</strong> <em>The number of bugs <strong>is</strong> decreasing</em> (singular) vs. <em>A number of students <strong>are</strong> participating</em> (plural = several).</li>
+                  <li><strong><code>There / Here</code> &amp; Relative Pronouns:</strong> With <code>there/here</code>, verb matches the real subject after the verb (<em>There <strong>are</strong> two bugs</em>). With <code>who/which/that</code>, verb matches the antecedent (<em>She is one of those engineers who <strong>write</strong> clean tests</em>).</li>
+                </ol>
+              `
+            },
+            {
+              heading: "3.3 Common Grammar & SVA Errors Comparison Table",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Incorrect</th><th>Correct</th><th>Rule / Reason</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="bad-txt">Each of the students have submitted.</td><td class="good-txt">Each of the students has submitted.</td><td><code>Each</code> is singular regardless of plural <em>students</em>.</td></tr>
+                      <tr><td class="bad-txt">Neither Priya nor her friends was present.</td><td class="good-txt">Neither Priya nor her friends were present.</td><td>Proximity rule: nearest subject <em>friends</em> is plural.</td></tr>
+                      <tr><td class="bad-txt">The CEO, as well as the directors, are here.</td><td class="good-txt">The CEO, as well as the directors, is here.</td><td>Ignore <code>as well as...</code>; main subject <em>CEO</em> is singular.</td></tr>
+                      <tr><td class="bad-txt">The news are very encouraging today.</td><td class="good-txt">The news is very encouraging today.</td><td><em>News</em> is plural in form but singular in meaning.</td></tr>
+                      <tr><td class="bad-txt">A number of errors was found in the log.</td><td class="good-txt">A number of errors were found in the log.</td><td><code>A number of</code> means many → plural verb.</td></tr>
+                      <tr><td class="bad-txt">Ten thousand rupees are a high fee.</td><td class="good-txt">Ten thousand rupees is a high fee.</td><td>Single sum of money takes a singular verb.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          id: "m4",
+          code: "Module 4",
+          title: "Module 4 – Grammar Part II",
+          subtitle: "The 12 Tenses matrix, common tense errors (since/for, stative verbs, did+V1, time clauses), and Direct vs. Indirect Speech.",
+          badges: [
+            { text: "Module 4", cls: "blue" },
+            { text: "12 Tenses Matrix", cls: "emerald" },
+            { text: "Reported Speech", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "4.1 The 12 Tenses Matrix",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Aspect</th><th>Present</th><th>Past</th><th>Future</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Simple</strong><br/><span style="color:var(--text-muted);font-size:0.78rem;">Fact / Habit / Event</span></td>
+                        <td><code>V1 / V1+s</code><br/><em>"Code <strong>runs</strong> daily."</em></td>
+                        <td><code>V2</code><br/><em>"Code <strong>ran</strong> yesterday."</em></td>
+                        <td><code>will + V1</code><br/><em>"Code <strong>will run</strong> tomorrow."</em></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Continuous</strong><br/><span style="color:var(--text-muted);font-size:0.78rem;">Ongoing Action</span></td>
+                        <td><code>is/am/are + V-ing</code><br/><em>"She <strong>is testing</strong> now."</em></td>
+                        <td><code>was/were + V-ing</code><br/><em>"She <strong>was testing</strong> at 5 PM."</em></td>
+                        <td><code>will be + V-ing</code><br/><em>"She <strong>will be testing</strong> then."</em></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Perfect</strong><br/><span style="color:var(--text-muted);font-size:0.78rem;">Completed Prior to Ref</span></td>
+                        <td><code>has/have + V3</code><br/><em>"We <strong>have deployed</strong> v2."</em></td>
+                        <td><code>had + V3</code><br/><em>"We <strong>had deployed</strong> before noon."</em></td>
+                        <td><code>will have + V3</code><br/><em>"We <strong>will have deployed</strong> by 6 PM."</em></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Perfect Continuous</strong><br/><span style="color:var(--text-muted);font-size:0.78rem;">Duration up to Ref</span></td>
+                        <td><code>has/have been + V-ing</code><br/><em>"I <strong>have been coding</strong> since 9 AM."</em></td>
+                        <td><code>had been + V-ing</code><br/><em>"I <strong>had been coding</strong> for 2 hours."</em></td>
+                        <td><code>will have been + V-ing</code><br/><em>"I <strong>will have been coding</strong> for 3 hours."</em></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "4.2 Common Tense Errors (since/for, Stative Verbs, did+V1, Time Clauses)",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Error Pattern</th><th>Incorrect</th><th>Correct</th><th>Rule</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong><code>since</code> vs. <code>for</code></strong></td>
+                        <td class="bad-txt">I am working here since 2024 / for 9 AM.</td>
+                        <td class="good-txt">I have been working here since 2024 / for 2 years.</td>
+                        <td><code>since</code> = starting point; <code>for</code> = duration. Use Perfect / Perfect Continuous.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Stative Verbs</strong></td>
+                        <td class="bad-txt">I am knowing the answer; she is owning a car.</td>
+                        <td class="good-txt">I know the answer; she owns a car.</td>
+                        <td>Mental/possession/state verbs (<em>know, believe, own, seem, understand</em>) avoid <code>-ing</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong><code>did + V1</code></strong></td>
+                        <td class="bad-txt">Did you went to the lab? / He didn't knew.</td>
+                        <td class="good-txt">Did you go to the lab? / He didn't know.</td>
+                        <td>After <code>did / didn't</code>, always use base verb <code>V1</code>, never <code>V2</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong><code>will</code> in Time Clauses</strong></td>
+                        <td class="bad-txt">I will call you when I will reach home.</td>
+                        <td class="good-txt">I will call you when I reach home.</td>
+                        <td>Use Simple Present (not <code>will</code>) after <em>when, if, until, before, after, as soon as</em>.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Past Time + Present Perfect</strong></td>
+                        <td class="bad-txt">I have completed the task yesterday.</td>
+                        <td class="good-txt">I completed the task yesterday.</td>
+                        <td>Finished past time markers (<em>yesterday, last week, in 2022</em>) require Simple Past.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "4.3 Direct vs. Indirect (Reported) Speech Rules & Workplace Reporting",
+              html: `
+                <ul>
+                  <li><strong>Tense Backshift (when reporting verb is past, e.g., <em>said, told</em>):</strong>
+                    Simple Present → Simple Past; Present Cont. → Past Cont.; Present Perfect → Past Perfect; Simple Past → Past Perfect; <code>will → would</code>; <code>can → could</code>; <code>may → might</code>.</li>
+                  <li><strong>Pronoun &amp; Time/Place Shifts:</strong> Change 1st/2nd person pronouns logically. Shift <em>now → then</em>, <em>today → that day</em>, <em>tomorrow → the next day</em>, <em>yesterday → the previous day</em>, <em>here → there</em>, <em>this → that</em>.</li>
+                  <li><strong>Questions:</strong> Remove question mark and restore <code>Subject + Verb</code> order. Use <code>if / whether</code> for Yes/No questions; keep the <code>Wh-</code> word for Wh-questions.</li>
+                  <li><strong>Commands, Requests &amp; Advice:</strong> Use reporting verbs (<em>ordered, requested, advised, warned</em>) + <code>to + V1</code> (or <code>not to + V1</code>). Example: <em>"Don't share your OTP," the mentor warned → The mentor warned us <strong>not to share</strong> our OTP.</em></li>
+                  <li><strong>Universal Truths &amp; Habitual Facts (Exception):</strong> <strong>No tense backshift!</strong> <em>The professor said, "Water boils at 100°C" → The professor said that water <strong>boils</strong> at 100°C.</em></li>
+                  <li><strong>Workplace Reporting Examples:</strong>
+                    <ul>
+                      <li><em>Client call:</em> "We will finalize the UI tomorrow." → <em>The client confirmed that they <strong>would finalize</strong> the UI <strong>the next day</strong>.</em></li>
+                      <li><em>Standup:</em> "I fixed the login bug yesterday." → <em>Riya reported that she <strong>had fixed</strong> the login bug <strong>the previous day</strong>.</em></li>
+                    </ul>
+                  </li>
+                </ul>
+              `
+            }
+          ]
+        },
+        {
+          id: "m5",
+          code: "Module 5",
+          title: "Module 5 – Presentation Skills",
+          subtitle: "10 Idea Generation techniques, Speech Organization (3Ps), Extempore vs. Declamation vs. Elocution, and Visual/AV Aid guidelines.",
+          badges: [
+            { text: "Module 5", cls: "blue" },
+            { text: "10 Ideation Tools", cls: "emerald" },
+            { text: "Delivery & AV Aids", cls: "amber" }
+          ],
+          blocks: [
+            {
+              heading: "5.1 10 Idea Generation Techniques",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>#</th><th>Technique</th><th>How It Works</th><th>Best Used For</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>1</td><td><strong>Brainstorming</strong></td><td>Rapid group idea generation with zero criticism during ideation.</td><td>Kickoff topics &amp; wide solution pools.</td></tr>
+                      <tr><td>2</td><td><strong>Mind Mapping</strong></td><td>Radial visual diagram branching sub-ideas from a central theme.</td><td>Structuring talks &amp; connecting concepts.</td></tr>
+                      <tr><td>3</td><td><strong>SCAMPER</strong></td><td>7 prompts: <em>Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse</em>.</td><td>Improving existing products/speeches.</td></tr>
+                      <tr><td>4</td><td><strong>Brainwriting (6-3-5)</strong></td><td>Participants write ideas silently on cards/docs before sharing.</td><td>Ensuring quiet voices contribute equally.</td></tr>
+                      <tr><td>5</td><td><strong>Reverse Thinking</strong></td><td>Ask <em>"How could we make this fail?"</em> then flip answers into solutions.</td><td>Breaking mental blocks &amp; risk analysis.</td></tr>
+                      <tr><td>6</td><td><strong>Role Storming</strong></td><td>Ideate from another persona's perspective (e.g., customer, CEO, critic).</td><td>Empathy &amp; stakeholder objection prep.</td></tr>
+                      <tr><td>7</td><td><strong>Random Word Association</strong></td><td>Pick an unrelated word and force links back to the problem.</td><td>Fresh metaphors &amp; creative hooks.</td></tr>
+                      <tr><td>8</td><td><strong>Six Thinking Hats</strong></td><td>De Bono's 6 lenses: White (facts), Red (emotion), Black (risk), Yellow (value), Green (creativity), Blue (process).</td><td>Balanced decision-making &amp; argument review.</td></tr>
+                      <tr><td>9</td><td><strong>Storyboarding</strong></td><td>Sequential scene-by-scene visual cards mapping user/audience journey.</td><td>Narrative flow &amp; slide sequence planning.</td></tr>
+                      <tr><td>10</td><td><strong>Question Storming</strong></td><td>Generate questions only (no answers yet) to uncover root issues.</td><td>Reframing complex technical challenges.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "5.2 Speech Organization (Preparation, Practice, Delivery)",
+              html: `
+                <ol>
+                  <li><strong>Preparation (Structure &amp; Audience):</strong> Define objective and audience level. Build a 3-part arc:
+                    <ul>
+                      <li><strong>Introduction (15%):</strong> Hook (question/stat/story), thesis statement, and roadmap.</li>
+                      <li><strong>Body (70%):</strong> 2–4 logical points supported by evidence, examples, or demos with smooth signposting transitions.</li>
+                      <li><strong>Conclusion (15%):</strong> Crisp summary, key takeaway, and clear call-to-action (CTA).</li>
+                    </ul>
+                  </li>
+                  <li><strong>Practice (Rehearsal):</strong> Time the full talk aloud, refine cue cards (keywords only, never full scripts), record yourself to check filler words (<em>um, like, basically</em>), and rehearse Q&amp;A edge cases.</li>
+                  <li><strong>Delivery (Stage Presence):</strong> Maintain open posture, scan eye contact across all quadrants, vary vocal pace/volume/pauses, use purposeful hand gestures, and handle Q&amp;A calmly (listen, paraphrase, answer concisely, admit when a follow-up is needed).</li>
+                </ol>
+              `
+            },
+            {
+              heading: "5.3 Extempore vs. Declamation vs. Elocution",
+              html: `
+                <div class="table-wrap">
+                  <table class="nhce-table">
+                    <thead>
+                      <tr><th>Format</th><th>Core Definition</th><th>Prep Time &amp; Script</th><th>Primary Evaluation Focus</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Extempore</strong></td>
+                        <td>Spontaneous speech on an assigned topic delivered on the spot (or with 1–3 min prep).</td>
+                        <td>Minimal prep; no pre-written script.</td>
+                        <td>Quick thinking, logical structure, clarity, composure.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Declamation</strong></td>
+                        <td>Re-delivering a famous existing speech (e.g., Vivekananda, MLK Jr.) with dramatic passion.</td>
+                        <td>Pre-prepared memorized text (not original).</td>
+                        <td>Emotional conviction, dramatic timing, audience connection.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Elocution</strong></td>
+                        <td>Art of clear, expressive, grammatically precise public speaking/recitation.</td>
+                        <td>Prepared text or passage.</td>
+                        <td>Pronunciation, articulation, voice modulation, diction, poise.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              heading: "5.4 Visual & Audio-Visual Aid Guidelines",
+              html: `
+                <ul>
+                  <li><strong>Keep Slides Visual, Not Scripted:</strong> Follow the <strong>6×6 / minimal-text principle</strong>—phrases, diagrams, and charts instead of dense paragraphs.</li>
+                  <li><strong>Readability &amp; Contrast:</strong> Use high contrast (dark on light or light on dark), minimum <code>24 pt</code> body font, clean sans-serif typefaces, and max 2–3 colors per slide.</li>
+                  <li><strong>10/20/30 Benchmark (Guy Kawasaki):</strong> ~10 slides, 20 minutes, 30 pt minimum font as a sanity check against overcrowding.</li>
+                  <li><strong>Speak to the Audience, Not the Screen:</strong> Point briefly to visuals, then turn back to face listeners; never read slides word-for-word.</li>
+                  <li><strong>AV Contingency Plan:</strong> Test audio/HDMI/video clips beforehand, embed media offline, and keep a PDF backup ready in case of technical failure.</li>
+                </ul>
+              `
+            }
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         2. 50 MCQS (10 PER MODULE, MODULES 1–5)
+         --------------------------------------------------------------------- */
+      const MCQ_BANK = [
+        // Module 1 (10 MCQs)
+        { mod: "m1", q: "Which pair represents the two RECEPTIVE (input) skills in LSRW?", opts: ["Listening and Reading", "Speaking and Writing", "Listening and Speaking", "Reading and Writing"], ans: 0, exp: "Listening and Reading receive input; Speaking and Writing are productive output skills." },
+        { mod: "m1", q: "In the 7-step communication process, converting thoughts into words, symbols, or gestures is called:", opts: ["Encoding", "Decoding", "Channeling", "Feedback"], ans: 0, exp: "The sender encodes ideas into symbols before sending them through a channel." },
+        { mod: "m1", q: "Which step closes the communication loop and confirms whether the message was understood accurately?", opts: ["Feedback", "Encoding", "Noise", "Transmission"], ans: 0, exp: "Feedback from the receiver turns one-way transmission into two-way communication." },
+        { mod: "m1", q: "Misunderstanding caused by technical jargon, ambiguous words, or unfamiliar acronyms is a:", opts: ["Language / Semantic barrier", "Physical barrier", "Psychological barrier", "Mechanical noise"], ans: 0, exp: "Semantic barriers arise from word meanings, jargon, and linguistic ambiguity." },
+        { mod: "m1", q: "Poor microphone audio, loud traffic, and unstable Wi-Fi during a call are examples of:", opts: ["Physical barriers", "Cultural barriers", "Semantic barriers", "Assertive feedback"], ans: 0, exp: "Environmental and technical hardware/distance disruptions are physical barriers." },
+        { mod: "m1", q: "Prejudice, stage fright, and anger that block open reception of a message belong to:", opts: ["Psychological barriers", "Physical barriers", "Visual channels", "Decoding rules"], ans: 0, exp: "Emotional states, stress, bias, and attitude issues are psychological barriers." },
+        { mod: "m1", q: "Which communication channel provides a permanent legal/archival record for complex technical specifications?", opts: ["Written channel", "Non-verbal channel", "Oral-only channel", "Haptic channel"], ans: 0, exp: "Written channels (emails, specs, SOPs) create a verifiable, permanent record." },
+        { mod: "m1", q: "Saying 'Sure, take your time—some of us actually care about deadlines' in a sarcastic tone illustrates which style?", opts: ["Passive-Aggressive", "Assertive", "Passive", "Empathetic"], ans: 0, exp: "Indirect hostility, sarcasm, and veiled criticism define passive-aggressive communication." },
+        { mod: "m1", q: "Which communication style uses calm 'I' statements to state needs honestly while respecting the other person?", opts: ["Assertive", "Aggressive", "Manipulative", "Passive"], ans: 0, exp: "Assertive communication balances self-respect with respect for others." },
+        { mod: "m1", q: "Guilt-tripping or playing the victim to steer a teammate into doing extra work is:", opts: ["Manipulative communication", "Assertive communication", "Active listening", "Visual signaling"], ans: 0, exp: "Manipulative communication relies on covert pressure, guilt, or hidden agendas." },
+
+        // Module 2 (10 MCQs)
+        { mod: "m2", q: "How many total phonemes are in Standard English (RP), and how are they split between vowels and consonants?", opts: ["44 phonemes (20 vowels, 24 consonants)", "26 phonemes (5 vowels, 21 consonants)", "40 phonemes (16 vowels, 24 consonants)", "48 phonemes (24 vowels, 24 consonants)"], ans: 0, exp: "English has 44 distinct phonemes: 20 vowel sounds and 24 consonant sounds." },
+        { mod: "m2", q: "The 20 English vowel sounds consist of:", opts: ["5 long vowels, 7 short vowels, and 8 diphthongs", "7 long vowels, 5 short vowels, and 8 diphthongs", "6 long vowels, 6 short vowels, and 8 diphthongs", "5 long vowels, 8 short vowels, and 7 diphthongs"], ans: 0, exp: "There are 12 pure monophthongs (5 long + 7 short) plus 8 gliding diphthongs." },
+        { mod: "m2", q: "Which IPA symbol represents the unstressed neutral 'schwa' vowel heard at the start of 'about'?", opts: ["/ə/", "/æ/", "/ɜː/", "/ʌ/"], ans: 0, exp: "The schwa /ə/ is the most common unstressed vowel sound in English (e.g., /əˈbaʊt/)." },
+        { mod: "m2", q: "What is the correct IPA pronunciation of the word 'subtle'?", opts: ["/ˈsʌtl/", "/ˈsʌbtl/", "/ˈsuːbtəl/", "/ˈsʌbtəl/"], ans: 0, exp: "The 'b' in 'subtle' is silent: /ˈsʌtl/." },
+        { mod: "m2", q: "Which pronunciation error commonly occurs in 'pronunciation'?", opts: ["Saying '-noun-' instead of /nʌn/", "Stressing the final syllable", "Silent 'p' at the start", "Using /ʃ/ at the end"], ans: 0, exp: "'Pronunciation' is /prəˌnʌnsiˈeɪʃən/ (with /nʌn/), unlike the verb 'pronounce'." },
+        { mod: "m2", q: "In two-syllable noun/verb pairs like 'record' and 'present', where does primary stress usually fall when used as a NOUN?", opts: ["First syllable (ˈREcord, ˈPREsent)", "Second syllable (reˈCORD, preˈSENT)", "Both syllables equally", "No syllable is stressed"], ans: 0, exp: "Disyllabic noun/verb pairs typically stress the 1st syllable for nouns and 2nd for verbs." },
+        { mod: "m2", q: "In sentence stress, which group of words normally receives primary stress?", opts: ["Content words (nouns, main verbs, adjectives, adverbs)", "Articles and prepositions only", "Auxiliary verbs and conjunctions", "Only pronouns"], ans: 0, exp: "English stresses meaning-carrying content words while reducing function words." },
+        { mod: "m2", q: "English rhythm is classified as:", opts: ["Stress-timed", "Syllable-timed", "Tone-timed", "Mora-timed"], ans: 0, exp: "English keeps roughly equal intervals between stressed syllables (stress-timed)." },
+        { mod: "m2", q: "Which intonation pattern is typically used for polite hesitation or implied contrast (e.g., 'The design looks good, but...')?", opts: ["Falling-Rising (↘↗)", "Pure Falling (↘)", "Flat monotone", "Sharp Falling only"], ans: 0, exp: "Falling-rising intonation signals doubt, reservation, or an unstated 'but'." },
+        { mod: "m2", q: "Which method directly targets Mother Tongue Influence (MTI) confusions like /v/ vs /w/ or /s/ vs /ʃ/?", opts: ["Minimal pairs drilling + shadowing with IPA check", "Memorizing silent letters only", "Speaking faster without pauses", "Avoiding sentence stress"], ans: 0, exp: "Minimal pairs isolate the exact contrasting phoneme, while shadowing trains natural rhythm." },
+
+        // Module 3 (10 MCQs)
+        { mod: "m3", q: "In 'She wrote a remarkably clear report', what part of speech is 'remarkably'?", opts: ["Adverb (modifying adjective 'clear')", "Adjective", "Conjunction", "Preposition"], ans: 0, exp: "'Remarkably' is an adverb modifying the adjective 'clear'." },
+        { mod: "m3", q: "Which acronym lists all seven coordinating conjunctions in English?", opts: ["FANBOYS (for, and, nor, but, or, yet, so)", "SANAM", "SCAMPER", "LSRW"], ans: 0, exp: "FANBOYS stands for For, And, Nor, But, Or, Yet, So." },
+        { mod: "m3", q: "Choose the correct sentence: 'Neither the mentor nor the students ___ notified of the room change.'", opts: ["were", "was", "is", "has been"], ans: 0, exp: "By the proximity rule with 'neither...nor', the verb agrees with nearest subject 'students' (plural)." },
+        { mod: "m3", q: "Choose the correct verb: 'The team lead, along with three developers, ___ attending the review.'", opts: ["is", "are", "were", "have been"], ans: 0, exp: "Ignore intervening 'along with...' phrases; the main subject 'team lead' is singular." },
+        { mod: "m3", q: "Which sentence follows the 'Bread and butter' single-idea exception of Subject-Verb Agreement?", opts: ["Bread and butter is my usual breakfast.", "Bread and butter are sold separately in different aisles is.", "Bread and butter were a single item.", "Bread and butter have being served."], ans: 0, exp: "Two nouns joined by 'and' expressing one unified item/idea take a singular verb." },
+        { mod: "m3", q: "Select the correct option: 'Each of the fifty applicants ___ required to upload a portfolio.'", opts: ["is", "are", "were", "have"], ans: 0, exp: "Indefinite pronouns like 'each', 'everyone', and 'neither' take singular verbs." },
+        { mod: "m3", q: "Contrast 'The number of' vs 'A number of': Which sentence is grammatically correct?", opts: ["A number of bugs were fixed, and the number of open tickets is low.", "A number of bugs was fixed, and the number of open tickets are low.", "Both take plural verbs always.", "Both take singular verbs always."], ans: 0, exp: "'A number of' (= several) takes plural; 'The number of' (= the count) takes singular." },
+        { mod: "m3", q: "Which noun looks plural in form but takes a SINGULAR verb?", opts: ["Mathematics / News", "Scissors", "Trousers", "Spectacles"], ans: 0, exp: "Subject names (Mathematics, Physics) and 'news' are singular despite ending in -s." },
+        { mod: "m3", q: "Select the correct sentence for quantities/sums:", opts: ["Fifty thousand rupees is the budget for the prototype.", "Fifty thousand rupees are the budget for the prototype.", "Fifty thousand rupees were budgets.", "Fifty thousand rupee are budgeted."], ans: 0, exp: "A sum of money or distance treated as one total unit takes a singular verb." },
+        { mod: "m3", q: "Select the correct relative-clause agreement: 'He is one of the engineers who ___ Python daily.'", opts: ["use", "uses", "is using", "has used"], ans: 0, exp: "The antecedent of 'who' is the plural 'engineers', so the verb is plural ('use')." },
+
+        // Module 4 (10 MCQs)
+        { mod: "m4", q: "Which tense structure is 'will have + V3 (past participle)'?", opts: ["Future Perfect", "Future Continuous", "Present Perfect", "Future Perfect Continuous"], ans: 0, exp: "Future Perfect (will have + V3) describes an action completed before a future reference time." },
+        { mod: "m4", q: "Choose the correct sentence using 'since' or 'for':", opts: ["She has been working on this model since Monday.", "She is working on this model since Monday.", "She has been working on this model for Monday.", "She worked on this model since two hours."], ans: 0, exp: "'Since' marks a starting point (Monday) and requires a Perfect / Perfect Continuous tense." },
+        { mod: "m4", q: "Why is 'I am knowing the formula' incorrect in standard English?", opts: ["'Know' is a stative verb and is not used in continuous (-ing) tenses.", "'Know' requires 'did' before it.", "'Knowing' is only a noun.", "Present continuous needs 'have'."], ans: 0, exp: "Stative verbs (know, believe, own, seem) express states rather than ongoing physical actions." },
+        { mod: "m4", q: "Fix the error: 'Did you attended the communicative English lab yesterday?'", opts: ["Did you attend the communicative English lab yesterday?", "Did you attending the lab yesterday?", "Have you attended the lab yesterday?", "Do you attended the lab yesterday?"], ans: 0, exp: "Auxiliary 'did' is always followed by the base verb V1 ('attend'), never V2." },
+        { mod: "m4", q: "Choose the grammatically correct future time clause:", opts: ["I will share the notes as soon as I reach home.", "I will share the notes as soon as I will reach home.", "I share the notes as soon as I will reach.", "I am sharing when I will reaching."], ans: 0, exp: "Do not use 'will' inside time/conditional clauses after 'when, if, until, as soon as'; use Simple Present." },
+        { mod: "m4", q: "Convert to Indirect Speech: He said, 'I completed the report yesterday.'", opts: ["He said that he had completed the report the previous day.", "He said that he completes the report yesterday.", "He said that I had completed the report tomorrow.", "He told that he has completed the report."], ans: 0, exp: "Simple Past backshifts to Past Perfect ('had completed') and 'yesterday' shifts to 'the previous day'." },
+        { mod: "m4", q: "Convert to Indirect Speech: She asked me, 'Are you attending the seminar?'", opts: ["She asked me if I was attending the seminar.", "She asked me was I attending the seminar?", "She asked me that I am attending the seminar.", "She told me if I attended the seminar."], ans: 0, exp: "Yes/No questions use 'if/whether' and statement word order (Subject + Verb) without a question mark." },
+        { mod: "m4", q: "Convert the command: The lab instructor said, 'Do not touch the live wire.'", opts: ["The lab instructor warned us not to touch the live wire.", "The lab instructor warned us to not touched the wire.", "The lab instructor said that do not touch the wire.", "The lab instructor asked if we touch the wire."], ans: 0, exp: "Negative commands convert using 'warned/told + object + not to + V1'." },
+        { mod: "m4", q: "Convert the universal truth: The teacher said, 'The Earth revolves around the Sun.'", opts: ["The teacher said that the Earth revolves around the Sun.", "The teacher said that the Earth revolved around the Sun.", "The teacher asked whether the Earth revolves.", "The teacher said that the Earth will revolve."], ans: 0, exp: "Universal truths and scientific laws do NOT undergo tense backshift in indirect speech." },
+        { mod: "m4", q: "In workplace reporting, 'We will ship the patch tomorrow' said on Tuesday is reported as:", opts: ["The team confirmed they would ship the patch the next day.", "The team confirmed they will ship the patch yesterday.", "The team said we ship tomorrow.", "The team reported they had shipping the patch."], ans: 0, exp: "'will' backshifts to 'would' and 'tomorrow' shifts to 'the next day'." },
+
+        // Module 5 (10 MCQs)
+        { mod: "m5", q: "In the SCAMPER ideation technique, what does the letter 'M' stand for?", opts: ["Modify (or Magnify / Minimize)", "Memorize", "Measure", "Monologue"], ans: 0, exp: "SCAMPER stands for Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse." },
+        { mod: "m5", q: "Which idea generation technique asks 'How can we cause the opposite problem or make this fail?' first?", opts: ["Reverse Thinking", "Brainwriting", "Storyboarding", "Random Word Association"], ans: 0, exp: "Reverse Thinking flips failure scenarios back into creative preventive solutions." },
+        { mod: "m5", q: "In Edward de Bono's Six Thinking Hats, which hat focuses strictly on facts, data, and objective gaps?", opts: ["White Hat", "Red Hat", "Black Hat", "Yellow Hat"], ans: 0, exp: "White = neutral facts/data; Red = feelings; Black = caution/risks; Yellow = optimism; Green = creativity; Blue = process." },
+        { mod: "m5", q: "Which ideation technique ensures quiet team members contribute ideas silently on paper/cards before discussion?", opts: ["Brainwriting", "Role Storming", "Elocution", "Declamation"], ans: 0, exp: "Brainwriting prevents dominant speakers from overshadowing introverted participants." },
+        { mod: "m5", q: "What are the three 'Ps' of systematic Speech Organization and execution?", opts: ["Preparation, Practice, Performance (Delivery)", "Pitch, Posture, PowerPoint", "Prompt, Parse, Print", "Passive, Aggressive, Assertive"], ans: 0, exp: "Effective presentations follow Preparation (structure), Practice (rehearsal), and Delivery." },
+        { mod: "m5", q: "During Q&A after a technical presentation, what is the best way to handle a complex question?", opts: ["Listen fully, paraphrase briefly, answer concisely, or offer a concrete follow-up.", "Interrupt mid-question to save time.", "Read the entire slide deck again.", "Argue defensively if challenged."], ans: 0, exp: "Paraphrasing clarifies the question for the room and keeps answers composed and credible." },
+        { mod: "m5", q: "Which speaking format involves re-delivering a famous historical or literary speech with dramatic conviction?", opts: ["Declamation", "Extempore", "Brainstorming", "Question Storming"], ans: 0, exp: "Declamation is the passionate re-delivery of a famous existing speech." },
+        { mod: "m5", q: "How does Extempore differ from Elocution?", opts: ["Extempore is spontaneous/unscripted speaking; Elocution focuses on polished articulation and vocal delivery of prepared text.", "Extempore uses memorized poems; Elocution has zero prep.", "They are identical terms.", "Extempore prohibits eye contact."], ans: 0, exp: "Extempore tests impromptu organization; Elocution emphasizes diction, voice modulation, and clarity." },
+        { mod: "m5", q: "Which visual aid guideline helps keep presentation slides readable and uncluttered?", opts: ["Use concise bullet phrases (~6×6 rule), high contrast, and ≥24 pt fonts.", "Paste full paragraphs so the audience can read while you talk.", "Use 6+ bright neon fonts per slide.", "Turn your back to the audience and read every slide word-for-word."], ans: 0, exp: "Slides should support the speaker visually with short phrases, clear charts, and legible font sizes." },
+        { mod: "m5", q: "What is the purpose of Storyboarding during presentation planning?", opts: ["Sequencing key visual scenes/slides in a logical narrative arc before building decks.", "Drilling minimal pairs in English.", "Correcting subject-verb agreement.", "Converting direct speech to indirect speech."], ans: 0, exp: "Storyboarding maps the audience journey slide-by-slide so transitions flow naturally." }
+      ];
+
+      /* ---------------------------------------------------------------------
+         3. SAMPLE DESCRIPTIVE QUESTIONS (5 & 10 MARKS)
+         --------------------------------------------------------------------- */
+      const DESCRIPTIVE_QS = [
+        // Module 1
+        {
+          id: "d1", mod: "m1", marks: 10,
+          q: "Explain the 7-step Communication Process with a neat block flow diagram and discuss how Noise affects each stage.",
+          hint: [
+            "Draw the cyclic flow: Sender → Encoding → Message → Channel → Receiver → Decoding → Feedback (plus Noise acting across stages).",
+            "Define each of the 7 stages concisely with an engineering/workplace example (e.g., team lead sending a sprint update).",
+            "Explain 4 types of noise (physical, psychological, semantic, technical) and why Feedback completes the loop."
+          ]
+        },
+        {
+          id: "d2", mod: "m1", marks: 10,
+          q: "Compare the 5 Communication Styles (Passive, Aggressive, Passive-Aggressive, Assertive, Manipulative) using a workplace scenario.",
+          hint: [
+            "Define all 5 styles by behavior, vocal/body cues, and underlying mindset.",
+            "Include a comparison table showing exact sample dialogues for a single scenario (e.g., missed deadline or unfair workload).",
+            "Explain why Assertive communication ('I' statements + mutual respect) yields sustainable team trust."
+          ]
+        },
+        {
+          id: "d3", mod: "m1", marks: 5,
+          q: "What are the major Barriers to Effective Communication? Suggest practical remedies for any three.",
+          hint: [
+            "Categorize into Physical, Psychological, Language/Semantic, and Cultural barriers.",
+            "Give 1 concrete example per barrier and 1 actionable remedy (e.g., plain language, active listening, quiet channel)."
+          ]
+        },
+        {
+          id: "d4", mod: "m1", marks: 5,
+          q: "Discuss the significance of LSRW skills for an engineering graduate in an AI-enabled workplace.",
+          hint: [
+            "Distinguish Receptive (Listening, Reading) vs. Productive (Speaking, Writing) skills.",
+            "Connect each skill to technical roles: client discovery (L), demos/interviews (S), reading specs/AI outputs (R), docs/prompting (W)."
+          ]
+        },
+        // Module 2
+        {
+          id: "d5", mod: "m2", marks: 10,
+          q: "Classify the 44 phonemes of English with IPA symbols and examples. Distinguish clearly between monophthongs and diphthongs.",
+          hint: [
+            "State total 44 = 20 Vowels (12 monophthongs: 5 long + 7 short; 8 diphthongs) + 24 Consonants.",
+            "List consonants by manner of articulation: Plosives (6), Fricatives (9), Affricates (2), Nasals (3), Approximants (4).",
+            "Provide IPA + 1 example word for each vowel subgroup and key consonants (/θ, ð, ʃ, ʒ, ŋ/)."
+          ]
+        },
+        {
+          id: "d6", mod: "m2", marks: 10,
+          q: "Explain Word Stress, Sentence Stress, Rhythm, and the 4 Intonation Patterns with appropriate examples.",
+          hint: [
+            "Explain word stress and noun/verb stress shift (ˈREcord vs. reˈCORD; ˈPREsent vs. preˈSENT).",
+            "Contrast content words (stressed) vs. function words (unstressed/schwa) and stress-timed rhythm.",
+            "Illustrate all 4 intonation contours: Falling (↘), Rising (↗), Falling-Rising (↘↗), Rising-Falling (↗↘)."
+          ]
+        },
+        {
+          id: "d7", mod: "m2", marks: 5,
+          q: "What is Mother Tongue Influence (MTI)? Outline five practical techniques to reduce MTI in spoken English.",
+          hint: [
+            "Define MTI as transfer of native phoneme/rhythm habits into English (e.g., /v/-/w/, /s/-/ʃ/, syllable-timed speech).",
+            "Cover 5 methods: Minimal pairs, IPA dictionary checks, Shadowing, aspiration/dental drills, and AI pronunciation tools."
+          ]
+        },
+        {
+          id: "d8", mod: "m2", marks: 5,
+          q: "Write the correct IPA transcription and highlight silent letters/traps for any five commonly mispronounced English words.",
+          hint: [
+            "Pick 5 standard exam words: Wednesday /ˈwenzdeɪ/, Subtle /ˈsʌtl/, Receipt /rɪˈsiːt/, Epitome /ɪˈpɪtəmi/, Genre /ˈʒɒnrə/, Colonel /ˈkɜːnl/.",
+            "Explicitly state both the IPA and the common mispronunciation trap for full 5 marks."
+          ]
+        },
+        // Module 3
+        {
+          id: "d9", mod: "m3", marks: 10,
+          q: "List all 8 Parts of Speech with definitions, subtypes, and two illustrative sentences for each.",
+          hint: [
+            "Cover Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection.",
+            "Include key subtypes (e.g., Collective/Abstract nouns, Relative/Reflexive pronouns, FANBOYS vs. Subordinating conjunctions)."
+          ]
+        },
+        {
+          id: "d10", mod: "m3", marks: 10,
+          q: "State and illustrate any 8–10 rules of Subject-Verb Agreement along with important exceptions.",
+          hint: [
+            "Structure as numbered rules: Compound 'and' + single-idea exception ('bread and butter'), Proximity ('neither/nor'), Indefinite pronouns + SANAM exception, Intervening 'along with', Collective nouns, Plural-form singulars ('news'), Units/sums, 'The number of' vs. 'A number of', Relative clauses.",
+            "Write crisp bold verb examples for every rule."
+          ]
+        },
+        {
+          id: "d11", mod: "m3", marks: 5,
+          q: "Identify and correct five common Subject-Verb Agreement errors made in academic/technical writing, stating the rule for each.",
+          hint: [
+            "Include classic traps: 'Each of the modules have...', 'Neither the lead nor the interns was...', 'The CEO as well as managers are...', 'A number of errors was...', 'Mathematics are...'.",
+            "Format as Incorrect → Corrected → Rule Applied."
+          ]
+        },
+        {
+          id: "d12", mod: "m3", marks: 5,
+          q: "Differentiate between Coordinating, Subordinating, and Correlative Conjunctions with examples.",
+          hint: [
+            "Coordinating (FANBOYS) join equal grammatical units; Subordinating (because, although, if) join dependent clauses; Correlative (either...or, not only...but also) work in balanced pairs.",
+            "Highlight parallel structure and SVA proximity for correlative pairs."
+          ]
+        },
+        // Module 4
+        {
+          id: "d13", mod: "m4", marks: 10,
+          q: "Present the 12 Tenses Matrix with verb structures and example sentences, and explain four common tense errors.",
+          hint: [
+            "Draw a 4×3 grid: Simple, Continuous, Perfect, Perfect Continuous × Present, Past, Future.",
+            "Explain 4 common errors: since vs. for, stative verbs (-ing error), did + V1, and avoiding 'will' inside time/conditional clauses."
+          ]
+        },
+        {
+          id: "d14", mod: "m4", marks: 10,
+          q: "Explain the rules for converting Direct Speech into Indirect Speech across statements, questions, commands, and universal truths.",
+          hint: [
+            "Show tense backshift table (Simple Present → Simple Past, Present Perfect → Past Perfect, will → would, etc.) + time/place shifts.",
+            "Cover Yes/No ('if/whether') & Wh-questions (restoring Subject+Verb order), Commands/Advice ('to + V1' / 'not to + V1'), and Universal Truths (no backshift)."
+          ]
+        },
+        {
+          id: "d15", mod: "m4", marks: 5,
+          q: "Explain the difference between 'since' and 'for', and list six stative verbs that should not be used in continuous tenses.",
+          hint: [
+            "'Since' = specific starting point (since 9 AM, since 2023); 'For' = duration (for two hours, for five years).",
+            "Stative verbs: know, believe, understand, own, belong, seem (with corrected vs. incorrect sentences)."
+          ]
+        },
+        {
+          id: "d16", mod: "m4", marks: 5,
+          q: "Convert five workplace standup/client statements from Direct Speech into professional Indirect Speech reporting.",
+          hint: [
+            "Include a timeline statement ('will deploy tomorrow'), a past report ('fixed the bug yesterday'), a question ('Have you tested the API?'), a directive ('Don't skip unit tests'), and a scientific/system fact."
+          ]
+        },
+        // Module 5
+        {
+          id: "d17", mod: "m5", marks: 10,
+          q: "Describe any 6–10 Idea Generation techniques (including SCAMPER, Six Thinking Hats, Mind Mapping, and Brainwriting) with applications.",
+          hint: [
+            "Define each technique clearly and explain when to use it (divergent brainstorming vs. Six Hats structured evaluation vs. SCAMPER product refinement).",
+            "Spell out SCAMPER (Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse) and all 6 Hat colors."
+          ]
+        },
+        {
+          id: "d18", mod: "m5", marks: 10,
+          q: "Explain Speech Organization across Preparation, Practice, and Delivery, along with Visual / Audio-Visual Aid best practices.",
+          hint: [
+            "Break down Preparation (15% Intro hook/roadmap, 70% Body signposts, 15% Conclusion CTA), Practice (timing, cue cards, recording), Delivery (posture, eye contact, vocal variety, Q&A).",
+            "Add Visual Aid rules: minimal text (6×6), ≥24 pt font, high contrast, charts over walls of text, and AV backup plan."
+          ]
+        },
+        {
+          id: "d19", mod: "m5", marks: 5,
+          q: "Distinguish between Extempore, Declamation, and Elocution with their purpose and evaluation criteria.",
+          hint: [
+            "Use a 3-row comparison table covering Definition, Script/Prep Time, and Key Judging Criteria.",
+            "Give 1 campus/competition example for each."
+          ]
+        },
+        {
+          id: "d20", mod: "m5", marks: 5,
+          q: "Apply the SCAMPER technique to improve a standard college project presentation or mobile app idea.",
+          hint: [
+            "Write 1 concrete improvement action for each of the 7 letters: S, C, A, M, P, E, R.",
+            "Keep each point 1–2 crisp lines tied directly to the chosen example."
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         4. STATE & DOM REFERENCES
+         --------------------------------------------------------------------- */
+      const STORAGE_KEY = "nhce_eng_lab_quiz_best_v1";
+
+      const state = {
+        activeTab: "notes",
+        modFilter: "all",
+        openModules: new Set(["m1"]),
+        quizMod: "all",
+        quizQuestions: [],
+        quizAnswered: 0,
+        quizCorrect: 0,
+        quizBest: Number(localStorage.getItem(STORAGE_KEY) || 0),
+        descSearch: "",
+        descMod: "all",
+        descMarks: "all",
+        openHints: new Set()
+      };
+
+      const navToggleBtn = document.getElementById("navToggleBtn");
+      const collapsibleNav = document.getElementById("collapsibleNav");
+      const mainTabBtns = document.querySelectorAll(".main-tab-btn");
+      const tabPanels = {
+        notes: document.getElementById("tab-notes"),
+        quiz: document.getElementById("tab-quiz"),
+        descriptive: document.getElementById("tab-descriptive")
+      };
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ---------------------------------------------------------------------
+         5. COLLAPSIBLE NAVIGATION & TAB SWITCHING
+         --------------------------------------------------------------------- */
+      navToggleBtn.addEventListener("click", () => {
+        const isOpen = collapsibleNav.classList.toggle("open");
+        navToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      function switchTab(tabName) {
+        if (!tabPanels[tabName]) return;
+        state.activeTab = tabName;
+        mainTabBtns.forEach((b) => {
+          const act = b.dataset.tab === tabName;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-selected", String(act));
+        });
+        document.querySelectorAll("[data-jump-section]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.jumpSection === tabName);
+        });
+        Object.keys(tabPanels).forEach((k) => {
+          tabPanels[k].classList.toggle("view-hidden", k !== tabName);
+        });
+        if (window.innerWidth <= 760) {
+          collapsibleNav.classList.remove("open");
+          navToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      mainTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-section]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.dataset.jumpSection);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         6. MODULE NOTES RENDERER (TABS + ACCORDIONS)
+         --------------------------------------------------------------------- */
+      const accMount = document.getElementById("modulesAccordionMount");
+      const modFilterPills = document.getElementById("modFilterPills");
+
+      function renderNotes() {
+        const list = state.modFilter === "all"
+          ? MODULES
+          : MODULES.filter((m) => m.id === state.modFilter);
+
+        accMount.innerHTML = list.map((mod) => {
+          const isOpen = state.openModules.has(mod.id) || state.modFilter !== "all";
+          const badgesHtml = mod.badges.map((b) => `<span class="badge ${b.cls}">${escHtml(b.text)}</span>`).join("");
+          const blocksHtml = mod.blocks.map((blk) => `
+            <div class="note-block">
+              <h3>${escHtml(blk.heading)}</h3>
+              <div class="note-body">${blk.html}</div>
+            </div>
+          `).join("");
+
+          return `
+            <article class="accordion-card ${isOpen ? "open" : ""}" id="acc-${mod.id}">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" data-acc-id="${mod.id}">
+                <div class="acc-head-left">
+                  <div class="acc-badges">${badgesHtml}</div>
+                  <h2 class="acc-title">${escHtml(mod.title)}</h2>
+                  <p class="acc-sub">${escHtml(mod.subtitle)}</p>
+                </div>
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="accordion-body">${blocksHtml}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      accMount.addEventListener("click", (e) => {
+        const trig = e.target.closest("[data-acc-id]");
+        if (!trig) return;
+        const id = trig.dataset.accId;
+        if (state.openModules.has(id)) state.openModules.delete(id);
+        else state.openModules.add(id);
+        const card = document.getElementById("acc-" + id);
+        if (card) {
+          const nowOpen = state.openModules.has(id);
+          card.classList.toggle("open", nowOpen);
+          trig.setAttribute("aria-expanded", String(nowOpen));
+        }
+      });
+
+      modFilterPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mod-view]");
+        if (!btn) return;
+        state.modFilter = btn.dataset.modView;
+        if (state.modFilter !== "all") state.openModules.add(state.modFilter);
+        modFilterPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderNotes();
+      });
+
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        MODULES.forEach((m) => state.openModules.add(m.id));
+        renderNotes();
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        state.openModules.clear();
+        renderNotes();
+      });
+
+      /* ---------------------------------------------------------------------
+         7. INTERACTIVE 50-MCQ PRACTICE QUIZ
+         --------------------------------------------------------------------- */
+      const quizMount = document.getElementById("quizMount");
+      const quizScoreText = document.getElementById("quizScoreText");
+      const quizBestText = document.getElementById("quizBestText");
+      const quizModFilter = document.getElementById("quizModFilter");
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateQuizStats() {
+        const total = state.quizQuestions.length;
+        const pct = total > 0 ? Math.round((state.quizCorrect / total) * 100) : 0;
+        quizScoreText.textContent = `Score: ${state.quizCorrect} / ${total} (${state.quizAnswered} answered)`;
+        if (state.quizAnswered === total && total > 0 && pct > state.quizBest) {
+          state.quizBest = pct;
+          try { localStorage.setItem(STORAGE_KEY, String(pct)); } catch (_) {}
+        }
+        quizBestText.textContent = `Best: ${state.quizBest}%`;
+      }
+
+      function buildQuiz() {
+        const pool = state.quizMod === "all"
+          ? MCQ_BANK
+          : MCQ_BANK.filter((item) => item.mod === state.quizMod);
+
+        state.quizQuestions = shuffle(pool).map((item) => {
+          const opts = shuffle(item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans })));
+          return {
+            mod: item.mod,
+            q: item.q,
+            opts,
+            exp: item.exp,
+            answered: false
+          };
+        });
+        state.quizAnswered = 0;
+        state.quizCorrect = 0;
+        updateQuizStats();
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const letters = ["A", "B", "C", "D"];
+        quizMount.innerHTML = state.quizQuestions.map((item, qIdx) => `
+          <div class="quiz-q-card" data-q-idx="${qIdx}">
+            <div class="quiz-q-meta">
+              <span class="badge blue">Q${qIdx + 1}</span>
+              <span class="badge">${escHtml(item.mod.toUpperCase())}</span>
+            </div>
+            <p class="quiz-q-title">${escHtml(item.q)}</p>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => `
+                <button type="button" class="quiz-opt-btn" data-q="${qIdx}" data-o="${oIdx}">
+                  <strong>${letters[oIdx]}.</strong>
+                  <span>${escHtml(opt.text)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback" id="qfb-${qIdx}"></div>
+          </div>
+        `).join("");
+      }
+
+      quizMount.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quiz-opt-btn");
+        if (!btn) return;
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        const item = state.quizQuestions[qIdx];
+        if (!item || item.answered) return;
+
+        item.answered = true;
+        state.quizAnswered += 1;
+        const chosen = item.opts[oIdx];
+        const card = quizMount.querySelector(`[data-q-idx="${qIdx}"]`);
+        card.querySelectorAll(".quiz-opt-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (item.opts[idx].isCorrect) b.classList.add("correct");
+          else if (idx === oIdx) b.classList.add("wrong");
+        });
+
+        const fb = document.getElementById("qfb-" + qIdx);
+        if (chosen.isCorrect) {
+          state.quizCorrect += 1;
+          fb.className = "quiz-feedback visible ok";
+          fb.textContent = "✓ Correct — " + item.exp;
+        } else {
+          fb.className = "quiz-feedback visible bad";
+          fb.textContent = "✕ Incorrect — " + item.exp;
+        }
+        updateQuizStats();
+      });
+
+      quizModFilter.addEventListener("change", (e) => {
+        state.quizMod = e.target.value;
+        buildQuiz();
+      });
+
+      document.getElementById("retryQuizBtn").addEventListener("click", () => {
+        buildQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ---------------------------------------------------------------------
+         8. SAMPLE DESCRIPTIVE QUESTIONS (5 & 10 MARKS)
+         --------------------------------------------------------------------- */
+      const descListMount = document.getElementById("descListMount");
+      const descCountChip = document.getElementById("descCountChip");
+      const descSearchInput = document.getElementById("descSearchInput");
+      const descModFilter = document.getElementById("descModFilter");
+      const descMarksFilter = document.getElementById("descMarksFilter");
+
+      function renderDescriptive() {
+        const q = state.descSearch.trim().toLowerCase();
+        const filtered = DESCRIPTIVE_QS.filter((item) => {
+          if (state.descMod !== "all" && item.mod !== state.descMod) return false;
+          if (state.descMarks !== "all" && String(item.marks) !== state.descMarks) return false;
+          if (q) {
+            const hay = (item.q + " " + item.hint.join(" ") + " " + item.mod).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        descCountChip.textContent = `${filtered.length} Question${filtered.length === 1 ? "" : "s"} Shown`;
+
+        if (!filtered.length) {
+          descListMount.innerHTML = `<div class="empty-state">No descriptive questions match your current filter/search. Clear the search box or select All Modules.</div>`;
+          return;
+        }
+
+        descListMount.innerHTML = filtered.map((item) => {
+          const isOpen = state.openHints.has(item.id);
+          const mCls = item.marks === 10 ? "amber" : "emerald";
+          return `
+            <article class="desc-card">
+              <div class="desc-head">
+                <div class="desc-badges">
+                  <span class="badge blue">${escHtml(item.mod.toUpperCase())}</span>
+                  <span class="badge ${mCls}">${item.marks} Marks</span>
+                </div>
+              </div>
+              <p class="desc-q">${escHtml(item.q)}</p>
+              <button type="button" class="action-btn" data-hint-id="${item.id}" aria-expanded="${isOpen}">
+                ${isOpen ? "▾ Hide Outline Hint" : "▸ Show Outline Hint"}
+              </button>
+              <div class="desc-hint ${isOpen ? "open" : ""}" id="hint-${item.id}">
+                <strong>Exam Answer Outline (${item.marks}-Mark Structure):</strong>
+                <ul>${item.hint.map((h) => `<li>${escHtml(h)}</li>`).join("")}</ul>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      descListMount.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hint-id]");
+        if (!btn) return;
+        const id = btn.dataset.hintId;
+        if (state.openHints.has(id)) state.openHints.delete(id);
+        else state.openHints.add(id);
+        renderDescriptive();
+      });
+
+      descSearchInput.addEventListener("input", (e) => {
+        state.descSearch = e.target.value;
+        renderDescriptive();
+      });
+
+      descModFilter.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dmod]");
+        if (!btn) return;
+        state.descMod = btn.dataset.dmod;
+        descModFilter.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDescriptive();
+      });
+
+      descMarksFilter.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dmarks]");
+        if (!btn) return;
+        state.descMarks = btn.dataset.dmarks;
+        descMarksFilter.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDescriptive();
+      });
+
+      /* ---------------------------------------------------------------------
+         9. BOOT
+         --------------------------------------------------------------------- */
+      renderNotes();
+      buildQuiz();
+      renderDescriptive();
+    })();
+  </script>
+</body>
+</html>

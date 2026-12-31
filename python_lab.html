@@ -52,6 +52,8 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -63,6 +65,8 @@
       font-size: 16px;
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     button, input, select {
@@ -80,6 +84,19 @@
 
     code, pre, .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    pre {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    code {
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .theory-content code, .pyq-answer code, .modal-body code, .quiz-q-title code, .quiz-opt-btn code {
@@ -89,6 +106,9 @@
       padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.88em;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
     }
 
     pre.code-block {
@@ -97,6 +117,8 @@
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
       font-size: 0.87rem;
       line-height: 1.5;
       color: #E2E8F0;
@@ -260,8 +282,9 @@
     }
 
     .search-wrap {
-      flex: 1 1 200px;
-      min-width: 170px;
+      flex: 1 1 180px;
+      min-width: 0;
+      max-width: 100%;
       position: relative;
       display: flex;
       align-items: center;
@@ -377,8 +400,10 @@
        ========================================================================= */
     .app-container {
       max-width: 1240px;
+      width: 100%;
       margin: 0 auto;
       padding: 18px 14px 56px;
+      overflow-x: hidden;
     }
 
     /* =========================================================================
@@ -934,12 +959,15 @@
       flex-direction: column;
       gap: 18px;
       min-width: 0;
+      max-width: 100%;
     }
 
     .detail-sidebar {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .section-card {
@@ -948,6 +976,9 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .section-header {
@@ -1004,6 +1035,14 @@
 
     .section-body {
       padding: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .theory-content {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     .topic-hero-head {
@@ -1118,7 +1157,9 @@
 
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 12px 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -1128,7 +1169,6 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.89rem;
-      min-width: 420px;
     }
 
     table.nhce-table th {
@@ -1138,6 +1178,7 @@
       padding: 8px 11px;
       font-weight: 700;
       border-bottom: 1px solid var(--border-subtle);
+      overflow-wrap: break-word;
     }
 
     table.nhce-table td {
@@ -1145,6 +1186,12 @@
       border-top: 1px solid var(--border-subtle);
       vertical-align: top;
       color: var(--text-primary);
+      overflow-wrap: break-word;
+    }
+
+    table.nhce-table td code, table.nhce-table th code {
+      word-break: break-word;
+      white-space: normal;
     }
 
     table.nhce-table tbody tr:nth-child(even) {
@@ -1154,9 +1201,10 @@
     /* Syntax & Code Cards */
     .syntax-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: 10px;
       margin: 12px 0;
+      max-width: 100%;
     }
 
     .syntax-card {
@@ -1167,6 +1215,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .syntax-card-top {
@@ -1216,6 +1266,8 @@
       padding: 8px 10px;
       white-space: pre-wrap;
       word-break: break-word;
+      overflow-x: auto;
+      max-width: 100%;
       margin: 0;
     }
 
@@ -1229,13 +1281,14 @@
        ========================================================================= */
     .sim-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
       gap: 10px;
       margin-bottom: 12px;
       padding: 12px;
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
+      max-width: 100%;
     }
 
     .sim-ctrl {
@@ -1328,8 +1381,9 @@
     .sim-readout {
       margin-top: 10px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
       gap: 8px;
+      max-width: 100%;
     }
 
     .readout-box {
@@ -1368,6 +1422,8 @@
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 100%;
     }
 
     .quiz-score {
@@ -1391,6 +1447,7 @@
       color: #FFFFFF;
       font-size: 0.83rem;
       font-weight: 700;
+      max-width: 100%;
     }
 
     .quiz-shuffle-btn:hover {
@@ -1403,6 +1460,10 @@
       padding: 13px;
       margin-bottom: 12px;
       background-color: var(--bg-elevated);
+      width: 100%;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      white-space: normal;
     }
 
     .quiz-q-title {
@@ -1410,17 +1471,24 @@
       margin: 0 0 10px;
       font-size: 0.94rem;
       color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
     }
 
     .quiz-options {
       display: flex;
       flex-direction: column;
       gap: 7px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .quiz-opt-btn {
       text-align: left;
       min-height: 40px;
+      width: 100%;
+      max-width: 100%;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
@@ -1430,7 +1498,18 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
       transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .quiz-opt-btn span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      white-space: normal;
     }
 
     .quiz-opt-btn:hover:not(:disabled) {
@@ -1527,6 +1606,7 @@
 
     .pyq-trigger {
       width: 100%;
+      max-width: 100%;
       text-align: left;
       background-color: var(--bg-card);
       color: var(--text-primary);
@@ -1538,6 +1618,8 @@
       gap: 10px;
       font-weight: 700;
       font-size: 0.92rem;
+      white-space: normal;
+      overflow-wrap: break-word;
       transition: background-color 0.15s ease;
     }
 
@@ -1549,6 +1631,9 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .pyq-tags {
@@ -1863,7 +1948,74 @@
     }
 
     /* =========================================================================
-       13. PRINT HANDOUT STYLES (@media print)
+       13. MOBILE COMPACT PADDING (@media max-width: 600px)
+       ========================================================================= */
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 12px 10px 44px;
+      }
+
+      .topbar-inner {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .dash-banner, .progress-strip, .module-hero-card {
+        padding: 14px 12px;
+      }
+
+      .section-header {
+        padding: 10px 12px;
+      }
+
+      .section-body {
+        padding: 12px 10px;
+      }
+
+      .topic-num-col {
+        width: 48px;
+      }
+
+      .topic-row-main {
+        padding: 10px 10px;
+      }
+
+      .topic-actions-col {
+        padding: 0 8px 0 2px;
+      }
+
+      .quiz-topbar {
+        padding: 9px 10px;
+      }
+
+      .quiz-q-card {
+        padding: 10px;
+      }
+
+      .quiz-opt-btn {
+        padding: 8px 10px;
+        font-size: 0.86rem;
+      }
+
+      .pyq-trigger, .pyq-answer {
+        padding: 10px;
+      }
+
+      .sidebar-body {
+        padding: 11px 12px;
+      }
+
+      .detail-bottom-bar {
+        padding: 12px 10px;
+      }
+
+      .shortcut-hint {
+        white-space: normal;
+      }
+    }
+
+    /* =========================================================================
+       14. PRINT HANDOUT STYLES (@media print)
        ========================================================================= */
     @media print {
       body {
@@ -2174,7 +2326,7 @@
         </ul>
 
         <h3>2. Operator Precedence (PEMDAS — Highest to Lowest)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
           <table class="nhce-table">
             <thead><tr><th>Precedence</th><th>Operator(s)</th><th>Associativity</th></tr></thead>
             <tbody>
@@ -2191,7 +2343,7 @@
         </div>
 
         <h3>3. Core Data Types &amp; Mutability</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
           <table class="nhce-table">
             <thead><tr><th>Type</th><th>Syntax</th><th>Ordered?</th><th>Mutable?</th><th>Duplicates?</th></tr></thead>
             <tbody>
@@ -2205,7 +2357,7 @@
         </div>
 
         <h3>4. File Open Modes</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
           <table class="nhce-table">
             <thead><tr><th>Mode</th><th>Meaning</th><th>Pointer Start</th><th>Creates if missing?</th></tr></thead>
             <tbody>
@@ -2301,7 +2453,7 @@
             </ul>
 
             <h3>3. Flowchart Symbols (Table 1.1)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Name</th><th>Symbol Shape</th><th>Purpose</th></tr></thead>
                 <tbody>
@@ -2504,7 +2656,7 @@ else:
 
             <h3>3. Python Keywords (Table 1.2)</h3>
             <p>Keywords are special predefined reserved words that define the syntax and structure of Python programs. They cannot be used as variable, function, or class names. Python 3.11 has <strong>35 keywords</strong>, all written in lowercase except <code>True</code>, <code>False</code>, and <code>None</code>:</p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <tbody>
                   <tr><td><code>False</code></td><td><code>class</code></td><td><code>finally</code></td><td><code>is</code></td><td><code>return</code></td></tr>
@@ -2688,7 +2840,7 @@ print(type(pi))         # &lt;class 'float'&gt;</pre>
             <p><strong>Operators</strong> are special symbols (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, etc.) used to perform operations on values and variables. An <strong>Operand</strong> is the value on which the operator is applied. Python has <strong>7 types of operators</strong>.</p>
 
             <h3>2. Arithmetic Operators (Table 1.3)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Operator</th><th>Description</th><th>Example (<code>num1=10, num2=5</code>)</th><th>Output</th></tr></thead>
                 <tbody>
@@ -2711,7 +2863,7 @@ print(type(pi))         # &lt;class 'float'&gt;</pre>
 
             <h3>4. Bitwise Operators (Tables 1.6, 1.7 &amp; 1.8)</h3>
             <p>Integers are converted to binary and operated on bit-by-bit, returning the decimal result. Let <code>2 = 0010</code> and <code>6 = 0110</code>:</p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Binary Walkthrough / Formula</th><th>Result</th></tr></thead>
                 <tbody>
@@ -2888,7 +3040,7 @@ print(not (x == 10))      # False</pre>
 
             <h3>1. Order of Evaluation &amp; BODMAS Rule (Table 1.12)</h3>
             <p>The order of evaluation in Python expressions is determined by <strong>operator precedence</strong> and <strong>associativity</strong>, following the standard mathematical order of operations (BODMAS / PEMDAS).</p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Order</th><th>Rule</th><th>Example Walkthrough: <code>23 + (5 - 3) - 16/2 + 4*3 + 1</code></th></tr></thead>
                 <tbody>
@@ -2904,7 +3056,7 @@ print(not (x == 10))      # False</pre>
 
             <h3>2. Complete Operator Precedence Table (Table 1.13 — Highest to Lowest)</h3>
             <p>When an expression contains more than one operator, operator precedence defines which executes first:</p>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Precedence</th><th>Category / Name</th><th>Operator(s)</th></tr></thead>
                 <tbody>
@@ -2985,7 +3137,7 @@ Final Answer: 36</pre>
               answerHtml: `
                 <h4>Operator Precedence &amp; Associativity</h4>
                 <p><strong>Operator precedence</strong> determines which operator is evaluated first in an expression containing multiple operators. When two operators share the same precedence, <strong>associativity</strong> (left-to-right for most, right-to-left for <code>**</code> and unary operators) decides the order.</p>
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Rank</th><th>Operator</th><th>Example</th><th>Result</th></tr></thead>
                     <tbody>
@@ -3093,7 +3245,7 @@ print(type(num_sum), num_sum)
 # Output: &lt;class 'int'&gt; 35</pre>
 
             <h3>4. Comparison: Implicit vs Explicit Type Conversion (Table 1.14)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Basis</th><th>Implicit Type Conversion</th><th>Explicit Type Conversion</th></tr></thead>
                 <tbody>
@@ -3142,7 +3294,7 @@ print(a + b)             # 30</pre>
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Write the difference between implicit and explicit type conversion.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Feature</th><th>Implicit Type Conversion (Coercion)</th><th>Explicit Type Conversion (Type Casting)</th></tr></thead>
                     <tbody>
@@ -3651,7 +3803,7 @@ else:
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Compare the difference between for and while loops with examples.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Aspect</th><th><code>for</code> Loop</th><th><code>while</code> Loop</th></tr></thead>
                     <tbody>
@@ -3787,7 +3939,7 @@ else:
             <h3>1. Loop Control (Transfer) Statements</h3>
             <p>Loop control statements alter execution from its normal sequential order. Python supports three transfer statements:</p>
 
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Statement</th><th>Definition</th><th>Effect on Loop &amp; Output</th></tr></thead>
                 <tbody>
@@ -3942,7 +4094,7 @@ total = add_numbers(5, 3)
 print("Sum =", total)   # Output: Sum = 8</pre>
 
             <h3>4. Key Built-In Functions Reference (Pages 66–68)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Function</th><th>Description</th><th>Function</th><th>Description</th></tr></thead>
                 <tbody>
@@ -3973,7 +4125,7 @@ print("Sum =", total)   # Output: Sum = 8</pre>
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Compare the difference between user-defined and built-in functions.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Basis</th><th>Built-in Functions</th><th>User-Defined Functions</th></tr></thead>
                     <tbody>
@@ -4514,7 +4666,7 @@ for i in range(6):
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Discuss the difference between recursion and iteration for solving repetitive problems.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Basis</th><th>Recursion</th><th>Iteration</th></tr></thead>
                     <tbody>
@@ -4658,7 +4810,7 @@ s = "hello"      # Valid: variable reassigned to new string
 del s            # Deletes entire string variable; print(s) raises NameError</pre>
 
             <h3>4. String Operators (Page 85–86)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Operator</th><th>Name</th><th>Example (<code>s = "Hello", s1 = " world"</code>)</th><th>Output</th></tr></thead>
                 <tbody>
@@ -4675,7 +4827,7 @@ del s            # Deletes entire string variable; print(s) raises NameError</pr
             </div>
 
             <h3>5. Built-In String Functions &amp; Methods (Pages 87–94)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Method</th><th>Purpose / Description</th><th>Example &amp; Output</th></tr></thead>
                 <tbody>
@@ -4725,7 +4877,7 @@ del s            # Deletes entire string variable; print(s) raises NameError</pr
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Illustrate the difference between string indexing and string slicing with an example.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Basis</th><th>String Indexing</th><th>String Slicing</th></tr></thead>
                     <tbody>
@@ -4857,7 +5009,7 @@ print("a,b,c".split(","))   # ['a', 'b', 'c']</pre>
               tags: ["2023-24 · 7M · 22PLC151"],
               question: "Illustrate all string operators in python.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Operator</th><th>Name</th><th>Example (<code>a="Py", b="Lab"</code>)</th><th>Result</th></tr></thead>
                     <tbody>
@@ -5062,7 +5214,7 @@ else:
     print("Division succeeded cleanly.")</pre>
 
             <h3>2. Standard Built-In Exceptions (Pages 98–102)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Exception</th><th>Description</th></tr></thead>
                 <tbody>
@@ -5238,7 +5390,7 @@ print(animals[1:3])    # ['bat', 'rat']
 print(animals[::-1])   # ['elephant', 'rat', 'bat', 'cat']</pre>
 
             <h3>3. Python List Operations (7 Operations)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Operation</th><th>Example (<code>a = [2,3,4,5], b = [20,30]</code>)</th><th>Description</th></tr></thead>
                 <tbody>
@@ -5254,7 +5406,7 @@ print(animals[::-1])   # ['elephant', 'rat', 'bat', 'cat']</pre>
             </div>
 
             <h3>4. List Built-In Functions &amp; Methods (Pages 116–118)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Method / Function</th><th>Description</th><th>Method / Function</th><th>Description</th></tr></thead>
                 <tbody>
@@ -5303,7 +5455,7 @@ print(a, b)        # [100, 2, 3, 4, 5] [1, 2, 3, 4, 5]</pre>
               tags: ["2025-26 · 5M · 25CSE144"],
               question: "Analyze the difference between aliasing and cloning in Python lists with examples.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Aspect</th><th>Aliasing</th><th>Cloning</th></tr></thead>
                     <tbody>
@@ -5400,7 +5552,7 @@ print(a[0], a[2])      # 20 60
 del a                  # Deletes the entire tuple (cannot del a[0])</pre>
 
             <h3>2. Tuple Operations &amp; Inbuilt Functions (Pages 123–124)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Operation / Function</th><th>Example (<code>a = (1,2,3,4,5)</code>)</th><th>Result / Description</th></tr></thead>
                 <tbody>
@@ -5448,7 +5600,7 @@ printall(2, 3, 'a')   # Output: (2, 3, 'a')</pre>
               tags: ["2025-26 · 10M · 25CSE144"],
               question: "Evaluate the differences between List, Tuple, and Dictionary in Python based on mutability, syntax, and use cases.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Feature</th><th>List</th><th>Tuple</th><th>Dictionary</th></tr></thead>
                     <tbody>
@@ -5571,7 +5723,7 @@ print(another_set)   # Output: {1, 2, 3, 4} (duplicates removed)
 empty = set()        # Note: {} creates an empty dict, NOT a set!</pre>
 
             <h3>3. Built-In Set Methods (5 Categories, Pages 128–130)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Category</th><th>Method / Operator</th><th>Description</th></tr></thead>
                 <tbody>
@@ -5605,7 +5757,7 @@ my_set.discard(7)                             # no error if 7 absent</pre>
               question: "Compare and analyze the set operations union, intersection and difference using suitable examples.",
               answerHtml: `
                 <p>Let <code>A = {1, 2, 3, 4}</code> and <code>B = {3, 4, 5, 6}</code>:</p>
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Operation</th><th>Operator / Method</th><th>Meaning</th><th>Result</th></tr></thead>
                     <tbody>
@@ -5714,7 +5866,7 @@ print("after discard:", A)                  # {1, 2, 3, 4, 6}</pre>
             <p>A <strong>Dictionary</strong> is a built-in data structure storing <strong>key-value pairs</strong> enclosed in curly braces <code>{key: value}</code>. As of Python 3.7+, dictionaries are <strong>ordered</strong> by insertion, <strong>mutable</strong>, and disallow duplicate keys.</p>
 
             <h3>2. Properties of Keys vs Properties of Values</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Properties of Keys</th><th>Properties of Values</th></tr></thead>
                 <tbody>
@@ -5905,7 +6057,7 @@ for k, v in d.items():
             </ul>
 
             <h3>2. Opening Files &amp; File Modes (Pages 139–140)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Mode</th><th>Description</th></tr></thead>
                 <tbody>
@@ -5937,7 +6089,7 @@ import os
 os.remove("temp.txt")</pre>
 
             <h3>4. Commonly Used File Methods &amp; Format Operator (<code>%</code>)</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Method</th><th>Description</th></tr></thead>
                 <tbody>
@@ -6029,7 +6181,7 @@ print("Characters:", char_count)</pre>
               tags: ["2023-24 · 6M · 22PLC151"],
               question: "Explain the read, write and append modes in file handling with suitable examples.",
               answerHtml: `
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Mode</th><th>Description</th><th>If File Exists</th><th>If File Missing</th></tr></thead>
                     <tbody>
@@ -6482,7 +6634,7 @@ s.bank_info()    # Welcome to bank
 s.interest()     # In sbi bank 5 rupees interest</pre>
 
             <h3>3. Benefits &amp; Disadvantages of Abstraction</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
               <table class="nhce-table">
                 <thead><tr><th>Benefits of Abstraction</th><th>Disadvantages of Abstraction</th></tr></thead>
                 <tbody>
@@ -6686,7 +6838,7 @@ class Triangle(Shape): ...</pre>
                 <h4>Concept of Inheritance</h4>
                 <p><strong>Inheritance</strong> is an OOP mechanism where a derived (child/subclass) class acquires attributes and methods of a base (parent/superclass) class, promoting code reuse and extensibility.</p>
                 <h4>Comparison of the 5 Types of Inheritance</h4>
-                <div class="table-wrap">
+                <div class="table-wrap" style="overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
                   <table class="nhce-table">
                     <thead><tr><th>Type</th><th>Structure</th><th>Example Snippet</th></tr></thead>
                     <tbody>
